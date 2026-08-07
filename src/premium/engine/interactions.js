@@ -179,18 +179,26 @@ export const useReveal = ({ threshold = 0.15, rootMargin = '0px 0px -10% 0px' } 
   return [ref, visible];
 };
 
-/** Count from 0 to `value` once the element is on screen. */
+/**
+ * Count from 0 to `value` once the element is on screen.
+ *
+ * Under reduced motion the real number is rendered immediately and the reveal
+ * observer is bypassed entirely. Gating it on visibility would mean anyone who
+ * never scrolls the element into view — or whose browser defers
+ * IntersectionObserver, as happens in a background tab — reads "0 Years"
+ * instead of the actual figure.
+ */
 export const useCountUp = (value, { duration = 1400, decimals = 0 } = {}) => {
   const [ref, visible] = useReveal();
-  const [display, setDisplay] = useState(0);
   const quality = useQuality();
+  const [display, setDisplay] = useState(() => (quality.reducedMotion ? value : 0));
 
   useEffect(() => {
-    if (!visible) return undefined;
     if (quality.reducedMotion) {
       setDisplay(value);
       return undefined;
     }
+    if (!visible) return undefined;
     let raf = 0;
     const start = performance.now();
     const run = (now) => {

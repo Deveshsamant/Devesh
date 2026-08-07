@@ -25,6 +25,17 @@ export const PREMIUM_THEMES = [
     accent: '#00f0ff',
     load: () => import(/* webpackChunkName: "pt-cyberpunk" */ '../themes/cyberpunk'),
   },
+  {
+    id: 'observatory',
+    name: 'Space Observatory',
+    tagline: 'Deep Field',
+    description:
+      'The portfolio adrift in space. Projects are worlds on their own orbits, stars lean away from your cursor, and a nebula burns behind everything.',
+    swatch: ['#f0a868', '#6ea8fe', '#03040c'],
+    preview: 'linear-gradient(135deg, #03040c 0%, #3b1d6e 45%, #f0a868 100%)',
+    accent: '#f0a868',
+    load: () => import(/* webpackChunkName: "pt-observatory" */ '../themes/observatory'),
+  },
 ];
 
 export const DEFAULT_PREMIUM_THEME = 'cyberpunk';
