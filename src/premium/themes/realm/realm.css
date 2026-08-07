@@ -1,0 +1,910 @@
+/**
+ * Theme 6 — Fantasy Realm.
+ *
+ * A quest log rendered on parchment over a painted map. This is the first
+ * light-surface theme in the set: every other premium theme is ink-on-dark, so
+ * the parchment panels alone make it unmistakable at a glance. Ornament is
+ * drawn with borders and gradients — corner flourishes, wax seals, rule lines —
+ * rather than images, so nothing extra is downloaded.
+ *
+ * Scoped to [data-pv-theme='realm'].
+ */
+
+[data-pv-theme='realm'] {
+  --pv-bg: #141d2b;
+  --pv-bg-elevated: #efe2c4;
+
+  /* Parchment, not glass. */
+  --rl-parchment: #efe2c4;
+  --rl-parchment-deep: #e2d0aa;
+  --rl-ink: #2e2417;
+  --rl-ink-soft: rgba(46, 36, 23, 0.72);
+  --rl-ink-faint: rgba(46, 36, 23, 0.46);
+
+  --pv-surface: rgba(239, 226, 196, 0.06);
+  --pv-surface-strong: rgba(239, 226, 196, 0.14);
+  --pv-border: rgba(200, 164, 92, 0.4);
+  --pv-border-strong: rgba(200, 164, 92, 0.85);
+
+  --pv-text: #f2e6cd;
+  --pv-text-muted: rgba(242, 230, 205, 0.7);
+  --pv-text-dim: rgba(242, 230, 205, 0.45);
+
+  --pv-accent: #c8a45c;
+  --pv-accent-2: #7d2b3f;
+  --pv-accent-3: #4f7a3a;
+  --pv-accent-contrast: #2e2417;
+
+  /* Old-style serif with real italics — the letterform equivalent of a
+     hand-lettered map legend. */
+  --pv-font: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  --pv-font-display: 'Luminari', 'Papyrus', 'Iowan Old Style', 'Palatino Linotype',
+    Palatino, Georgia, serif;
+  --pv-tracking: 0.01em;
+
+  --pv-radius: 4px;
+  --pv-radius-sm: 3px;
+  --pv-radius-lg: 6px;
+
+  --rl-shadow: 0 18px 40px -14px rgba(0, 0, 0, 0.7);
+}
+
+[data-pv-theme='realm'] .rl-map {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+}
+
+/* Vignette so the map edges fall into shadow like a lit table. */
+[data-pv-theme='realm']::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 45%, transparent 42%, rgba(10, 14, 22, 0.72) 100%);
+}
+
+/* --- typography ------------------------------------------------------- */
+
+.rl-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--pv-accent);
+}
+
+.rl-eyebrow::before,
+.rl-eyebrow::after {
+  content: '';
+  width: 1.4rem;
+  height: 1px;
+  background: currentColor;
+}
+
+.rl-title {
+  font-family: var(--pv-font-display);
+  font-size: clamp(2.4rem, 7.5vw, 5.5rem);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: 0.005em;
+}
+
+.rl-title em {
+  font-style: italic;
+  color: var(--pv-accent);
+}
+
+.rl-section-title {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-family: var(--pv-font-display);
+  font-size: clamp(1.5rem, 3.4vw, 2.4rem);
+  font-weight: 400;
+}
+
+/* Rule with a diamond, the way a chapter heading is ruled off. */
+.rl-section-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, var(--pv-accent), transparent);
+}
+
+.rl-lede {
+  max-width: 52ch;
+  font-size: clamp(1rem, 1.5vw, 1.15rem);
+  font-style: italic;
+  line-height: 1.8;
+  color: var(--pv-text-muted);
+}
+
+.rl-body {
+  max-width: 62ch;
+  font-size: 0.96rem;
+  line-height: 1.85;
+  color: var(--pv-text-muted);
+}
+
+.rl-meta {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--pv-text-dim);
+}
+
+/* --- quest-log navigation --------------------------------------------- */
+
+/* A parchment strip pinned to the left, like a quest log tacked to the map. */
+.rl-nav {
+  position: fixed;
+  top: 50%;
+  left: clamp(0.75rem, 2vw, 1.75rem);
+  z-index: 8000;
+  padding: 1rem 0.6rem;
+  background: linear-gradient(160deg, var(--rl-parchment), var(--rl-parchment-deep));
+  border: 1px solid #b8964f;
+  box-shadow: var(--rl-shadow);
+  transform: translateY(-50%);
+}
+
+/* Torn top and bottom edges, drawn with a repeating conic gradient rather than
+   a background image. */
+.rl-nav::before,
+.rl-nav::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: repeating-conic-gradient(
+    from 45deg at 50% 0,
+    var(--rl-parchment) 0deg 90deg,
+    transparent 90deg 180deg
+  );
+  background-size: 10px 6px;
+}
+
+.rl-nav::before {
+  top: -5px;
+}
+
+.rl-nav::after {
+  bottom: -5px;
+  transform: rotate(180deg);
+}
+
+.rl-nav__brand {
+  display: block;
+  margin-bottom: 0.85rem;
+  padding-bottom: 0.7rem;
+  font-family: var(--pv-font-display);
+  font-size: 0.82rem;
+  text-align: center;
+  color: var(--rl-ink);
+  border-bottom: 1px solid rgba(46, 36, 23, 0.25);
+}
+
+.rl-nav__links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.rl-nav__link {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.42rem 0.7rem;
+  font-size: 0.86rem;
+  color: var(--rl-ink-soft);
+  white-space: nowrap;
+  transition: color 0.22s ease, background 0.22s ease, transform 0.22s ease;
+}
+
+.rl-nav__link:hover {
+  color: var(--rl-ink);
+  background: rgba(200, 164, 92, 0.28);
+  transform: translateX(3px);
+}
+
+.rl-nav__link.is-active {
+  color: var(--pv-accent-2);
+  font-weight: 700;
+  background: rgba(125, 43, 63, 0.12);
+}
+
+/* Wax-seal bullet on the active quest. */
+.rl-nav__seal {
+  width: 0.5rem;
+  height: 0.5rem;
+  background: var(--pv-accent-2);
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 0.22s ease;
+}
+
+.rl-nav__link.is-active .rl-nav__seal {
+  opacity: 1;
+}
+
+/* --- layout ----------------------------------------------------------- */
+
+.rl-page {
+  padding-top: clamp(4.5rem, 10vh, 7rem);
+  padding-bottom: var(--pv-section-y);
+  padding-left: clamp(1rem, 16vw, 14rem);
+  padding-right: var(--pv-rail-opposite);
+}
+
+.rl-hero {
+  display: flex;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding-left: clamp(1rem, 16vw, 14rem);
+  padding-right: var(--pv-rail-opposite);
+}
+
+.rl-page > *,
+.rl-hero > * {
+  max-width: min(100%, 90rem);
+}
+
+.rl-grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  margin-top: 2.5rem;
+}
+
+/* --- parchment panels -------------------------------------------------- */
+
+.rl-scroll {
+  position: relative;
+  padding: clamp(1.35rem, 2.6vw, 2rem);
+  color: var(--rl-ink);
+  background: linear-gradient(150deg, var(--rl-parchment), var(--rl-parchment-deep));
+  border: 1px solid #b8964f;
+  box-shadow: var(--rl-shadow);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+}
+
+/* Corner flourishes: four L-brackets in gold leaf. */
+.rl-scroll::before,
+.rl-scroll::after {
+  content: '';
+  position: absolute;
+  width: 1.1rem;
+  height: 1.1rem;
+  border: 2px solid var(--pv-accent);
+  opacity: 0.75;
+}
+
+.rl-scroll::before {
+  top: 0.4rem;
+  left: 0.4rem;
+  border-right: 0;
+  border-bottom: 0;
+}
+
+.rl-scroll::after {
+  right: 0.4rem;
+  bottom: 0.4rem;
+  border-left: 0;
+  border-top: 0;
+}
+
+.rl-scroll:hover {
+  transform: translateY(-4px) rotate(-0.25deg);
+  box-shadow: 0 26px 54px -16px rgba(0, 0, 0, 0.8);
+}
+
+/* Ink-coloured type inside parchment overrides the theme's light-on-dark. */
+.rl-scroll .rl-body,
+.rl-scroll .rl-lede {
+  color: var(--rl-ink-soft);
+}
+
+.rl-scroll .rl-meta {
+  color: var(--rl-ink-faint);
+}
+
+.rl-scroll .rl-section-title,
+.rl-scroll h3 {
+  color: var(--rl-ink);
+}
+
+/* --- treasure chests (projects) ---------------------------------------- */
+
+.rl-chest {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+}
+
+.rl-chest__lid {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-bottom: 3px solid #b8964f;
+}
+
+.rl-chest__lid img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: sepia(0.32) saturate(0.9) contrast(1.05);
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
+}
+
+.rl-chest:hover .rl-chest__lid img {
+  transform: scale(1.07);
+  filter: sepia(0.1) saturate(1.05) contrast(1);
+}
+
+/* Gold shimmer sweeping the lid — the chest catching torchlight. */
+.rl-chest__lid::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 35%,
+    rgba(255, 226, 150, 0.5) 50%,
+    transparent 65%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.rl-chest:hover .rl-chest__lid::after {
+  transform: translateX(120%);
+}
+
+.rl-chest__rarity {
+  position: absolute;
+  top: 0.6rem;
+  left: 0.6rem;
+  padding: 0.2rem 0.6rem;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--rl-parchment);
+  background: var(--rl-rarity, var(--pv-accent-2));
+  border: 1px solid rgba(0, 0, 0, 0.25);
+}
+
+.rl-chest__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: 1.15rem;
+}
+
+.rl-chest__title {
+  font-family: var(--pv-font-display);
+  font-size: 1.2rem;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--rl-ink);
+}
+
+.rl-chest__desc {
+  flex: 1;
+  font-size: 0.86rem;
+  line-height: 1.7;
+  color: var(--rl-ink-soft);
+}
+
+.rl-loot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.rl-loot li {
+  padding: 0.15rem 0.55rem;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--rl-ink-soft);
+  background: rgba(200, 164, 92, 0.24);
+  border: 1px solid rgba(184, 150, 79, 0.6);
+}
+
+/* --- buttons ---------------------------------------------------------- */
+
+.rl-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.7rem 1.5rem;
+  font-family: var(--pv-font);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--rl-parchment);
+  background: linear-gradient(160deg, #7d2b3f, #5c1e2d);
+  border: 1px solid #b8964f;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.35);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.25s ease;
+}
+
+/* Buttons press down rather than lift — they are physical objects here. */
+.rl-btn:hover {
+  background: linear-gradient(160deg, #963449, #6d2436);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.35);
+}
+
+.rl-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
+}
+
+.rl-btn--gold {
+  color: var(--rl-ink);
+  background: linear-gradient(160deg, #d9b56b, #c8a45c);
+}
+
+.rl-btn--gold:hover {
+  background: linear-gradient(160deg, #e8c884, #d3b06a);
+}
+
+.rl-btn--ghost {
+  color: var(--pv-accent);
+  background: transparent;
+  box-shadow: none;
+}
+
+.rl-btn--ghost:hover {
+  color: var(--rl-ink);
+  background: rgba(200, 164, 92, 0.3);
+  box-shadow: none;
+}
+
+.rl-btn--small {
+  padding: 0.42rem 0.95rem;
+  font-size: 0.72rem;
+}
+
+.rl-btn[aria-disabled='true'] {
+  cursor: not-allowed;
+  filter: grayscale(0.7);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* --- skill tree -------------------------------------------------------- */
+
+/* Skills as unlockable nodes joined by a spine — the sixth presentation of the
+   same numbers, after cells / magnitude / weapon bars / capsules / arc gauges. */
+.rl-tree {
+  position: relative;
+  display: grid;
+  gap: 0.9rem;
+  margin-top: 1rem;
+  padding-left: 1.9rem;
+}
+
+.rl-tree::before {
+  content: '';
+  position: absolute;
+  top: 0.7rem;
+  bottom: 0.7rem;
+  left: 0.6rem;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--pv-accent), rgba(200, 164, 92, 0.15));
+}
+
+.rl-node {
+  position: relative;
+}
+
+/* Node pip on the spine; filled when the skill is "unlocked". */
+.rl-node::before {
+  content: '';
+  position: absolute;
+  top: 0.32rem;
+  left: -1.62rem;
+  width: 0.8rem;
+  height: 0.8rem;
+  background: var(--rl-parchment);
+  border: 2px solid var(--pv-accent);
+  border-radius: 50%;
+  transform: rotate(45deg);
+  transition: background 0.4s ease, box-shadow 0.4s ease;
+}
+
+.rl-node.is-unlocked::before {
+  background: var(--pv-accent);
+  box-shadow: 0 0 12px rgba(200, 164, 92, 0.9);
+}
+
+.rl-node__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.88rem;
+  color: var(--rl-ink);
+}
+
+.rl-node__rank {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--pv-accent-2);
+}
+
+/* Pip row: level expressed as filled rank pips, 0-5. */
+.rl-node__pips {
+  display: flex;
+  gap: 0.22rem;
+  margin-top: 0.3rem;
+}
+
+.rl-node__pip {
+  width: 1.1rem;
+  height: 0.28rem;
+  background: rgba(46, 36, 23, 0.18);
+  transition: background 0.4s ease;
+}
+
+.rl-node__pip.is-on {
+  background: var(--pv-accent-2);
+}
+
+/* --- chronicle (timeline) --------------------------------------------- */
+
+.rl-chronicle {
+  display: grid;
+  gap: 1rem;
+  margin-top: 2.5rem;
+}
+
+/* --- forms ------------------------------------------------------------ */
+
+.rl-field {
+  display: grid;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+}
+
+.rl-field label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--rl-ink-faint);
+}
+
+.rl-field input,
+.rl-field textarea {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  font-family: var(--pv-font);
+  font-size: 0.92rem;
+  color: var(--rl-ink);
+  background: rgba(255, 252, 240, 0.7);
+  border: 1px solid #b8964f;
+  transition: border-color 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+}
+
+.rl-field input:focus,
+.rl-field textarea:focus {
+  outline: none;
+  background: #fffdf4;
+  border-color: var(--pv-accent-2);
+  box-shadow: 0 0 0 3px rgba(125, 43, 63, 0.2);
+}
+
+.rl-field textarea {
+  min-height: 8.5rem;
+  resize: vertical;
+}
+
+.rl-field__error {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #9c2b2b;
+}
+
+.rl-field--invalid input,
+.rl-field--invalid textarea {
+  border-color: #9c2b2b;
+}
+
+/* --- footer ----------------------------------------------------------- */
+
+.rl-footer {
+  position: relative;
+  z-index: 1;
+  padding: 3rem 0 3.5rem;
+  text-align: center;
+  border-top: 1px solid var(--pv-border);
+}
+
+.rl-footer__socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+  margin: 1.5rem 0;
+}
+
+.rl-footer__social {
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  color: var(--pv-accent);
+  border: 1px solid var(--pv-border);
+  transition: color 0.22s ease, background 0.22s ease, transform 0.22s ease;
+}
+
+.rl-footer__social:hover {
+  color: var(--rl-ink);
+  background: var(--pv-accent);
+  transform: translateY(-3px);
+}
+
+/* --- loader ----------------------------------------------------------- */
+
+.rl-boot {
+  position: fixed;
+  inset: 0;
+  z-index: 10045;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at 50% 45%, #1d2942, #0b0f17 75%);
+  animation: rl-boot-out 0.7s ease 2.7s forwards;
+}
+
+@keyframes rl-boot-out {
+  to { opacity: 0; visibility: hidden; }
+}
+
+/* Rune circle: two counter-rotating dashed rings around a sigil. */
+.rl-boot__rune {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(15rem, 52vw);
+  aspect-ratio: 1;
+}
+
+.rl-boot__ring {
+  position: absolute;
+  border: 2px dashed var(--pv-accent);
+  border-radius: 50%;
+  opacity: 0.8;
+}
+
+.rl-boot__ring:nth-child(1) {
+  inset: 0;
+  animation: rl-spin 7s linear infinite;
+}
+
+.rl-boot__ring:nth-child(2) {
+  inset: 16%;
+  border-style: dotted;
+  border-color: var(--pv-accent-2);
+  animation: rl-spin 5s linear infinite reverse;
+}
+
+@keyframes rl-spin {
+  to { transform: rotate(360deg); }
+}
+
+.rl-boot__sigil {
+  width: 34%;
+  aspect-ratio: 1;
+  background: radial-gradient(circle, #ffd98a, var(--pv-accent) 55%, transparent 72%);
+  transform: rotate(45deg);
+  animation: rl-pulse calc(1.8s / var(--pv-speed)) ease-in-out infinite;
+}
+
+@keyframes rl-pulse {
+  0%, 100% { opacity: 1; transform: rotate(45deg) scale(1); }
+  50% { opacity: 0.65; transform: rotate(45deg) scale(1.12); }
+}
+
+.rl-boot__label {
+  position: absolute;
+  bottom: clamp(2.5rem, 10vh, 6rem);
+  left: 50%;
+  font-family: var(--pv-font-display);
+  font-size: 1.05rem;
+  font-style: italic;
+  color: var(--pv-text-muted);
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+/* --- cursor ----------------------------------------------------------- */
+
+.rl-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9500;
+  pointer-events: none;
+}
+
+.rl-cursor__pos {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform;
+}
+
+/* A glowing rune diamond rather than a pointer. */
+.rl-cursor__rune {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  background: radial-gradient(circle, #ffe6a8, var(--pv-accent) 65%, transparent 75%);
+  transform: rotate(45deg);
+  transition: width 0.28s ease, height 0.28s ease, margin 0.28s ease;
+}
+
+.rl-cursor__halo {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  margin: -20px 0 0 -20px;
+  border: 1px dashed var(--pv-accent);
+  border-radius: 50%;
+  opacity: 0.55;
+  animation: rl-spin 6s linear infinite;
+  transition: width 0.32s ease, height 0.32s ease, margin 0.32s ease, opacity 0.32s ease;
+}
+
+.rl-cursor.is-active .rl-cursor__halo {
+  width: 62px;
+  height: 62px;
+  margin: -31px 0 0 -31px;
+  opacity: 1;
+  border-color: var(--pv-accent-2);
+}
+
+.rl-cursor.is-active .rl-cursor__rune {
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
+}
+
+.rl-cursor__spark {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  margin: -2px 0 0 -2px;
+  background: var(--pv-accent);
+  border-radius: 50%;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  [data-pv-theme='realm'].pv-root,
+  [data-pv-theme='realm'] a,
+  [data-pv-theme='realm'] button,
+  [data-pv-theme='realm'] input,
+  [data-pv-theme='realm'] textarea {
+    cursor: none;
+  }
+}
+
+/* --- 404 -------------------------------------------------------------- */
+
+.rl-404__code {
+  font-family: var(--pv-font-display);
+  font-size: clamp(5rem, 20vw, 13rem);
+  line-height: 0.85;
+  color: var(--pv-accent);
+  opacity: 0.85;
+  text-shadow: 0 0 40px rgba(200, 164, 92, 0.5);
+}
+
+/* --- easter egg ------------------------------------------------------- */
+
+.rl-levelup {
+  position: fixed;
+  inset: 0;
+  z-index: 9200;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  background: radial-gradient(circle at center, rgba(200, 164, 92, 0.3), transparent 62%);
+  animation: rl-levelup 3.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.rl-levelup p {
+  font-family: var(--pv-font-display);
+  font-size: clamp(1.4rem, 6vw, 3.6rem);
+  color: #ffe6a8;
+  text-shadow: 0 0 40px rgba(255, 200, 90, 0.9);
+}
+
+@keyframes rl-levelup {
+  0% { opacity: 0; transform: scale(0.7); }
+  18% { opacity: 1; transform: scale(1); }
+  80% { opacity: 1; transform: scale(1.03); }
+  100% { opacity: 0; transform: scale(1.15); visibility: hidden; }
+}
+
+/* --- responsive ------------------------------------------------------- */
+
+@media (max-width: 1023px) {
+  /* The quest log unpins and becomes a bottom rail; a fixed side panel would
+     eat a third of a tablet viewport. */
+  .rl-nav {
+    top: auto;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    padding: 0.5rem 0.75rem;
+    border-width: 1px 0 0;
+    transform: none;
+  }
+
+  .rl-nav::before,
+  .rl-nav::after {
+    display: none;
+  }
+
+  .rl-nav__brand {
+    display: none;
+  }
+
+  .rl-nav__links {
+    flex-direction: row;
+    gap: 0.35rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .rl-nav__links::-webkit-scrollbar {
+    display: none;
+  }
+
+  .rl-nav__link {
+    white-space: nowrap;
+  }
+
+  .rl-nav__link:hover {
+    transform: none;
+  }
+
+  .rl-page,
+  .rl-hero {
+    padding-left: var(--pv-gutter);
+    padding-right: var(--pv-gutter);
+  }
+
+  .rl-page {
+    padding-bottom: 6rem;
+  }
+
+  .rl-hero {
+    min-height: auto;
+    padding-top: 5rem;
+    padding-bottom: 4rem;
+  }
+
+  [data-pv-theme='realm']::after {
+    display: none;
+  }
+}

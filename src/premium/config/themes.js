@@ -69,6 +69,17 @@ export const PREMIUM_THEMES = [
     accent: '#4fd7ff',
     load: () => import(/* webpackChunkName: "pt-jarvis" */ '../themes/jarvis'),
   },
+  {
+    id: 'realm',
+    name: 'Fantasy Realm',
+    tagline: 'Quest Log',
+    description:
+      'A parchment quest log over a painted map. Floating islands, a castle keep, a circling dragon, and projects as treasure chests graded by rarity.',
+    swatch: ['#c8a45c', '#7d2b3f', '#141d2b'],
+    preview: 'linear-gradient(135deg, #141d2b 0%, #4f7a3a 45%, #c8a45c 100%)',
+    accent: '#c8a45c',
+    load: () => import(/* webpackChunkName: "pt-realm" */ '../themes/realm'),
+  },
 ];
 
 export const DEFAULT_PREMIUM_THEME = 'cyberpunk';
