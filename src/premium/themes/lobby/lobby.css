@@ -188,11 +188,14 @@
 
 /* --- page scaffolding ------------------------------------------------- */
 
-/* Content sits to the right of the fixed menu, never under it. */
+/* Content sits to the right of the fixed menu, never under it.
+   Both sides are padded: with a left rail only, the grid ran flush to the
+   viewport edge and clipped the last card on wide screens. */
 .lb-page {
   padding-top: clamp(5rem, 10vh, 8rem);
   padding-bottom: var(--pv-section-y);
-  padding-left: clamp(1rem, 22vw, 20rem);
+  padding-left: var(--pv-rail);
+  padding-right: var(--pv-rail-opposite);
 }
 
 .lb-hero {
@@ -200,7 +203,15 @@
   align-items: center;
   min-height: 100vh;
   min-height: 100dvh;
-  padding-left: clamp(1rem, 22vw, 20rem);
+  padding-left: var(--pv-rail);
+  padding-right: var(--pv-rail-opposite);
+}
+
+/* Keep the reading column sane on ultrawide rather than letting a 3440px
+   panel stretch a seven-card grid into a single row of slivers. */
+.lb-page > *,
+.lb-hero > * {
+  max-width: min(100%, 96rem);
 }
 
 /* --- buttons ---------------------------------------------------------- */
@@ -562,7 +573,8 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 1rem;
-  padding-left: clamp(1rem, 22vw, 20rem);
+  padding-left: var(--pv-rail);
+  padding-right: var(--pv-rail-opposite);
 }
 
 .lb-footer__socials {

@@ -269,6 +269,25 @@
 }
 
 /* --- responsive ------------------------------------------------------- */
+
+/* Themes that pin their navigation to one edge (Lobby left, J.A.R.V.I.S.
+   right) reserve a gutter for it. Declared here so every such theme reserves
+   the *same* space and the value only has to change in one place. */
+.pv-root {
+  --pv-rail: clamp(1rem, 22vw, 20rem);
+  --pv-rail-opposite: var(--pv-gutter);
+}
+
+/* Ultrawide: stop the reserved rail growing with the viewport — at 3440px a
+   22vw rail is 750px of nothing. Cap it and give the opposite edge real
+   breathing room so content is not glued to the right of the screen. */
+@media (min-width: 1600px) {
+  .pv-root {
+    --pv-rail: 20rem;
+    --pv-rail-opposite: clamp(2rem, 8vw, 10rem);
+  }
+}
+
 @media (min-width: 1920px) {
   .pv-root {
     --pv-max-width: 1560px;
@@ -278,12 +297,70 @@
 @media (min-width: 2560px) {
   .pv-root {
     --pv-max-width: 1840px;
+    --pv-rail-opposite: clamp(4rem, 10vw, 16rem);
+  }
+}
+
+@media (min-width: 3200px) {
+  .pv-root {
+    --pv-max-width: 2200px;
+  }
+}
+
+/* 4K scaling has to happen on the root element, not on .pv-root.
+   `rem` always resolves against <html> regardless of where it is used, so
+   setting font-size on .pv-root scaled nothing — every rem-based padding,
+   radius and type size stayed at the 16px base and the site rendered as a
+   postage stamp on a 4K panel.
+   Gated on [data-premium='1'], which the mode hook puts on <html>, so the
+   original site's rem values are never touched. */
+@media (min-width: 2560px) {
+  html[data-premium='1'] {
     font-size: 18px;
+  }
+}
+
+@media (min-width: 3200px) {
+  html[data-premium='1'] {
+    font-size: 20px;
   }
 }
 
 @media (max-width: 767px) {
   .pv-root {
     --pv-section-y: clamp(3rem, 12vw, 5rem);
+    --pv-rail: 0px;
+    --pv-rail-opposite: 0px;
+  }
+}
+
+/* Landscape phones and short windows.
+   Every theme's hero is min-height:100dvh, which is correct on a tall screen
+   and actively hostile on a 400px-tall one — the headline alone fills the
+   viewport and the visitor sees nothing else. Below 560px of height the heroes
+   collapse to their natural size. */
+@media (max-height: 560px) and (orientation: landscape) {
+  .pv-root [class$='-hero'] {
+    min-height: auto !important;
+    padding-top: clamp(4rem, 12vh, 6rem);
+    padding-bottom: clamp(2rem, 8vh, 4rem);
+  }
+
+  .pv-root {
+    --pv-section-y: clamp(2.5rem, 10vh, 4rem);
+  }
+}
+
+/* Fine-pointer-only affordances must not survive onto touch devices. A custom
+   cursor on a touchscreen is an invisible element chasing taps, and hover
+   states latch on first tap. Themes hide their cursors behind this query too;
+   this is the safety net for anything that slips through. */
+@media (hover: none), (pointer: coarse) {
+  .pv-root {
+    cursor: auto !important;
+  }
+
+  .pv-root * {
+    cursor: inherit;
   }
 }
