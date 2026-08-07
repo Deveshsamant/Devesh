@@ -1,60 +1,71 @@
 import React, { useMemo, useState } from 'react';
 import { categories, filterProjects, isLive } from '../../../data';
+import { useTilt } from '../../../engine/interactions';
 
-/** Systems registry — each project is an acquired target. */
-const Card = ({ project, index }) => (
-  <article className="jv-panel jv-card">
-    <div className="jv-card__media">
-      <img src={project.image} alt="" loading="lazy" decoding="async" width="640" height="400" />
-      <span className="jv-card__lock" aria-hidden="true">
-        TGT-{String(index + 1).padStart(3, '0')} · LOCKED
-      </span>
-    </div>
+/**
+ * Systems registry — each project is an acquired target.
+ *
+ * The HUD tilts hard and fast: this is the widest swing in the set, matching
+ * a display that snaps to whatever it is tracking rather than easing to it.
+ */
+const Card = ({ project, index }) => {
+  const tiltRef = useTilt({ max: 14, scale: 1.025, glare: true, perspective: 700 });
 
-    <div className="jv-card__body">
-      <p className="jv-mono">
-        {project.categoryLabel} · {project.year}
-      </p>
-      <h3 className="jv-card__title">{project.title}</h3>
-      <p className="jv-card__desc">{project.description}</p>
-
-      <ul className="jv-tags">
-        {project.tech.map((tech) => (
-          <li key={tech} className="jv-tag">
-            {tech}
-          </li>
-        ))}
-      </ul>
-
-      <div className="jv-card__actions">
-        {isLive(project.demo) ? (
-          <a
-            className="jv-btn jv-btn--small"
-            href={project.demo}
-            target={project.demo.startsWith('http') ? '_blank' : undefined}
-            rel={project.demo.startsWith('http') ? 'noopener noreferrer' : undefined}
-          >
-            Engage
-          </a>
-        ) : (
-          <span className="jv-btn jv-btn--small" aria-disabled="true">
-            Offline
-          </span>
-        )}
-        {isLive(project.github) ? (
-          <a
-            className="jv-btn jv-btn--small jv-btn--gold"
-            href={project.github}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Schematics
-          </a>
-        ) : null}
+  return (
+    <article ref={tiltRef} className="jv-panel jv-card pv-tilt">
+      <span className="pv-glare" aria-hidden="true" />
+      <div className="jv-card__media">
+        <img src={project.image} alt="" loading="lazy" decoding="async" width="640" height="400" />
+        <span className="jv-card__lock pv-depth-3" aria-hidden="true">
+          TGT-{String(index + 1).padStart(3, '0')} · LOCKED
+        </span>
       </div>
-    </div>
-  </article>
-);
+
+      <div className="jv-card__body">
+        <p className="jv-mono">
+          {project.categoryLabel} · {project.year}
+        </p>
+        <h3 className="jv-card__title pv-depth-2">{project.title}</h3>
+        <p className="jv-card__desc">{project.description}</p>
+
+        <ul className="jv-tags pv-depth-1">
+          {project.tech.map((tech) => (
+            <li key={tech} className="jv-tag">
+              {tech}
+            </li>
+          ))}
+        </ul>
+
+        <div className="jv-card__actions pv-depth-3">
+          {isLive(project.demo) ? (
+            <a
+              className="jv-btn jv-btn--small"
+              href={project.demo}
+              target={project.demo.startsWith('http') ? '_blank' : undefined}
+              rel={project.demo.startsWith('http') ? 'noopener noreferrer' : undefined}
+            >
+              Engage
+            </a>
+          ) : (
+            <span className="jv-btn jv-btn--small" aria-disabled="true">
+              Offline
+            </span>
+          )}
+          {isLive(project.github) ? (
+            <a
+              className="jv-btn jv-btn--small jv-btn--gold"
+              href={project.github}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Schematics
+            </a>
+          ) : null}
+        </div>
+      </div>
+    </article>
+  );
+};
 
 const Projects = () => {
   const [active, setActive] = useState('all');

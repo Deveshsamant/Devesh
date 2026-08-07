@@ -7,7 +7,6 @@ import About from './pages/About';
 import Projects from './pages/Projects';
 import MyApps from './pages/MyApps';
 import Certifications from './pages/Certifications';
-import Hobbies from './pages/Hobbies';
 import Contact from './pages/Contact';
 
 /**
@@ -35,7 +34,6 @@ const jarvis = {
     projects: Projects,
     myapps: MyApps,
     certifications: Certifications,
-    hobbies: Hobbies,
     contact: Contact,
   },
 };

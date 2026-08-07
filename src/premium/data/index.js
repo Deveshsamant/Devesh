@@ -13,4 +13,3 @@ export * from './skills';
 export * from './journey';
 export * from './navigation';
 export * from './apps';
-export * from './hobbies';

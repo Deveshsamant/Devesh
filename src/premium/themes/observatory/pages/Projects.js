@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { categories, filterProjects, isLive } from '../../../data';
-import { useReveal } from '../../../engine/interactions';
+import { useReveal, useTilt } from '../../../engine/interactions';
 
 /**
  * Every project is a world.
@@ -11,6 +11,10 @@ import { useReveal } from '../../../engine/interactions';
  */
 const Planet = ({ project }) => {
   const [ref, visible] = useReveal();
+  // Tilt is applied to the sphere, not to <article> — the article already owns
+  // an inline reveal transform, and useTilt writes style.transform every frame,
+  // so putting both on one node means the reveal is clobbered on first hover.
+  const tiltRef = useTilt({ max: 16, scale: 1.06, glare: true, perspective: 700 });
 
   return (
     <article
@@ -23,8 +27,15 @@ const Planet = ({ project }) => {
         transition: 'opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1)',
       }}
     >
-      <div className="ob-planet__body">
-        <img src={project.image} alt="" loading="lazy" decoding="async" width="400" height="400" />
+      {/* The orb wrapper is the tilt target and never clips, so the ring can
+          orbit outside the sphere. The circular mask lives one level in on
+          __body — putting it on the tilt target would both clip the ring away
+          and flatten preserve-3d. */}
+      <div ref={tiltRef} className="ob-planet__orb pv-tilt">
+        <div className="ob-planet__body">
+          <img src={project.image} alt="" loading="lazy" decoding="async" width="400" height="400" />
+          <span className="pv-glare" aria-hidden="true" />
+        </div>
         <span className="ob-planet__ring" aria-hidden="true" />
       </div>
 

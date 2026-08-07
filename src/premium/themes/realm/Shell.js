@@ -13,7 +13,6 @@ const NAV = withLabels({
   projects: 'Treasure Vault',
   myapps: 'Armoury',
   certifications: 'Trophies',
-  hobbies: 'Tavern',
   contact: 'Send a Raven',
 });
 

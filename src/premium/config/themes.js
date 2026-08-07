@@ -10,7 +10,7 @@
  * `src/premium/themes/README.md`:
  *
  *   { Shell, pages: { home, about, projects, myapps, certifications,
- *                     hobbies, contact }, NotFound, Loader, Cursor? }
+ *                     contact }, NotFound, Loader, Cursor? }
  */
 
 export const PREMIUM_THEMES = [

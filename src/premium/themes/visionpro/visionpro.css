@@ -211,6 +211,13 @@
   box-shadow: 0 44px 100px -28px rgba(0, 0, 0, 0.9);
 }
 
+/* Tilted glass hands its transform to useTilt, so the CSS lift is dropped —
+   otherwise the two fight and the card jitters between them each frame. */
+.vp-glass.pv-tilt:hover {
+  transform: none;
+}
+
+
 /* --- buttons ---------------------------------------------------------- */
 
 .vp-btn {
@@ -293,7 +300,9 @@
   flex-direction: column;
   height: 100%;
   padding: 0;
-  overflow: hidden;
+  /* Not overflow:hidden — that forces preserve-3d to flatten and the depth
+     layers collapse. Only the media block needs clipping. */
+  overflow: visible;
 }
 
 .vp-card__media {

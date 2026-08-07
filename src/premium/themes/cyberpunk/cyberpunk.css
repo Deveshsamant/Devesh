@@ -364,7 +364,9 @@
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--pv-text-dim);
+  /* Muted, not dim: nav links are primary interactive text and must clear
+     WCAG AA at rest. --pv-text-dim lands near 3:1 on this background. */
+  color: var(--pv-text-muted);
   white-space: nowrap;
   transition: color 0.2s ease, background 0.2s ease;
 }
@@ -538,8 +540,14 @@
   display: flex;
   flex-direction: column;
   height: 100%;
+  /* No overflow:hidden here — it forces a flattened stacking context and the
+     depth layers collapse back onto the card face. The media block clips
+     instead. The clip-path on .cp-window already trims the frame corners. */
+  overflow: visible;
+}
+
+.cp-project .cp-project__media {
   overflow: hidden;
-  transform-style: preserve-3d;
 }
 
 .cp-project__media {

@@ -306,6 +306,12 @@
   box-shadow: 0 26px 54px -16px rgba(0, 0, 0, 0.8);
 }
 
+/* Tilted scrolls surrender their transform to useTilt. */
+.rl-scroll.pv-tilt:hover {
+  transform: none;
+  box-shadow: 0 26px 54px -16px rgba(0, 0, 0, 0.8);
+}
+
 /* Ink-coloured type inside parchment overrides the theme's light-on-dark. */
 .rl-scroll .rl-body,
 .rl-scroll .rl-lede {
@@ -328,7 +334,11 @@
   flex-direction: column;
   height: 100%;
   padding: 0;
-  overflow: hidden;
+  /* Deliberately NOT overflow:hidden. Any overflow other than visible forces
+     transform-style:preserve-3d to its flat used value, which silently
+     collapses every depth layer back onto the card face. The lid clips
+     instead, which is the only child that needs it. */
+  overflow: visible;
 }
 
 .rl-chest__lid {
@@ -336,6 +346,7 @@
   aspect-ratio: 16 / 10;
   overflow: hidden;
   border-bottom: 3px solid #b8964f;
+  border-radius: 3px 3px 0 0;
 }
 
 .rl-chest__lid img {

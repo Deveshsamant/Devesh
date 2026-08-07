@@ -14,10 +14,11 @@ import { useTilt } from '../../../engine/interactions';
  */
 
 const ProjectCard = ({ project, index }) => {
-  const tiltRef = useTilt({ max: 8, scale: 1.015, glare: false });
+  const tiltRef = useTilt({ max: 12, scale: 1.025, glare: true, perspective: 750 });
 
   return (
-    <article ref={tiltRef} className="cp-window cp-project">
+    <article ref={tiltRef} className="cp-window cp-project pv-tilt">
+      <span className="pv-glare" aria-hidden="true" />
       <div className="cp-project__media">
         <img
           src={project.image}
@@ -27,17 +28,17 @@ const ProjectCard = ({ project, index }) => {
           width="640"
           height="400"
         />
-        <span className="cp-project__index" aria-hidden="true">
+        <span className="cp-project__index pv-depth-2" aria-hidden="true">
           {String(index + 1).padStart(2, '0')}
         </span>
-        <span className="cp-project__cat">{project.categoryLabel}</span>
+        <span className="cp-project__cat pv-depth-3">{project.categoryLabel}</span>
       </div>
 
       <div className="cp-project__body">
-        <h3 className="cp-project__title">{project.title}</h3>
+        <h3 className="cp-project__title pv-depth-2">{project.title}</h3>
         <p className="cp-project__desc">{project.description}</p>
 
-        <ul className="cp-project__tech">
+        <ul className="cp-project__tech pv-depth-1">
           {project.tech.map((tech) => (
             <li key={tech} className="cp-tag">
               {tech}
@@ -53,7 +54,7 @@ const ProjectCard = ({ project, index }) => {
           ))}
         </ul>
 
-        <div className="cp-project__actions">
+        <div className="cp-project__actions pv-depth-3">
           {isLive(project.github) ? (
             <a
               className="cp-project__action"

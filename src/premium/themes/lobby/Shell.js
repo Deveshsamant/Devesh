@@ -14,7 +14,6 @@ const NAV = withLabels({
   projects: 'Loadout',
   myapps: 'Armory',
   certifications: 'Mastery',
-  hobbies: 'Career',
   contact: 'Squad Up',
 });
 
@@ -25,7 +24,6 @@ const FOCUS_BY_PATH = {
   '/myapps': 'wide',
   '/about': 'close',
   '/certifications': 'close',
-  '/hobbies': 'wide',
   '/contact': 'close',
 };
 

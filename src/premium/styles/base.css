@@ -80,12 +80,18 @@
   box-sizing: border-box;
 }
 
-.pv-root h1,
-.pv-root h2,
-.pv-root h3,
-.pv-root h4,
-.pv-root h5,
-.pv-root h6 {
+/* The element reset is wrapped in :where() so it carries ZERO specificity.
+ *
+ * Without it, `.pv-root a { color: inherit }` scores (0,1,1) and silently beats
+ * every theme's single-class link rule at (0,1,0) — so `.rl-nav__link` lost to
+ * the reset and the Fantasy Realm quest log rendered cream-on-parchment, i.e.
+ * invisible. Only `.is-active` at (0,2,0) survived, which is why exactly one
+ * item in that nav was readable.
+ *
+ * :where() makes these true defaults: any theme rule, however plain its
+ * selector, wins without needing !important or an escalating specificity war.
+ */
+:where(.pv-root) :where(h1, h2, h3, h4, h5, h6) {
   margin: 0;
   font-family: var(--pv-font-display);
   font-weight: 700;
@@ -93,30 +99,29 @@
   text-wrap: balance;
 }
 
-.pv-root p {
+:where(.pv-root) :where(p) {
   margin: 0;
   text-wrap: pretty;
 }
 
-.pv-root a {
+:where(.pv-root) :where(a) {
   color: inherit;
   text-decoration: none;
 }
 
-.pv-root ul,
-.pv-root ol {
+:where(.pv-root) :where(ul, ol) {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.pv-root img {
+:where(.pv-root) :where(img) {
   display: block;
   max-width: 100%;
   height: auto;
 }
 
-.pv-root button {
+:where(.pv-root) :where(button) {
   font: inherit;
   color: inherit;
   background: none;
@@ -168,6 +173,89 @@
 .pv-above {
   position: relative;
   z-index: 1;
+}
+
+/* --- 3D depth primitives ---------------------------------------------- */
+
+/*
+ * Shared layering system for tilt-on-hover surfaces.
+ *
+ * useTilt() writes `perspective(...) rotateX() rotateY() scale()` onto the
+ * element carrying `.pv-tilt`. Children then need `transform-style:
+ * preserve-3d` on that ancestor plus their own translateZ to actually separate
+ * in depth — without preserve-3d the browser flattens them and the tilt reads
+ * as a cheap 2D skew.
+ *
+ * The depth ladder is deliberately shallow (8/18/34px). Past ~40px the parallax
+ * outruns the tilt angle and card content visibly detaches from its own frame.
+ */
+.pv-tilt {
+  transform-style: preserve-3d;
+}
+
+/* Promote to its own compositor layer only while actually being tilted.
+   A permanent `will-change: transform` would hand every card on the page its
+   own layer up front — seven cards, seven layers, held for the whole session. */
+.pv-tilt:hover {
+  will-change: transform;
+}
+
+.pv-tilt > * {
+  transform-style: preserve-3d;
+}
+
+.pv-depth-1 { transform: translateZ(8px); }
+.pv-depth-2 { transform: translateZ(18px); }
+.pv-depth-3 { transform: translateZ(34px); }
+
+/*
+ * Specular sweep that tracks the pointer across a tilted surface.
+ * useTilt sets --glare-x/--glare-y/--glare-opacity; this renders them.
+ * Pointer-events none so it never intercepts the hover it depends on.
+ */
+.pv-glare {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  opacity: var(--glare-opacity, 0);
+  background: radial-gradient(
+    circle at var(--glare-x, 50%) var(--glare-y, 50%),
+    rgba(255, 255, 255, 0.28) 0%,
+    rgba(255, 255, 255, 0.08) 28%,
+    transparent 60%
+  );
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+/* Lift on hover, expressed in 3D so it combines with tilt rather than
+   fighting it. Themes opt in per component. */
+.pv-lift {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pv-lift:hover {
+  transform: translate3d(0, -6px, 24px);
+}
+
+/* Depth separation is meaningless without motion, and preserve-3d forces a
+   new stacking context that can cost a layer per card. Both are dropped when
+   motion is reduced. */
+.pv-root[data-pv-motion='reduced'] .pv-tilt,
+.pv-root[data-pv-motion='reduced'] .pv-tilt > * {
+  transform-style: flat;
+  will-change: auto;
+}
+
+.pv-root[data-pv-motion='reduced'] .pv-depth-1,
+.pv-root[data-pv-motion='reduced'] .pv-depth-2,
+.pv-root[data-pv-motion='reduced'] .pv-depth-3 {
+  transform: none;
+}
+
+.pv-root[data-pv-motion='reduced'] .pv-glare {
+  display: none;
 }
 
 /* --- accessibility ---------------------------------------------------- */

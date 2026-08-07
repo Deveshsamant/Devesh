@@ -14,7 +14,6 @@ const NAV = withLabels({
   projects: 'Work',
   myapps: 'Apps',
   certifications: 'Learning',
-  hobbies: 'Play',
   contact: 'Contact',
 });
 

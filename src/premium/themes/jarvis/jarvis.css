@@ -167,7 +167,9 @@
   font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--pv-text-dim);
+  /* Muted rather than dim — this is 0.66rem text, so it needs the full 4.5:1
+     and --pv-text-dim only reaches about 3:1 on near-black. */
+  color: var(--pv-text-muted);
   border: 1px solid transparent;
   border-right-width: 2px;
   transition: color 0.25s ease, border-color 0.25s ease, background 0.25s ease,
@@ -386,6 +388,8 @@
   flex-direction: column;
   height: 100%;
   padding: 0;
+  /* Clip lives on the media block so the card can keep preserve-3d. */
+  overflow: visible;
 }
 
 .jv-card__media {

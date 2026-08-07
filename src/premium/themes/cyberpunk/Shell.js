@@ -15,7 +15,6 @@ const NAV = withLabels({
   projects: 'Builds',
   myapps: 'Binaries',
   certifications: 'Creds',
-  hobbies: 'Offline',
   contact: 'Uplink',
 });
 

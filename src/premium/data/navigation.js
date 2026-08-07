@@ -8,13 +8,21 @@
  * passing their own `labels` map; `label` here is the neutral fallback.
  */
 
+/**
+ * Hobbies is deliberately absent.
+ *
+ * The premium themes do not carry a hobbies section. The ORIGINAL site still
+ * serves /hobbies from its own component and route — nothing here removes it —
+ * so a visitor in Regular mode is unaffected. In Premium mode that URL falls
+ * through to the theme's 404, which is the honest result of the section not
+ * existing in this presentation.
+ */
 export const routes = [
   { id: 'home', path: '/', label: 'Home', icon: 'fas fa-house', short: 'Home' },
   { id: 'about', path: '/about', label: 'About', icon: 'fas fa-user-astronaut', short: 'About' },
   { id: 'projects', path: '/projects', label: 'Projects', icon: 'fas fa-diagram-project', short: 'Work' },
   { id: 'myapps', path: '/myapps', label: 'My Apps', icon: 'fas fa-download', short: 'Apps' },
   { id: 'certifications', path: '/certifications', label: 'Certifications', icon: 'fas fa-certificate', short: 'Certs' },
-  { id: 'hobbies', path: '/hobbies', label: 'Hobbies', icon: 'fas fa-gamepad', short: 'Play' },
   { id: 'contact', path: '/contact', label: 'Contact', icon: 'fas fa-paper-plane', short: 'Talk' },
 ];
 

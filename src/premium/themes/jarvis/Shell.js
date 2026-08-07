@@ -13,7 +13,6 @@ const NAV = withLabels({
   projects: 'Systems',
   myapps: 'Deploy',
   certifications: 'Clearance',
-  hobbies: 'Recreation',
   contact: 'Comms',
 });
 
