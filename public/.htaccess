@@ -1,0 +1,100 @@
+# Apache config for Hostinger shared hosting (and any other Apache host).
+#
+# This file lives in public/ so Create React App copies it into build/ — the
+# folder you upload. If you deploy by uploading build/, this comes along
+# automatically. If you upload the repo instead, nothing here applies.
+#
+# NOTE: Hostinger shared hosting serves static files only. It cannot run the
+# /api/send-email serverless function, so the contact form will not send from
+# a shared plan. See the deployment notes for the options.
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # React Router uses BrowserRouter, so /projects, /about and the rest are not
+  # real files. Without this, a direct visit or a refresh on any route except /
+  # returns Apache's 404 page.
+  #
+  # Real files and directories are served as-is; everything else falls through
+  # to index.html so the router can resolve it client-side.
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  RewriteRule ^ index.html [L]
+</IfModule>
+
+# --- Compression -------------------------------------------------------------
+# Without this, the JS and CSS bundles transfer uncompressed — roughly 4x the
+# bytes. Hostinger does not enable it by default on every plan.
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css
+  AddOutputFilterByType DEFLATE application/javascript application/x-javascript
+  AddOutputFilterByType DEFLATE application/json application/xml
+  AddOutputFilterByType DEFLATE image/svg+xml
+  AddOutputFilterByType DEFLATE font/woff font/woff2 application/font-woff
+</IfModule>
+
+# Prefer Brotli if the host supports it and the build produced .br files.
+<IfModule mod_brotli.c>
+  AddOutputFilterByType BROTLI_COMPRESS text/html text/css application/javascript
+</IfModule>
+
+# --- Caching -----------------------------------------------------------------
+<IfModule mod_expires.c>
+  ExpiresActive On
+
+  # Hashed bundles are immutable: the filename changes when the content does.
+  <FilesMatch "\.(js|css)$">
+    ExpiresDefault "access plus 1 year"
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+
+  ExpiresByType image/webp "access plus 6 months"
+  ExpiresByType image/avif "access plus 6 months"
+  ExpiresByType image/jpeg "access plus 6 months"
+  ExpiresByType image/png "access plus 6 months"
+  ExpiresByType image/svg+xml "access plus 6 months"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType application/pdf "access plus 1 week"
+
+  # index.html must revalidate every time, or visitors keep booting an old
+  # bundle after a deploy.
+  <FilesMatch "index\.html$">
+    ExpiresDefault "access plus 0 seconds"
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+  </FilesMatch>
+</IfModule>
+
+# --- Correct MIME types ------------------------------------------------------
+# Some shared hosts do not know these, and a wrong Content-Type on a font or a
+# .webp silently breaks it.
+<IfModule mod_mime.c>
+  AddType application/javascript          .js
+  AddType text/css                        .css
+  AddType image/webp                      .webp
+  AddType image/avif                      .avif
+  AddType font/woff2                      .woff2
+  AddType application/manifest+json       .webmanifest
+  AddType application/vnd.android.package-archive .apk
+</IfModule>
+
+# --- Security headers --------------------------------------------------------
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+  Header set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+</IfModule>
+
+# --- Force HTTPS -------------------------------------------------------------
+# Comment this block out until the SSL certificate is actually issued,
+# otherwise the redirect loops on a fresh domain.
+<IfModule mod_rewrite.c>
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+ErrorDocument 404 /index.html
