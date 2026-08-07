@@ -1,0 +1,1127 @@
+/**
+ * Theme 1 — Cyberpunk 2099 Command Center.
+ *
+ * The conceit is that the portfolio is an operating system: every section is a
+ * chrome-less application window docked on a neon skyline, with a taskbar
+ * instead of a nav bar and a boot sequence instead of a loading spinner.
+ *
+ * Scoped to `[data-pv-theme='cyberpunk']` so it cannot touch any other theme or
+ * the original site. No webfont is downloaded — the identity comes from the
+ * monospace stack, extreme tracking, clipped corners and the scanline overlay,
+ * all of which are free.
+ */
+
+[data-pv-theme='cyberpunk'] {
+  --pv-bg: #04050c;
+  --pv-bg-elevated: #080b16;
+  --pv-surface: rgba(37, 244, 255, 0.045);
+  --pv-surface-strong: rgba(37, 244, 255, 0.1);
+  --pv-border: rgba(37, 244, 255, 0.28);
+  --pv-border-strong: rgba(37, 244, 255, 0.6);
+
+  --pv-text: #d8faff;
+  --pv-text-muted: rgba(216, 250, 255, 0.62);
+  --pv-text-dim: rgba(216, 250, 255, 0.38);
+
+  --pv-accent: #25f4ff;
+  --pv-accent-2: #ff2d95;
+  --pv-accent-3: #f7ff3c;
+  --pv-accent-contrast: #04050c;
+
+  --pv-font: ui-monospace, 'SF Mono', 'Cascadia Mono', 'Segoe UI Mono', Menlo, Consolas, monospace;
+  --pv-font-display: var(--pv-font);
+  --pv-tracking: 0.02em;
+
+  --pv-radius: 0;
+  --pv-radius-sm: 0;
+  --pv-radius-lg: 0;
+
+  --cp-notch: 14px;
+  --cp-glow: 0 0 24px rgba(37, 244, 255, 0.35);
+  --cp-glow-magenta: 0 0 24px rgba(255, 45, 149, 0.35);
+}
+
+/* --- global chrome ---------------------------------------------------- */
+
+/* Scanlines + vignette over the whole document. Pointer-events none so it
+   never intercepts a click; fixed so it does not repaint on scroll. */
+[data-pv-theme='cyberpunk']::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0) 0px,
+      rgba(0, 0, 0, 0) 2px,
+      rgba(0, 0, 0, 0.16) 3px,
+      rgba(0, 0, 0, 0.16) 4px
+    ),
+    radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.55) 100%);
+  mix-blend-mode: multiply;
+}
+
+[data-pv-theme='cyberpunk'] .cp-city {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+}
+
+/* --- typography ------------------------------------------------------- */
+
+.cp-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: var(--pv-accent);
+}
+
+.cp-eyebrow::before {
+  content: '';
+  width: 1.75rem;
+  height: 1px;
+  background: currentColor;
+  box-shadow: var(--cp-glow);
+}
+
+.cp-title {
+  font-size: clamp(2.1rem, 7vw, 5.2rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.cp-title em {
+  font-style: normal;
+  color: var(--pv-accent);
+  text-shadow: var(--cp-glow);
+}
+
+.cp-section-title {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  font-size: clamp(1.15rem, 2.6vw, 1.75rem);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.cp-section-title::before {
+  content: '//';
+  color: var(--pv-accent-2);
+}
+
+.cp-body {
+  max-width: 62ch;
+  font-size: clamp(0.88rem, 1.1vw, 0.98rem);
+  line-height: 1.75;
+  color: var(--pv-text-muted);
+}
+
+/* Glitch: two offset copies of the text clipped to alternating bands. The
+   copies live in data-text so there is no extra DOM and nothing for a screen
+   reader to read twice. */
+.cp-glitch {
+  position: relative;
+  display: inline-block;
+}
+
+.cp-glitch::before,
+.cp-glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.cp-glitch::before {
+  color: var(--pv-accent-2);
+  clip-path: inset(0 0 62% 0);
+  animation: cp-glitch-a calc(3.4s / var(--pv-speed)) steps(2, end) infinite;
+}
+
+.cp-glitch::after {
+  color: var(--pv-accent);
+  clip-path: inset(58% 0 0 0);
+  animation: cp-glitch-b calc(2.9s / var(--pv-speed)) steps(2, end) infinite;
+}
+
+@keyframes cp-glitch-a {
+  0%, 84%, 100% { transform: translate(0); opacity: 0; }
+  86% { transform: translate(-3px, -1px); opacity: 0.85; }
+  90% { transform: translate(2px, 1px); opacity: 0.85; }
+  94% { transform: translate(-1px, 0); opacity: 0; }
+}
+
+@keyframes cp-glitch-b {
+  0%, 88%, 100% { transform: translate(0); opacity: 0; }
+  90% { transform: translate(3px, 1px); opacity: 0.85; }
+  93% { transform: translate(-2px, -1px); opacity: 0.85; }
+  97% { transform: translate(1px, 0); opacity: 0; }
+}
+
+/* --- holographic window ----------------------------------------------- */
+
+.cp-window {
+  position: relative;
+  background: linear-gradient(
+    160deg,
+    rgba(8, 11, 22, 0.86) 0%,
+    rgba(4, 5, 12, 0.92) 100%
+  );
+  border: 1px solid var(--pv-border);
+  /* Clipped corners are the single strongest signal that this is not a normal
+     card. Applied to the frame only so content corners stay square. */
+  clip-path: polygon(
+    var(--cp-notch) 0,
+    100% 0,
+    100% calc(100% - var(--cp-notch)),
+    calc(100% - var(--cp-notch)) 100%,
+    0 100%,
+    0 var(--cp-notch)
+  );
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.cp-window:hover {
+  border-color: var(--pv-border-strong);
+  box-shadow: var(--cp-glow);
+}
+
+.cp-window__bar {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 0.9rem;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--pv-accent);
+  background: rgba(37, 244, 255, 0.07);
+  border-bottom: 1px solid var(--pv-border);
+}
+
+.cp-window__dot {
+  width: 6px;
+  height: 6px;
+  background: var(--pv-accent-2);
+  box-shadow: var(--cp-glow-magenta);
+  animation: cp-pulse calc(2s / var(--pv-speed)) ease-in-out infinite;
+}
+
+@keyframes cp-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
+.cp-window__id {
+  margin-left: auto;
+  color: var(--pv-text-dim);
+  letter-spacing: 0.14em;
+}
+
+.cp-window__body {
+  padding: clamp(1rem, 2.4vw, 1.6rem);
+}
+
+/* --- buttons ---------------------------------------------------------- */
+
+.cp-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.8rem 1.5rem;
+  font-family: var(--pv-font);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--pv-accent);
+  background: transparent;
+  border: 1px solid var(--pv-accent);
+  clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  transition: color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
+  will-change: transform;
+}
+
+/* Sweep fill from the left on hover rather than a colour fade — mechanical,
+   like a progress bar completing. */
+.cp-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--pv-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: -1;
+}
+
+.cp-btn:hover {
+  color: var(--pv-accent-contrast);
+  box-shadow: var(--cp-glow);
+}
+
+.cp-btn:hover::before {
+  transform: scaleX(1);
+}
+
+.cp-btn--magenta {
+  color: var(--pv-accent-2);
+  border-color: var(--pv-accent-2);
+}
+
+.cp-btn--magenta::before {
+  background: var(--pv-accent-2);
+}
+
+.cp-btn--magenta:hover {
+  box-shadow: var(--cp-glow-magenta);
+}
+
+.cp-btn--ghost {
+  color: var(--pv-text-muted);
+  border-color: var(--pv-border);
+}
+
+.cp-btn--ghost::before {
+  background: var(--pv-surface-strong);
+}
+
+.cp-btn--ghost:hover {
+  color: var(--pv-text);
+  box-shadow: none;
+}
+
+/* --- taskbar navigation ----------------------------------------------- */
+
+.cp-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 8000;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.6rem clamp(1rem, 3vw, 2rem);
+  background: rgba(4, 5, 12, 0.82);
+  border-bottom: 1px solid var(--pv-border);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.cp-nav__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--pv-text);
+  white-space: nowrap;
+}
+
+.cp-nav__brand-mark {
+  display: grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  font-size: 0.72rem;
+  color: var(--pv-accent-contrast);
+  background: var(--pv-accent);
+  clip-path: polygon(4px 0, 100% 0, 100% calc(100% - 4px), calc(100% - 4px) 100%, 0 100%, 0 4px);
+}
+
+.cp-nav__links {
+  display: flex;
+  gap: 0.15rem;
+  margin-left: auto;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.cp-nav__links::-webkit-scrollbar {
+  display: none;
+}
+
+.cp-nav__link {
+  position: relative;
+  padding: 0.5rem 0.85rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--pv-text-dim);
+  white-space: nowrap;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.cp-nav__link:hover {
+  color: var(--pv-text);
+  background: var(--pv-surface);
+}
+
+.cp-nav__link.is-active {
+  color: var(--pv-accent);
+}
+
+.cp-nav__link.is-active::after {
+  content: '';
+  position: absolute;
+  left: 0.85rem;
+  right: 0.85rem;
+  bottom: 0.25rem;
+  height: 1px;
+  background: var(--pv-accent);
+  box-shadow: var(--cp-glow);
+}
+
+.cp-nav__clock {
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  color: var(--pv-text-dim);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* --- page scaffolding ------------------------------------------------- */
+
+.cp-page {
+  padding-top: clamp(5rem, 9vh, 7rem);
+  padding-bottom: var(--pv-section-y);
+}
+
+.cp-grid {
+  display: grid;
+  gap: clamp(1rem, 2vw, 1.5rem);
+}
+
+.cp-grid--cards {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+}
+
+.cp-grid--split {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .cp-grid--split {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --- hero ------------------------------------------------------------- */
+
+.cp-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding-top: 4rem;
+}
+
+.cp-hero__inner {
+  display: grid;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  align-items: center;
+  width: 100%;
+}
+
+@media (max-width: 1000px) {
+  .cp-hero__inner {
+    grid-template-columns: 1fr;
+  }
+}
+
+.cp-hero__roles {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 1.8rem;
+  font-size: clamp(0.85rem, 1.6vw, 1.05rem);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--pv-accent-2);
+}
+
+.cp-hero__caret {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.1em;
+  background: currentColor;
+  animation: cp-caret calc(1s / var(--pv-speed)) steps(1) infinite;
+}
+
+@keyframes cp-caret {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+.cp-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.cp-hero__stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 2rem;
+}
+
+.cp-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.7rem;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--pv-text-muted);
+  background: var(--pv-surface);
+  border: 1px solid var(--pv-border);
+}
+
+/* Vitals panel in the hero — the "system readout" beside the headline. */
+.cp-vitals {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.cp-vital {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px dashed var(--pv-border);
+}
+
+.cp-vital__label {
+  font-size: 0.64rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--pv-text-dim);
+}
+
+.cp-vital__value {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--pv-accent);
+  font-variant-numeric: tabular-nums;
+  text-shadow: var(--cp-glow);
+}
+
+/* --- project holograms ------------------------------------------------ */
+
+.cp-project {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  transform-style: preserve-3d;
+}
+
+.cp-project__media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #05070f;
+  border-bottom: 1px solid var(--pv-border);
+}
+
+.cp-project__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.55) contrast(1.15) brightness(0.8);
+  transition: filter 0.4s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cp-project:hover .cp-project__media img {
+  filter: saturate(1.15) contrast(1.05) brightness(1);
+  transform: scale(1.06);
+}
+
+/* Horizontal scan sweep on hover — the "projecting a hologram" beat. */
+.cp-project__media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(37, 244, 255, 0.28) 48%,
+    rgba(37, 244, 255, 0.05) 52%,
+    transparent 100%
+  );
+  transform: translateY(-100%);
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.cp-project:hover .cp-project__media::after {
+  transform: translateY(100%);
+}
+
+.cp-project__index {
+  position: absolute;
+  top: 0.6rem;
+  left: 0.7rem;
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  color: var(--pv-accent);
+  text-shadow: var(--cp-glow);
+}
+
+.cp-project__cat {
+  position: absolute;
+  right: 0.7rem;
+  bottom: 0.6rem;
+  padding: 0.2rem 0.5rem;
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--pv-accent-contrast);
+  background: var(--pv-accent);
+}
+
+.cp-project__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: 1rem;
+}
+
+.cp-project__title {
+  font-size: 1rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.cp-project__desc {
+  flex: 1;
+  font-size: 0.78rem;
+  line-height: 1.65;
+  color: var(--pv-text-muted);
+}
+
+.cp-project__tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.cp-tag {
+  padding: 0.15rem 0.45rem;
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  color: var(--pv-accent);
+  border: 1px solid var(--pv-border);
+}
+
+.cp-project__actions {
+  display: flex;
+  gap: 0.4rem;
+  margin-top: 0.3rem;
+}
+
+.cp-project__action {
+  flex: 1;
+  padding: 0.5rem;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--pv-text-muted);
+  border: 1px solid var(--pv-border);
+  transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.cp-project__action:hover {
+  color: var(--pv-accent-contrast);
+  background: var(--pv-accent);
+  border-color: var(--pv-accent);
+}
+
+.cp-project__action[aria-disabled='true'] {
+  color: var(--pv-text-dim);
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.cp-project__action[aria-disabled='true']:hover {
+  color: var(--pv-text-dim);
+  background: transparent;
+  border-color: var(--pv-border);
+}
+
+/* --- filters ---------------------------------------------------------- */
+
+.cp-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1.5rem;
+}
+
+.cp-filter {
+  padding: 0.5rem 0.9rem;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--pv-text-dim);
+  border: 1px solid var(--pv-border);
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.cp-filter:hover {
+  color: var(--pv-text);
+  border-color: var(--pv-border-strong);
+}
+
+.cp-filter.is-active {
+  color: var(--pv-accent-contrast);
+  background: var(--pv-accent);
+  border-color: var(--pv-accent);
+}
+
+/* --- skills ----------------------------------------------------------- */
+
+.cp-skill {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px dashed var(--pv-border);
+}
+
+.cp-skill__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.cp-skill__pct {
+  color: var(--pv-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Segmented meter — reads as a system gauge rather than a progress bar. */
+.cp-skill__meter {
+  display: flex;
+  gap: 2px;
+  height: 8px;
+}
+
+.cp-skill__cell {
+  flex: 1;
+  background: rgba(37, 244, 255, 0.1);
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cp-skill__cell.is-on {
+  background: var(--pv-accent);
+  box-shadow: 0 0 8px rgba(37, 244, 255, 0.7);
+}
+
+/* --- timeline --------------------------------------------------------- */
+
+.cp-timeline {
+  display: grid;
+  gap: 1rem;
+}
+
+.cp-timeline__item {
+  position: relative;
+  padding-left: 2.25rem;
+}
+
+.cp-timeline__item::before {
+  content: '';
+  position: absolute;
+  top: 0.55rem;
+  left: 0.42rem;
+  width: 9px;
+  height: 9px;
+  background: var(--pv-accent);
+  box-shadow: var(--cp-glow);
+  transform: rotate(45deg);
+}
+
+.cp-timeline__item::after {
+  content: '';
+  position: absolute;
+  top: 1.5rem;
+  bottom: -1rem;
+  left: 0.8rem;
+  width: 1px;
+  background: linear-gradient(to bottom, var(--pv-border), transparent);
+}
+
+.cp-timeline__item:last-child::after {
+  display: none;
+}
+
+.cp-timeline__period {
+  font-size: 0.62rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--pv-accent-2);
+}
+
+.cp-timeline__title {
+  margin-top: 0.2rem;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.cp-timeline__org {
+  font-size: 0.74rem;
+  color: var(--pv-text-dim);
+}
+
+/* --- contact ---------------------------------------------------------- */
+
+.cp-field {
+  display: grid;
+  gap: 0.35rem;
+  margin-bottom: 0.9rem;
+}
+
+.cp-field label {
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--pv-text-dim);
+}
+
+.cp-field input,
+.cp-field textarea {
+  width: 100%;
+  padding: 0.7rem 0.8rem;
+  font-family: var(--pv-font);
+  font-size: 0.82rem;
+  color: var(--pv-text);
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid var(--pv-border);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cp-field input:focus,
+.cp-field textarea:focus {
+  outline: none;
+  border-color: var(--pv-accent);
+  box-shadow: var(--cp-glow);
+}
+
+.cp-field textarea {
+  min-height: 8rem;
+  resize: vertical;
+}
+
+.cp-field__error {
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  color: var(--pv-accent-2);
+}
+
+.cp-field--invalid input,
+.cp-field--invalid textarea {
+  border-color: var(--pv-accent-2);
+}
+
+/* --- footer ----------------------------------------------------------- */
+
+.cp-footer {
+  position: relative;
+  z-index: 1;
+  padding: 2.5rem 0 3.5rem;
+  border-top: 1px solid var(--pv-border);
+  background: rgba(4, 5, 12, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.cp-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.cp-footer__socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.cp-footer__social {
+  display: grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  color: var(--pv-text-muted);
+  border: 1px solid var(--pv-border);
+  transition: color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cp-footer__social:hover {
+  color: var(--pv-accent);
+  border-color: var(--pv-accent);
+  box-shadow: var(--cp-glow);
+}
+
+.cp-footer__meta {
+  font-size: 0.64rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--pv-text-dim);
+}
+
+/* --- boot loader ------------------------------------------------------ */
+
+.cp-boot {
+  position: fixed;
+  inset: 0;
+  z-index: 10045;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  background: #04050c;
+  font-family: var(--pv-font);
+  animation: cp-boot-out 0.5s ease 2.6s forwards;
+}
+
+@keyframes cp-boot-out {
+  to { opacity: 0; visibility: hidden; }
+}
+
+.cp-boot__inner {
+  width: min(46rem, 100%);
+}
+
+.cp-boot__line {
+  display: flex;
+  gap: 0.75rem;
+  font-size: clamp(0.66rem, 1.6vw, 0.8rem);
+  letter-spacing: 0.1em;
+  line-height: 2;
+  color: var(--pv-text-muted);
+  opacity: 0;
+  animation: cp-boot-line 0.25s ease forwards;
+}
+
+.cp-boot__line span:first-child {
+  color: var(--pv-accent-2);
+}
+
+.cp-boot__line strong {
+  margin-left: auto;
+  font-weight: 700;
+  color: var(--pv-accent);
+}
+
+@keyframes cp-boot-line {
+  to { opacity: 1; }
+}
+
+.cp-boot__bar {
+  height: 3px;
+  margin-top: 1.5rem;
+  background: rgba(37, 244, 255, 0.15);
+}
+
+.cp-boot__bar i {
+  display: block;
+  height: 100%;
+  background: var(--pv-accent);
+  box-shadow: var(--cp-glow);
+  animation: cp-boot-fill 2.4s cubic-bezier(0.5, 0, 0.2, 1) forwards;
+}
+
+@keyframes cp-boot-fill {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+/* --- cursor ----------------------------------------------------------- */
+
+.cp-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9500;
+  pointer-events: none;
+}
+
+/* The element the rAF loop writes `transform` to. Ring and dot each get their
+   own so they can lag by different amounts. */
+.cp-cursor__pos {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform;
+}
+
+.cp-cursor__ring {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  border: 1px solid var(--pv-accent);
+  transition: width 0.2s ease, height 0.2s ease, margin 0.2s ease, border-color 0.2s ease;
+}
+
+.cp-cursor__ring::before,
+.cp-cursor__ring::after {
+  content: '';
+  position: absolute;
+  background: var(--pv-accent);
+}
+
+.cp-cursor__ring::before {
+  top: 50%;
+  left: -6px;
+  right: -6px;
+  height: 1px;
+}
+
+.cp-cursor__ring::after {
+  left: 50%;
+  top: -6px;
+  bottom: -6px;
+  width: 1px;
+}
+
+.cp-cursor__dot {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  margin: -2px 0 0 -2px;
+  background: var(--pv-accent-2);
+  box-shadow: var(--cp-glow-magenta);
+}
+
+.cp-cursor.is-active .cp-cursor__ring {
+  width: 52px;
+  height: 52px;
+  margin: -26px 0 0 -26px;
+  border-color: var(--pv-accent-2);
+}
+
+/* Hide the OS cursor only where a fine pointer exists, so touch is untouched. */
+@media (hover: hover) and (pointer: fine) {
+  [data-pv-theme='cyberpunk'].pv-root,
+  [data-pv-theme='cyberpunk'] .pv-root *,
+  [data-pv-theme='cyberpunk'] a,
+  [data-pv-theme='cyberpunk'] button {
+    cursor: none;
+  }
+}
+
+/* --- 404 -------------------------------------------------------------- */
+
+.cp-404 {
+  display: grid;
+  place-items: center;
+  min-height: 80vh;
+  text-align: center;
+}
+
+.cp-404__code {
+  font-size: clamp(5rem, 22vw, 14rem);
+  font-weight: 700;
+  line-height: 0.85;
+  color: transparent;
+  -webkit-text-stroke: 2px var(--pv-accent);
+  text-stroke: 2px var(--pv-accent);
+}
+
+/* --- easter egg ------------------------------------------------------- */
+
+.cp-overdrive {
+  position: fixed;
+  inset: 0;
+  z-index: 9200;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  background: radial-gradient(circle at center, rgba(255, 45, 149, 0.2), transparent 65%);
+  animation: cp-overdrive 3.2s ease forwards;
+}
+
+.cp-overdrive p {
+  font-size: clamp(1.2rem, 5vw, 3rem);
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--pv-accent-3);
+  text-shadow: 0 0 30px rgba(247, 255, 60, 0.7);
+}
+
+@keyframes cp-overdrive {
+  0% { opacity: 0; }
+  15% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { opacity: 0; visibility: hidden; }
+}
+
+/* --- responsive ------------------------------------------------------- */
+
+@media (max-width: 767px) {
+  .cp-nav {
+    gap: 0.5rem;
+    padding: 0.5rem 0.85rem;
+  }
+
+  .cp-nav__clock,
+  .cp-nav__brand span:not(.cp-nav__brand-mark) {
+    display: none;
+  }
+
+  .cp-nav__links {
+    margin-left: 0;
+  }
+
+  .cp-hero {
+    min-height: auto;
+    padding-top: 6rem;
+    padding-bottom: 3rem;
+  }
+}
+
+@media (min-width: 1920px) {
+  [data-pv-theme='cyberpunk'] {
+    --cp-notch: 20px;
+  }
+}

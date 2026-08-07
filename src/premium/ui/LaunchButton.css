@@ -1,0 +1,91 @@
+/**
+ * Floating Control Center launcher.
+ *
+ * Fixed to the bottom-right on desktop and pinned above the safe-area inset on
+ * mobile. z-index sits just under the Control Center itself (10060) so the panel
+ * always covers it when open.
+ */
+
+.pv-launch {
+  position: fixed;
+  right: max(1.25rem, env(safe-area-inset-right));
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+  z-index: 10040;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.pv-launch.is-hidden {
+  opacity: 0;
+  transform: translateY(1rem) scale(0.9);
+  pointer-events: none;
+}
+
+.pv-launch__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.7rem 1.1rem 0.7rem 0.9rem;
+  font-family: 'Exo 2', system-ui, sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #eef1f7;
+  background: rgba(12, 15, 23, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  box-shadow: 0 12px 40px -12px rgba(0, 0, 0, 0.9);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  transition: background 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+  will-change: transform;
+}
+
+.pv-launch__btn:hover {
+  background: rgba(20, 26, 40, 0.92);
+  border-color: rgba(124, 196, 255, 0.6);
+  box-shadow: 0 16px 48px -12px rgba(124, 196, 255, 0.35);
+}
+
+/* Three bars that fan out on hover — a slider/equalizer motif that reads as
+   "settings" without needing an icon font, which premium mode does not load. */
+.pv-launch__icon {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 1rem;
+}
+
+.pv-launch__icon span {
+  display: block;
+  width: 2px;
+  background: #7cc4ff;
+  border-radius: 2px;
+  transition: height 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pv-launch__icon span:nth-child(1) { height: 0.55rem; }
+.pv-launch__icon span:nth-child(2) { height: 1rem; }
+.pv-launch__icon span:nth-child(3) { height: 0.72rem; }
+
+.pv-launch__btn:hover .pv-launch__icon span:nth-child(1) { height: 1rem; }
+.pv-launch__btn:hover .pv-launch__icon span:nth-child(2) { height: 0.6rem; }
+.pv-launch__btn:hover .pv-launch__icon span:nth-child(3) { height: 0.95rem; }
+
+@media (max-width: 600px) {
+  .pv-launch__label {
+    display: none;
+  }
+
+  .pv-launch__btn {
+    padding: 0.85rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pv-launch,
+  .pv-launch__btn,
+  .pv-launch__icon span {
+    transition-duration: 0.001ms;
+  }
+}

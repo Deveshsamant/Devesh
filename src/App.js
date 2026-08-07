@@ -1,8 +1,10 @@
-import React, { useState, useEffect, useCallback, useMemo } from 'react';
+import React, { useState, useEffect, useCallback, useMemo, Suspense, lazy } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 // Import the original website styles first to ensure theme definitions are available
 import './styles.css';
 import './App.css';
+// Additive: styles only the new Regular/Premium switch inside the theme modal.
+import './modeSwitch.css';
 import Navigation from './components/Navigation';
 import Hero from './components/Hero';
 import GamingCSShowcase from './components/GamingCSShowcase';
@@ -17,6 +19,12 @@ import useCustomCursor from './hooks/useCustomCursor';
 import useRobotAssistant from './hooks/useRobotAssistant';
 import useThemeEffects from './hooks/useThemeEffects';
 import { themes } from './themeConfig';
+import { usePremiumMode } from './premium/mode';
+
+// The entire Premium Themes module — three.js, drei, postprocessing,
+// framer-motion and all ten theme chunks — sits behind this one dynamic import.
+// Visitors on the original themes never download any of it.
+const PremiumRoot = lazy(() => import(/* webpackChunkName: "premium" */ './premium'));
 
 // Create a component to handle scroll to top on route changes
 function ScrollToTop() {
@@ -29,7 +37,11 @@ function ScrollToTop() {
   return null;
 }
 
-function App() {
+// The original site, unchanged. Extracted from App() so that its hooks —
+// custom cursor, robot assistant, theme effects — only ever mount in Regular
+// mode. Hooks cannot be called conditionally, so the mode branch has to happen
+// one level up, in App().
+function RegularApp({ onEnterPremium }) {
   const [isLoading, setIsLoading] = useState(true);
   const [currentTheme, setCurrentTheme] = useState('original');
   const [isThemeModalOpen, setIsThemeModalOpen] = useState(false);
@@ -242,6 +254,30 @@ function App() {
                 <span className="theme-modal-close" onClick={closeThemeModal}>&times;</span>
               </div>
               <div className="theme-modal-body">
+                {/* Regular ⇄ Premium switch. Additive: every original control
+                    below it is untouched, and Regular stays selected until the
+                    visitor explicitly opts in. */}
+                <div className="mode-switch" role="group" aria-label="Theme collection">
+                  <button
+                    type="button"
+                    className="mode-switch-option active"
+                    aria-pressed="true"
+                  >
+                    <i className="fas fa-palette"></i>
+                    Regular Themes
+                    <span className="mode-switch-count">{themes.length}</span>
+                  </button>
+                  <button
+                    type="button"
+                    className="mode-switch-option"
+                    aria-pressed="false"
+                    onClick={onEnterPremium}
+                  >
+                    <i className="fas fa-cube"></i>
+                    Premium Themes
+                    <span className="mode-switch-badge">3D</span>
+                  </button>
+                </div>
                 <div className="theme-search">
                   <input 
                     type="text" 
@@ -344,6 +380,59 @@ function App() {
       </div>
     </Router>
   );
+}
+
+/**
+ * Shown while the premium chunk downloads. Intentionally minimal and
+ * self-contained — it must not depend on anything inside src/premium, because
+ * the whole point is that none of that has arrived yet.
+ */
+function PremiumBoot() {
+  return (
+    <div
+      role="status"
+      aria-live="polite"
+      style={{
+        position: 'fixed',
+        inset: 0,
+        display: 'grid',
+        placeItems: 'center',
+        background: '#05060a',
+        color: '#f4f6fb',
+        fontFamily: "'Exo 2', system-ui, sans-serif",
+        fontSize: '0.8rem',
+        letterSpacing: '0.24em',
+        textTransform: 'uppercase',
+        zIndex: 10050,
+      }}
+    >
+      Entering premium
+    </div>
+  );
+}
+
+/**
+ * Mode router.
+ *
+ * Regular mode renders exactly what this app always rendered. Premium mode
+ * swaps in a completely separate tree that shares no components, styles or
+ * hooks with it — the two only meet here.
+ */
+function App() {
+  const [premiumEnabled, setPremiumMode] = usePremiumMode();
+
+  const enterPremium = useCallback(() => setPremiumMode(true), [setPremiumMode]);
+  const exitPremium = useCallback(() => setPremiumMode(false), [setPremiumMode]);
+
+  if (premiumEnabled) {
+    return (
+      <Suspense fallback={<PremiumBoot />}>
+        <PremiumRoot onExitPremium={exitPremium} />
+      </Suspense>
+    );
+  }
+
+  return <RegularApp onEnterPremium={enterPremium} />;
 }
 
 export default App;
