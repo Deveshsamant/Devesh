@@ -1,0 +1,675 @@
+/**
+ * Theme 4 — Luxury Spatial Glass.
+ *
+ * The visionOS idiom: content floats on layered glass at different depths, the
+ * chrome is a single bottom dock, and every motion is a spring rather than a
+ * curve. Where the Lobby shouts in condensed caps, this whispers — light
+ * weights, enormous whitespace, almost no borders.
+ *
+ * Scoped to [data-pv-theme='visionpro'].
+ */
+
+[data-pv-theme='visionpro'] {
+  --pv-bg: #0a0a12;
+  --pv-bg-elevated: rgba(255, 255, 255, 0.08);
+  --pv-surface: rgba(255, 255, 255, 0.07);
+  --pv-surface-strong: rgba(255, 255, 255, 0.13);
+  --pv-border: rgba(255, 255, 255, 0.14);
+  --pv-border-strong: rgba(255, 255, 255, 0.3);
+
+  --pv-text: #f7f8fc;
+  --pv-text-muted: rgba(247, 248, 252, 0.68);
+  --pv-text-dim: rgba(247, 248, 252, 0.44);
+
+  --pv-accent: #7aa8ff;
+  --pv-accent-2: #ff9ecb;
+  --pv-accent-contrast: #0a0a12;
+
+  /* The Apple system stack. -apple-system resolves to SF Pro on Apple
+     hardware and falls through to Segoe UI elsewhere. Nothing downloaded. */
+  --pv-font: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI Variable',
+    'Segoe UI', system-ui, sans-serif;
+  --pv-font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display',
+    'Segoe UI Variable Display', 'Segoe UI', system-ui, sans-serif;
+  --pv-tracking: -0.01em;
+
+  --pv-radius: 28px;
+  --pv-radius-sm: 18px;
+  --pv-radius-lg: 44px;
+
+  --pv-section-y: clamp(5rem, 13vw, 12rem);
+
+  /* Spatial UI leans on saturation as much as blur — without the saturate()
+     boost, glass over a dark backdrop reads as flat grey. */
+  --vp-glass: blur(40px) saturate(180%);
+  --vp-shadow: 0 32px 80px -24px rgba(0, 0, 0, 0.85);
+  --vp-spring: cubic-bezier(0.32, 1.35, 0.42, 1);
+}
+
+[data-pv-theme='visionpro'] .vp-space {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+}
+
+/* --- typography ------------------------------------------------------- */
+
+.vp-eyebrow {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--pv-accent);
+}
+
+.vp-title {
+  font-family: var(--pv-font-display);
+  font-size: clamp(2.6rem, 8vw, 6rem);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+}
+
+.vp-title em {
+  font-style: normal;
+  font-weight: 300;
+  color: var(--pv-text-muted);
+}
+
+.vp-section-title {
+  font-family: var(--pv-font-display);
+  font-size: clamp(1.7rem, 4vw, 2.8rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.vp-lede {
+  max-width: 46ch;
+  font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+  font-weight: 300;
+  line-height: 1.6;
+  letter-spacing: -0.005em;
+  color: var(--pv-text-muted);
+}
+
+.vp-body {
+  max-width: 60ch;
+  font-size: 0.98rem;
+  font-weight: 300;
+  line-height: 1.72;
+  color: var(--pv-text-muted);
+}
+
+.vp-meta {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--pv-text-dim);
+}
+
+/* --- dock navigation -------------------------------------------------- */
+
+/* One floating dock, bottom-centred, on every viewport size — visionOS does
+   not reflow its chrome, and neither does this. */
+.vp-dock {
+  position: fixed;
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+  left: 50%;
+  z-index: 8000;
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  max-width: calc(100vw - 1.5rem);
+  padding: 0.5rem;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid var(--pv-border);
+  border-radius: 999px;
+  box-shadow: var(--vp-shadow);
+  backdrop-filter: var(--vp-glass);
+  -webkit-backdrop-filter: var(--vp-glass);
+  transform: translateX(-50%);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.vp-dock::-webkit-scrollbar {
+  display: none;
+}
+
+.vp-dock__link {
+  position: relative;
+  display: grid;
+  place-items: center;
+  gap: 0.15rem;
+  min-width: 3.6rem;
+  padding: 0.55rem 0.75rem;
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: var(--pv-text-muted);
+  white-space: nowrap;
+  border-radius: 999px;
+  transition: color 0.4s var(--vp-spring), background 0.4s var(--vp-spring),
+    transform 0.4s var(--vp-spring);
+}
+
+.vp-dock__link i {
+  font-size: 1.05rem;
+}
+
+/* Dock items lift on hover — the visionOS "gaze" affordance. */
+.vp-dock__link:hover {
+  color: var(--pv-text);
+  background: var(--pv-surface-strong);
+  transform: translateY(-4px) scale(1.06);
+}
+
+.vp-dock__link.is-active {
+  color: var(--pv-text);
+  background: var(--pv-surface-strong);
+}
+
+.vp-dock__link.is-active::after {
+  content: '';
+  position: absolute;
+  bottom: 0.15rem;
+  width: 0.3rem;
+  height: 0.3rem;
+  background: var(--pv-accent);
+  border-radius: 50%;
+}
+
+/* --- glass surfaces --------------------------------------------------- */
+
+.vp-glass {
+  position: relative;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid var(--pv-border);
+  border-radius: var(--pv-radius);
+  box-shadow: var(--vp-shadow);
+  backdrop-filter: var(--vp-glass);
+  -webkit-backdrop-filter: var(--vp-glass);
+  transition: transform 0.55s var(--vp-spring), background 0.45s ease,
+    border-color 0.45s ease, box-shadow 0.55s ease;
+}
+
+/* Top-edge specular — glass catching the key light. */
+.vp-glass::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 8%;
+  right: 8%;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.75), transparent);
+  border-radius: inherit;
+}
+
+.vp-glass:hover {
+  background: rgba(255, 255, 255, 0.11);
+  border-color: var(--pv-border-strong);
+  transform: translateY(-5px);
+  box-shadow: 0 44px 100px -28px rgba(0, 0, 0, 0.9);
+}
+
+/* --- buttons ---------------------------------------------------------- */
+
+.vp-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.9rem 1.8rem;
+  font-family: var(--pv-font);
+  font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--pv-text);
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid var(--pv-border);
+  border-radius: 999px;
+  box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.7);
+  backdrop-filter: var(--vp-glass);
+  -webkit-backdrop-filter: var(--vp-glass);
+  transition: transform 0.45s var(--vp-spring), background 0.35s ease, box-shadow 0.4s ease;
+}
+
+.vp-btn:hover {
+  background: rgba(255, 255, 255, 0.22);
+  transform: scale(1.04);
+  box-shadow: 0 18px 44px -14px rgba(0, 0, 0, 0.8);
+}
+
+.vp-btn:active {
+  transform: scale(0.98);
+}
+
+.vp-btn--primary {
+  color: var(--pv-accent-contrast);
+  background: #ffffff;
+  border-color: transparent;
+}
+
+.vp-btn--primary:hover {
+  background: #ffffff;
+}
+
+.vp-btn--small {
+  padding: 0.55rem 1.15rem;
+  font-size: 0.82rem;
+}
+
+.vp-btn[aria-disabled='true'] {
+  cursor: not-allowed;
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+/* --- layout ----------------------------------------------------------- */
+
+.vp-page {
+  padding-top: clamp(5rem, 12vh, 9rem);
+  /* Bottom padding clears the dock on every size. */
+  padding-bottom: clamp(8rem, 14vw, 12rem);
+}
+
+.vp-hero {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  text-align: center;
+}
+
+.vp-grid {
+  display: grid;
+  gap: clamp(1rem, 2vw, 1.75rem);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  margin-top: 3rem;
+}
+
+/* --- cards ------------------------------------------------------------ */
+
+.vp-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+}
+
+.vp-card__media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: calc(var(--pv-radius) - 1px) calc(var(--pv-radius) - 1px) 0 0;
+}
+
+.vp-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.9s var(--vp-spring);
+}
+
+.vp-card:hover .vp-card__media img {
+  transform: scale(1.06);
+}
+
+.vp-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: 1.5rem;
+}
+
+.vp-card__title {
+  font-family: var(--pv-font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.vp-card__desc {
+  flex: 1;
+  font-size: 0.88rem;
+  font-weight: 300;
+  line-height: 1.65;
+  color: var(--pv-text-muted);
+}
+
+.vp-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.vp-pill {
+  padding: 0.22rem 0.7rem;
+  font-size: 0.72rem;
+  font-weight: 400;
+  color: var(--pv-text-muted);
+  background: var(--pv-surface);
+  border-radius: 999px;
+}
+
+.vp-card__actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+/* --- skills ----------------------------------------------------------- */
+
+.vp-skill {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.7rem 0;
+}
+
+.vp-skill__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+
+.vp-skill__pct {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--pv-text-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+.vp-skill__track {
+  height: 5px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+}
+
+.vp-skill__fill {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(to right, var(--pv-accent), var(--pv-accent-2));
+  border-radius: inherit;
+  transition: width 1.1s var(--vp-spring);
+}
+
+/* --- timeline --------------------------------------------------------- */
+
+.vp-timeline {
+  display: grid;
+  gap: 1rem;
+  margin-top: 3rem;
+}
+
+/* --- forms ------------------------------------------------------------ */
+
+.vp-field {
+  display: grid;
+  gap: 0.45rem;
+  margin-bottom: 1.1rem;
+  text-align: left;
+}
+
+.vp-field label {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--pv-text-muted);
+}
+
+.vp-field input,
+.vp-field textarea {
+  width: 100%;
+  padding: 0.9rem 1.15rem;
+  font-family: var(--pv-font);
+  font-size: 0.95rem;
+  font-weight: 300;
+  color: var(--pv-text);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--pv-border);
+  border-radius: var(--pv-radius-sm);
+  transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.vp-field input:focus,
+.vp-field textarea:focus {
+  outline: none;
+  background: rgba(255, 255, 255, 0.14);
+  border-color: var(--pv-border-strong);
+  box-shadow: 0 0 0 4px rgba(122, 168, 255, 0.22);
+}
+
+.vp-field textarea {
+  min-height: 9rem;
+  resize: vertical;
+}
+
+.vp-field__error {
+  font-size: 0.78rem;
+  color: #ffb4b4;
+}
+
+.vp-field--invalid input,
+.vp-field--invalid textarea {
+  border-color: #ffb4b4;
+}
+
+/* --- footer ----------------------------------------------------------- */
+
+.vp-footer {
+  position: relative;
+  z-index: 1;
+  padding: 4rem 0 8rem;
+  text-align: center;
+}
+
+.vp-footer__socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  justify-content: center;
+  margin: 2rem 0;
+}
+
+.vp-footer__social {
+  display: grid;
+  place-items: center;
+  width: 2.8rem;
+  height: 2.8rem;
+  color: var(--pv-text-muted);
+  background: var(--pv-surface);
+  border: 1px solid var(--pv-border);
+  border-radius: 50%;
+  backdrop-filter: var(--vp-glass);
+  -webkit-backdrop-filter: var(--vp-glass);
+  transition: transform 0.45s var(--vp-spring), background 0.3s ease, color 0.3s ease;
+}
+
+.vp-footer__social:hover {
+  color: var(--pv-text);
+  background: var(--pv-surface-strong);
+  transform: translateY(-4px) scale(1.08);
+}
+
+/* --- loader ----------------------------------------------------------- */
+
+.vp-boot {
+  position: fixed;
+  inset: 0;
+  z-index: 10045;
+  display: grid;
+  place-items: center;
+  background: #0a0a12;
+  animation: vp-boot-out 0.8s ease 2.2s forwards;
+}
+
+@keyframes vp-boot-out {
+  to { opacity: 0; visibility: hidden; }
+}
+
+/* Three panes settling into place, then a fade — the visionOS cold start. */
+.vp-boot__panes {
+  position: relative;
+  width: min(16rem, 55vw);
+  aspect-ratio: 1;
+}
+
+.vp-boot__pane {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid var(--pv-border);
+  border-radius: 2rem;
+  backdrop-filter: var(--vp-glass);
+  -webkit-backdrop-filter: var(--vp-glass);
+  opacity: 0;
+  animation: vp-pane 1.5s var(--vp-spring) forwards;
+}
+
+.vp-boot__pane:nth-child(1) { animation-delay: 0.05s; }
+.vp-boot__pane:nth-child(2) { animation-delay: 0.22s; }
+.vp-boot__pane:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes vp-pane {
+  0% { opacity: 0; transform: scale(0.6) translateY(2rem) rotate(-6deg); }
+  100% { opacity: 1; transform: scale(1) translateY(0) rotate(var(--vp-pane-rot, 0deg)); }
+}
+
+.vp-boot__pane:nth-child(1) { --vp-pane-rot: -7deg; }
+.vp-boot__pane:nth-child(2) { --vp-pane-rot: 4deg; }
+
+/* --- cursor ----------------------------------------------------------- */
+
+.vp-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9500;
+  pointer-events: none;
+}
+
+.vp-cursor__pos {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform;
+}
+
+/* A soft gaze disc rather than a pointer — spatial UI has no arrow. */
+.vp-cursor__gaze {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  margin: -15px 0 0 -15px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.42) 0%, transparent 68%);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 50%;
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  transition: width 0.45s var(--vp-spring), height 0.45s var(--vp-spring),
+    margin 0.45s var(--vp-spring), background 0.35s ease;
+}
+
+.vp-cursor.is-active .vp-cursor__gaze {
+  width: 58px;
+  height: 58px;
+  margin: -29px 0 0 -29px;
+  background: radial-gradient(circle, rgba(122, 168, 255, 0.32) 0%, transparent 70%);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  [data-pv-theme='visionpro'].pv-root,
+  [data-pv-theme='visionpro'] a,
+  [data-pv-theme='visionpro'] button,
+  [data-pv-theme='visionpro'] input,
+  [data-pv-theme='visionpro'] textarea {
+    cursor: none;
+  }
+}
+
+/* --- 404 -------------------------------------------------------------- */
+
+.vp-404__code {
+  font-family: var(--pv-font-display);
+  font-size: clamp(5rem, 20vw, 13rem);
+  font-weight: 200;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  color: var(--pv-text-dim);
+}
+
+/* --- easter egg ------------------------------------------------------- */
+
+.vp-bloom {
+  position: fixed;
+  inset: 0;
+  z-index: 9200;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  backdrop-filter: blur(60px) saturate(220%) brightness(1.25);
+  -webkit-backdrop-filter: blur(60px) saturate(220%) brightness(1.25);
+  animation: vp-bloom 3.2s var(--vp-spring) forwards;
+}
+
+.vp-bloom p {
+  font-family: var(--pv-font-display);
+  font-size: clamp(1.2rem, 4vw, 2.6rem);
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  color: #fff;
+}
+
+@keyframes vp-bloom {
+  0% { opacity: 0; }
+  20% { opacity: 1; }
+  75% { opacity: 1; }
+  100% { opacity: 0; visibility: hidden; }
+}
+
+/* --- reduced transparency ---------------------------------------------- */
+
+/* Heavy backdrop-filter is the whole theme, but it is also a documented
+   accessibility problem and a real GPU cost. Anyone who has asked the OS to
+   reduce transparency gets opaque panels instead. */
+@media (prefers-reduced-transparency: reduce) {
+  [data-pv-theme='visionpro'] .vp-glass,
+  [data-pv-theme='visionpro'] .vp-dock,
+  [data-pv-theme='visionpro'] .vp-btn,
+  [data-pv-theme='visionpro'] .vp-footer__social {
+    background: #171826;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+/* Performance mode drops the blur too — backdrop-filter over a live WebGL
+   canvas is one of the most expensive things a browser can be asked to do. */
+[data-pv-theme='visionpro'][data-pv-tier='low'] .vp-glass,
+[data-pv-theme='visionpro'][data-pv-tier='low'] .vp-dock,
+[data-pv-theme='visionpro'][data-pv-tier='low'] .vp-btn {
+  background: rgba(23, 24, 38, 0.92);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* --- responsive ------------------------------------------------------- */
+
+@media (max-width: 767px) {
+  .vp-dock__link {
+    min-width: 3rem;
+    padding: 0.5rem 0.5rem;
+  }
+
+  .vp-dock__link span {
+    display: none;
+  }
+
+  .vp-hero {
+    min-height: auto;
+    padding: 6rem 0 3rem;
+  }
+}

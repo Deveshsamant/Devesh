@@ -47,6 +47,17 @@ export const PREMIUM_THEMES = [
     accent: '#ff7a1a',
     load: () => import(/* webpackChunkName: "pt-lobby" */ '../themes/lobby'),
   },
+  {
+    id: 'visionpro',
+    name: 'Luxury Spatial Glass',
+    tagline: 'Vision Pro',
+    description:
+      'Ultra-premium glass. Floating refractive panels, a bottom dock, spring motion, and depth as the only axis anything moves on.',
+    swatch: ['#7aa8ff', '#ff9ecb', '#0a0a12'],
+    preview: 'linear-gradient(135deg, #0a0a12 0%, #7aa8ff 50%, #ff9ecb 100%)',
+    accent: '#7aa8ff',
+    load: () => import(/* webpackChunkName: "pt-visionpro" */ '../themes/visionpro'),
+  },
 ];
 
 export const DEFAULT_PREMIUM_THEME = 'cyberpunk';
