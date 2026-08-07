@@ -1,0 +1,846 @@
+/**
+ * Theme 5 — J.A.R.V.I.S. Interface.
+ *
+ * Everything is drawn, nothing is filled. Where Vision Pro is all soft frosted
+ * surfaces, this is hairline strokes, corner brackets, radial gauges and
+ * scanning sweeps over near-black. Panels have no background at all — only
+ * borders and a faint tint — which is what makes it read as a heads-up display
+ * projected over the world rather than a set of cards sitting on it.
+ *
+ * Scoped to [data-pv-theme='jarvis'].
+ */
+
+[data-pv-theme='jarvis'] {
+  --pv-bg: #02060c;
+  --pv-bg-elevated: rgba(79, 215, 255, 0.04);
+  --pv-surface: rgba(79, 215, 255, 0.05);
+  --pv-surface-strong: rgba(79, 215, 255, 0.11);
+  --pv-border: rgba(79, 215, 255, 0.3);
+  --pv-border-strong: rgba(79, 215, 255, 0.7);
+
+  --pv-text: #d6f4ff;
+  --pv-text-muted: rgba(214, 244, 255, 0.62);
+  --pv-text-dim: rgba(214, 244, 255, 0.36);
+
+  --pv-accent: #4fd7ff;
+  --pv-accent-2: #ffb545;
+  --pv-accent-contrast: #02060c;
+
+  --pv-font: 'Segoe UI', 'Roboto', system-ui, -apple-system, sans-serif;
+  --pv-font-display: 'Segoe UI', 'Roboto', system-ui, sans-serif;
+  --pv-font-mono: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  --pv-tracking: 0.06em;
+
+  --pv-radius: 0;
+  --pv-radius-sm: 0;
+  --pv-radius-lg: 0;
+
+  --jv-glow: 0 0 18px rgba(79, 215, 255, 0.45);
+  --jv-glow-gold: 0 0 18px rgba(255, 181, 69, 0.45);
+}
+
+[data-pv-theme='jarvis'] .jv-hud {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+}
+
+/* Full-screen HUD furniture: corner brackets and a horizon line, drawn once
+   over everything and never interactive. */
+[data-pv-theme='jarvis']::after {
+  content: '';
+  position: fixed;
+  inset: 1rem;
+  z-index: 9000;
+  pointer-events: none;
+  border: 1px solid rgba(79, 215, 255, 0.14);
+  clip-path: polygon(
+    0 0, 3rem 0, 3rem 1px, calc(100% - 3rem) 1px, calc(100% - 3rem) 0, 100% 0,
+    100% 3rem, calc(100% - 1px) 3rem, calc(100% - 1px) calc(100% - 3rem), 100% calc(100% - 3rem),
+    100% 100%, calc(100% - 3rem) 100%, calc(100% - 3rem) calc(100% - 1px), 3rem calc(100% - 1px),
+    3rem 100%, 0 100%, 0 calc(100% - 3rem), 1px calc(100% - 3rem), 1px 3rem, 0 3rem
+  );
+}
+
+/* --- typography ------------------------------------------------------- */
+
+.jv-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--pv-font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.36em;
+  text-transform: uppercase;
+  color: var(--pv-accent);
+}
+
+.jv-eyebrow::before {
+  content: '';
+  width: 0.42rem;
+  height: 0.42rem;
+  background: var(--pv-accent-2);
+  box-shadow: var(--jv-glow-gold);
+  transform: rotate(45deg);
+  animation: jv-blink calc(1.6s / var(--pv-speed)) steps(1) infinite;
+}
+
+@keyframes jv-blink {
+  0%, 60% { opacity: 1; }
+  61%, 100% { opacity: 0.15; }
+}
+
+.jv-title {
+  font-family: var(--pv-font-display);
+  font-size: clamp(2.4rem, 7.5vw, 5.5rem);
+  font-weight: 200;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.jv-title strong {
+  font-weight: 600;
+  color: var(--pv-accent);
+  text-shadow: var(--jv-glow);
+}
+
+.jv-section-title {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-family: var(--pv-font-display);
+  font-size: clamp(1.1rem, 2.4vw, 1.5rem);
+  font-weight: 300;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+/* Section headings trail a rule to the edge — instrument panel labelling. */
+.jv-section-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, var(--pv-border), transparent);
+}
+
+.jv-body {
+  max-width: 60ch;
+  font-size: 0.92rem;
+  font-weight: 300;
+  line-height: 1.8;
+  color: var(--pv-text-muted);
+}
+
+.jv-mono {
+  font-family: var(--pv-font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--pv-text-dim);
+}
+
+/* --- radial navigation ------------------------------------------------ */
+
+/* An arc of buttons hugging the right edge — the HUD's control cluster. */
+.jv-nav {
+  position: fixed;
+  top: 50%;
+  right: clamp(0.75rem, 2.5vw, 2rem);
+  z-index: 8000;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  transform: translateY(-50%);
+}
+
+.jv-nav__link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding: 0.55rem 0.9rem;
+  font-family: var(--pv-font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--pv-text-dim);
+  border: 1px solid transparent;
+  border-right-width: 2px;
+  transition: color 0.25s ease, border-color 0.25s ease, background 0.25s ease,
+    padding-right 0.25s ease;
+}
+
+.jv-nav__link:hover {
+  color: var(--pv-text);
+  background: var(--pv-surface);
+  border-color: var(--pv-border);
+  padding-right: 1.4rem;
+}
+
+.jv-nav__link.is-active {
+  color: var(--pv-accent);
+  background: var(--pv-surface);
+  border-right-color: var(--pv-accent);
+  box-shadow: var(--jv-glow);
+}
+
+.jv-nav__dot {
+  width: 0.35rem;
+  height: 0.35rem;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+
+/* --- layout ----------------------------------------------------------- */
+
+.jv-page {
+  padding-top: clamp(4.5rem, 10vh, 7rem);
+  padding-bottom: var(--pv-section-y);
+  /* Clear the right-hand nav cluster on desktop. */
+  padding-right: clamp(1rem, 14vw, 12rem);
+}
+
+.jv-hero {
+  display: flex;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding-right: clamp(1rem, 14vw, 12rem);
+}
+
+.jv-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  margin-top: 2.5rem;
+}
+
+/* --- HUD panels ------------------------------------------------------- */
+
+/* No fill — only a hairline and corner brackets. */
+.jv-panel {
+  position: relative;
+  padding: clamp(1.15rem, 2.4vw, 1.75rem);
+  background: linear-gradient(160deg, rgba(79, 215, 255, 0.05), transparent 70%);
+  border: 1px solid var(--pv-border);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+/* Brackets are drawn with two pseudo-elements rather than four elements. */
+.jv-panel::before,
+.jv-panel::after {
+  content: '';
+  position: absolute;
+  width: 0.9rem;
+  height: 0.9rem;
+  border: 2px solid var(--pv-accent);
+  transition: border-color 0.3s ease;
+}
+
+.jv-panel::before {
+  top: -1px;
+  left: -1px;
+  border-right: 0;
+  border-bottom: 0;
+}
+
+.jv-panel::after {
+  right: -1px;
+  bottom: -1px;
+  border-left: 0;
+  border-top: 0;
+}
+
+.jv-panel:hover {
+  background: linear-gradient(160deg, rgba(79, 215, 255, 0.1), transparent 70%);
+  border-color: var(--pv-border-strong);
+  box-shadow: var(--jv-glow);
+}
+
+/* --- buttons ---------------------------------------------------------- */
+
+.jv-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.75rem 1.6rem;
+  overflow: hidden;
+  font-family: var(--pv-font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--pv-accent);
+  background: transparent;
+  border: 1px solid var(--pv-border);
+  transition: color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* A scan line sweeps across on hover rather than a fill — this HUD scans. */
+.jv-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -40%;
+  width: 40%;
+  background: linear-gradient(to right, transparent, rgba(79, 215, 255, 0.35), transparent);
+  transition: transform 0.55s ease;
+}
+
+.jv-btn:hover {
+  color: var(--pv-text);
+  border-color: var(--pv-accent);
+  box-shadow: var(--jv-glow);
+}
+
+.jv-btn:hover::before {
+  transform: translateX(350%);
+}
+
+.jv-btn--gold {
+  color: var(--pv-accent-2);
+  border-color: rgba(255, 181, 69, 0.45);
+}
+
+.jv-btn--gold:hover {
+  border-color: var(--pv-accent-2);
+  box-shadow: var(--jv-glow-gold);
+}
+
+.jv-btn--small {
+  padding: 0.45rem 1rem;
+  font-size: 0.62rem;
+}
+
+.jv-btn[aria-disabled='true'] {
+  color: var(--pv-text-dim);
+  cursor: not-allowed;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* --- radial gauges ---------------------------------------------------- */
+
+/* Skills as circular gauges. stroke-dashoffset is animated rather than a
+   width, which is what makes them read as instruments. */
+.jv-gauges {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr));
+  margin-top: 1rem;
+}
+
+.jv-gauge {
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+
+.jv-gauge svg {
+  width: 100%;
+  max-width: 6rem;
+  transform: rotate(-90deg);
+}
+
+.jv-gauge__track {
+  fill: none;
+  stroke: rgba(79, 215, 255, 0.14);
+  stroke-width: 4;
+}
+
+.jv-gauge__value {
+  fill: none;
+  stroke: var(--pv-accent);
+  stroke-width: 4;
+  stroke-linecap: round;
+  filter: drop-shadow(var(--jv-glow));
+  transition: stroke-dashoffset 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.jv-gauge__num {
+  margin-top: -3.4rem;
+  margin-bottom: 1.4rem;
+  font-family: var(--pv-font-mono);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--pv-accent);
+}
+
+.jv-gauge__label {
+  font-size: 0.72rem;
+  font-weight: 300;
+  letter-spacing: 0.08em;
+  color: var(--pv-text-muted);
+}
+
+/* --- target cards ----------------------------------------------------- */
+
+.jv-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 0;
+}
+
+.jv-card__media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-bottom: 1px solid var(--pv-border);
+}
+
+.jv-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(0.75) brightness(0.6) contrast(1.2);
+  transition: filter 0.45s ease, transform 0.7s ease;
+}
+
+.jv-card:hover .jv-card__media img {
+  filter: grayscale(0.1) brightness(0.95) contrast(1.05);
+  transform: scale(1.05);
+}
+
+/* Continuous scan line over target imagery. */
+.jv-card__media::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(to right, transparent, var(--pv-accent), transparent);
+  box-shadow: var(--jv-glow);
+  animation: jv-scan calc(3.4s / var(--pv-speed)) linear infinite;
+  pointer-events: none;
+}
+
+@keyframes jv-scan {
+  0% { top: 0; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+
+.jv-card__lock {
+  position: absolute;
+  top: 0.6rem;
+  left: 0.6rem;
+  font-family: var(--pv-font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.2em;
+  color: var(--pv-accent-2);
+  text-shadow: var(--jv-glow-gold);
+}
+
+.jv-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 1.1rem;
+}
+
+.jv-card__title {
+  font-size: 1.05rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.jv-card__desc {
+  flex: 1;
+  font-size: 0.82rem;
+  font-weight: 300;
+  line-height: 1.65;
+  color: var(--pv-text-muted);
+}
+
+.jv-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.jv-tag {
+  padding: 0.15rem 0.5rem;
+  font-family: var(--pv-font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+  color: var(--pv-text-muted);
+  border: 1px solid var(--pv-border);
+}
+
+.jv-card__actions {
+  display: flex;
+  gap: 0.4rem;
+  margin-top: 0.35rem;
+}
+
+/* --- log timeline ----------------------------------------------------- */
+
+.jv-log {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.jv-log__row {
+  display: grid;
+  gap: 0.35rem;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--pv-border);
+  border-left: 2px solid var(--pv-accent-2);
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.jv-log__row:hover {
+  background: var(--pv-surface);
+  transform: translateX(-4px);
+}
+
+/* --- forms ------------------------------------------------------------ */
+
+.jv-field {
+  display: grid;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+}
+
+.jv-field label {
+  font-family: var(--pv-font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--pv-text-dim);
+}
+
+.jv-field input,
+.jv-field textarea {
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  font-family: var(--pv-font);
+  font-size: 0.9rem;
+  font-weight: 300;
+  color: var(--pv-text);
+  background: rgba(79, 215, 255, 0.04);
+  border: 1px solid var(--pv-border);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.jv-field input:focus,
+.jv-field textarea:focus {
+  outline: none;
+  background: rgba(79, 215, 255, 0.09);
+  border-color: var(--pv-accent);
+  box-shadow: var(--jv-glow);
+}
+
+.jv-field textarea {
+  min-height: 8.5rem;
+  resize: vertical;
+}
+
+.jv-field__error {
+  font-family: var(--pv-font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #ff7a7a;
+}
+
+.jv-field--invalid input,
+.jv-field--invalid textarea {
+  border-color: #ff7a7a;
+}
+
+/* --- footer ----------------------------------------------------------- */
+
+.jv-footer {
+  position: relative;
+  z-index: 1;
+  padding: 2.5rem 0 3rem;
+  border-top: 1px solid var(--pv-border);
+}
+
+.jv-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  padding-right: clamp(1rem, 14vw, 12rem);
+}
+
+.jv-footer__socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-left: auto;
+}
+
+.jv-footer__social {
+  display: grid;
+  place-items: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  color: var(--pv-text-muted);
+  border: 1px solid var(--pv-border);
+  transition: color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.jv-footer__social:hover {
+  color: var(--pv-accent);
+  border-color: var(--pv-accent);
+  box-shadow: var(--jv-glow);
+}
+
+/* --- boot ------------------------------------------------------------- */
+
+.jv-boot {
+  position: fixed;
+  inset: 0;
+  z-index: 10045;
+  display: grid;
+  place-items: center;
+  background: #02060c;
+  animation: jv-boot-out 0.6s ease 2.7s forwards;
+}
+
+@keyframes jv-boot-out {
+  to { opacity: 0; visibility: hidden; }
+}
+
+.jv-boot__rings {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(17rem, 58vw);
+  aspect-ratio: 1;
+}
+
+.jv-boot__ring {
+  position: absolute;
+  border: 1px solid transparent;
+  border-radius: 50%;
+}
+
+.jv-boot__ring:nth-child(1) {
+  inset: 0;
+  border-top-color: var(--pv-accent);
+  border-right-color: var(--pv-accent);
+  animation: jv-spin 1.4s linear infinite;
+}
+
+.jv-boot__ring:nth-child(2) {
+  inset: 14%;
+  border-bottom-color: var(--pv-accent-2);
+  border-left-color: var(--pv-accent-2);
+  animation: jv-spin 1.9s linear infinite reverse;
+}
+
+.jv-boot__ring:nth-child(3) {
+  inset: 28%;
+  border-top-color: var(--pv-accent);
+  border-left-color: var(--pv-accent);
+  animation: jv-spin 2.6s linear infinite;
+}
+
+@keyframes jv-spin {
+  to { transform: rotate(360deg); }
+}
+
+.jv-boot__core {
+  width: 22%;
+  aspect-ratio: 1;
+  background: radial-gradient(circle, #bff2ff, var(--pv-accent) 60%, transparent 72%);
+  border-radius: 50%;
+  animation: jv-pulse calc(1.5s / var(--pv-speed)) ease-in-out infinite;
+}
+
+@keyframes jv-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.14); opacity: 0.75; }
+}
+
+.jv-boot__lines {
+  position: absolute;
+  bottom: clamp(2rem, 8vh, 5rem);
+  left: 50%;
+  width: min(30rem, 84vw);
+  transform: translateX(-50%);
+  text-align: center;
+}
+
+/* --- cursor ----------------------------------------------------------- */
+
+.jv-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9500;
+  pointer-events: none;
+}
+
+.jv-cursor__pos {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform;
+}
+
+.jv-cursor__ring {
+  position: absolute;
+  width: 42px;
+  height: 42px;
+  margin: -21px 0 0 -21px;
+  border: 1px solid var(--pv-accent);
+  border-radius: 50%;
+  border-style: dashed;
+  animation: jv-spin 6s linear infinite;
+  transition: width 0.25s ease, height 0.25s ease, margin 0.25s ease, border-color 0.25s ease;
+}
+
+.jv-cursor.is-active .jv-cursor__ring {
+  width: 62px;
+  height: 62px;
+  margin: -31px 0 0 -31px;
+  border-color: var(--pv-accent-2);
+}
+
+.jv-cursor__cross {
+  position: absolute;
+  background: var(--pv-accent);
+}
+
+.jv-cursor__cross:nth-child(1) { top: -1px; left: -9px; width: 18px; height: 1px; }
+.jv-cursor__cross:nth-child(2) { top: -9px; left: -1px; width: 1px; height: 18px; }
+
+/* Live coordinate readout beside the cursor — the HUD is always measuring. */
+.jv-cursor__readout {
+  position: absolute;
+  top: 26px;
+  left: 26px;
+  font-family: var(--pv-font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.14em;
+  color: var(--pv-accent);
+  white-space: nowrap;
+  opacity: 0.75;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  [data-pv-theme='jarvis'].pv-root,
+  [data-pv-theme='jarvis'] a,
+  [data-pv-theme='jarvis'] button,
+  [data-pv-theme='jarvis'] input,
+  [data-pv-theme='jarvis'] textarea {
+    cursor: none;
+  }
+}
+
+/* --- 404 -------------------------------------------------------------- */
+
+.jv-404__code {
+  font-family: var(--pv-font-display);
+  font-size: clamp(5rem, 20vw, 13rem);
+  font-weight: 200;
+  line-height: 0.85;
+  letter-spacing: 0.06em;
+  color: var(--pv-accent);
+  text-shadow: var(--jv-glow);
+}
+
+/* --- easter egg ------------------------------------------------------- */
+
+.jv-suit {
+  position: fixed;
+  inset: 0;
+  z-index: 9200;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  background: radial-gradient(circle at center, rgba(255, 181, 69, 0.22), transparent 62%);
+  animation: jv-suit 3.4s ease forwards;
+}
+
+.jv-suit p {
+  font-family: var(--pv-font-mono);
+  font-size: clamp(0.9rem, 3.5vw, 2rem);
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--pv-accent-2);
+  text-shadow: 0 0 34px rgba(255, 181, 69, 0.8);
+}
+
+@keyframes jv-suit {
+  0% { opacity: 0; }
+  18% { opacity: 1; }
+  82% { opacity: 1; }
+  100% { opacity: 0; visibility: hidden; }
+}
+
+/* --- responsive ------------------------------------------------------- */
+
+@media (max-width: 1023px) {
+  .jv-nav {
+    top: auto;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    flex-direction: row;
+    gap: 0.25rem;
+    padding: 0.5rem 0.75rem;
+    overflow-x: auto;
+    background: rgba(2, 6, 12, 0.94);
+    border-top: 1px solid var(--pv-border);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    scrollbar-width: none;
+    transform: none;
+  }
+
+  .jv-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .jv-nav__link {
+    border-right-width: 1px;
+    border-bottom-width: 2px;
+    white-space: nowrap;
+  }
+
+  .jv-nav__link:hover {
+    padding-right: 0.9rem;
+  }
+
+  .jv-nav__link.is-active {
+    border-right-color: transparent;
+    border-bottom-color: var(--pv-accent);
+  }
+
+  .jv-page,
+  .jv-hero,
+  .jv-footer__inner {
+    padding-right: var(--pv-gutter);
+  }
+
+  .jv-page {
+    padding-bottom: 6rem;
+  }
+
+  .jv-hero {
+    min-height: auto;
+    padding-top: 5rem;
+    padding-bottom: 4rem;
+  }
+
+  [data-pv-theme='jarvis']::after {
+    display: none;
+  }
+}

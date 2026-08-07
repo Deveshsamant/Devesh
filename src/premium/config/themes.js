@@ -58,6 +58,17 @@ export const PREMIUM_THEMES = [
     accent: '#7aa8ff',
     load: () => import(/* webpackChunkName: "pt-visionpro" */ '../themes/visionpro'),
   },
+  {
+    id: 'jarvis',
+    name: 'J.A.R.V.I.S. Interface',
+    tagline: 'Heads-Up Display',
+    description:
+      'Everything drawn, nothing filled. Hairline strokes, radial gauges, a gyroscope reactor core, radar sweep, and a cursor that reads out live coordinates.',
+    swatch: ['#4fd7ff', '#ffb545', '#02060c'],
+    preview: 'linear-gradient(135deg, #02060c 0%, #4fd7ff 55%, #ffb545 100%)',
+    accent: '#4fd7ff',
+    load: () => import(/* webpackChunkName: "pt-jarvis" */ '../themes/jarvis'),
+  },
 ];
 
 export const DEFAULT_PREMIUM_THEME = 'cyberpunk';
