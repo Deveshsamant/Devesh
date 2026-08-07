@@ -5,6 +5,9 @@ import './styles.css';
 import './App.css';
 // Additive: styles only the new Regular/Premium switch inside the theme modal.
 import './modeSwitch.css';
+// Additive responsive layer for the original themes. Imported last so it wins
+// at equal specificity; the original stylesheets are left byte-identical.
+import './responsive.css';
 import Navigation from './components/Navigation';
 import Hero from './components/Hero';
 import GamingCSShowcase from './components/GamingCSShowcase';

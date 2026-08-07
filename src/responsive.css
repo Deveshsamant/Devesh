@@ -1,0 +1,449 @@
+/**
+ * Responsive layer for the ORIGINAL themes.
+ *
+ * This is deliberately a separate file rather than edits to styles.css /
+ * App.css / Navigation.css. Those files are shared by all 30 original themes
+ * and are the rollback point for the whole site; keeping them byte-identical
+ * means nothing here can regress a desktop layout that already worked, and the
+ * whole layer can be removed by deleting one import.
+ *
+ * It is imported last in App.js, so at equal specificity these rules win.
+ *
+ * Every rule below addresses something measured as broken or missing, not a
+ * style preference. The original desktop design is untouched.
+ */
+
+/* ======================================================================
+   1. Mobile navigation — the critical fix
+   ======================================================================
+
+   App.css line ~1544 sets `.nav-links { display: none }` inside
+   @media (max-width: 768px), and it loads after Navigation.css which tries to
+   show them. There is no hamburger, no drawer, no replacement of any kind — so
+   on every phone the only interactive element in the header was the theme
+   button. About, Projects, My Apps, Certifications, Hobbies and Contact were
+   all unreachable.
+
+   Restored as a horizontally scrollable row: no JavaScript, no markup change,
+   and no change to the desktop nav. Seven links do not fit across 360px, so
+   the row scrolls rather than wrapping into a header three rows tall.
+   ====================================================================== */
+
+@media (max-width: 768px) {
+  .App .nav-container {
+    /* Stack brand above the link row so the links get the full width. */
+    flex-wrap: wrap;
+    gap: 0.5rem 0.75rem;
+    padding: 0.75rem 1rem;
+  }
+
+  .App .nav-links {
+    display: flex !important;
+    order: 3;
+    flex: 1 0 100%;
+    gap: 0.35rem;
+    justify-content: flex-start;
+    /* The scroller. overscroll-behavior-x stops a horizontal swipe at the end
+       of the list from triggering the browser's back-navigation gesture. */
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    /* Snap so links land cleanly instead of half-cut at the edge. */
+    scroll-snap-type: x proximity;
+    padding-bottom: 0.15rem;
+  }
+
+  .App .nav-links::-webkit-scrollbar {
+    display: none;
+  }
+
+  .App .nav-links .nav-link {
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+    white-space: nowrap;
+    /* 44px minimum touch target. */
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    padding: 0.5rem 0.85rem;
+  }
+
+  /* Fade at the right edge as an affordance that the row continues. Applied to
+     the container, not the scroller, so it does not scroll away with content. */
+  .App .nav-container::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: 0.75rem;
+    width: 2.5rem;
+    height: 44px;
+    background: linear-gradient(to left, var(--bg-primary, #0a0a0f), transparent);
+    pointer-events: none;
+  }
+
+  .App .nav-brand {
+    order: 1;
+    flex: 1 1 auto;
+    min-width: 0;
+    /* Long names must not push the theme button off-screen. */
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .App .theme-toggle {
+    order: 2;
+    flex: 0 0 auto;
+  }
+}
+
+/* The page content sits below a fixed header that is now two rows tall on
+   mobile, so anything relying on the old single-row height needs clearing. */
+@media (max-width: 768px) {
+  .App .hero,
+  .App .about-hero,
+  .App .projects-hero,
+  .App .certifications-hero,
+  .App .contact-hero,
+  .App .hobbies-hero,
+  .App .myapps-hero {
+    padding-top: 8.5rem;
+  }
+}
+
+/* ======================================================================
+   2. Small phones (≤380px)
+   ======================================================================
+   The originals stop at a 480px breakpoint. Below ~380px several headings
+   and stat rows still overflow their own padding.
+   ====================================================================== */
+
+@media (max-width: 380px) {
+  .App {
+    /* Belt and braces: nothing in the original layout should scroll
+       horizontally, and on a 320px phone a single long word can do it. */
+    overflow-x: hidden;
+  }
+
+  .App .title-line,
+  .App .hero-title .title-main {
+    font-size: 2rem;
+    line-height: 1.1;
+  }
+
+  .App .title-subtitle {
+    font-size: 1rem;
+  }
+
+  .App .section-title {
+    font-size: 1.5rem;
+  }
+
+  /* Stat and hobby grids that stay 2-up below 380px leave ~150px per cell,
+     which is not enough for the numbers plus their labels. */
+  .App .mission-stats,
+  .App .hobby-stats,
+  .App .project-stats {
+    grid-template-columns: 1fr;
+  }
+
+  /* Long words — email addresses, package names — are the main overflow
+     source at this width. */
+  .App p,
+  .App h1,
+  .App h2,
+  .App h3,
+  .App .method-link,
+  .App .username span {
+    overflow-wrap: break-word;
+    word-break: break-word;
+  }
+}
+
+/* ======================================================================
+   3. Landscape phones and short windows
+   ======================================================================
+   The hero sections are sized against viewport height. On a 360px-tall
+   landscape phone the headline alone fills the screen and nothing else is
+   visible without scrolling.
+   ====================================================================== */
+
+@media (max-height: 560px) and (orientation: landscape) {
+  .App .hero,
+  .App .about-hero,
+  .App .projects-hero,
+  .App .certifications-hero,
+  .App .contact-hero,
+  .App .hobbies-hero,
+  .App .myapps-hero {
+    min-height: auto;
+    height: auto;
+    padding-top: 6rem;
+    padding-bottom: 2.5rem;
+  }
+
+  .App .title-line,
+  .App .hero-title .title-main {
+    font-size: clamp(1.6rem, 5vh, 2.4rem);
+  }
+
+  /* The loading screen is full-viewport and centred; in landscape its
+     orbiting icons overlap the terminal text. */
+  .cosmic-loader .gaming-icons {
+    display: none;
+  }
+}
+
+/* ======================================================================
+   4. Large desktops, ultrawide and 4K
+   ======================================================================
+   The originals contain no min-width queries at all. `.container` caps at
+   1200px, so at 2560px the site is a 1200px column with ~680px of dead space
+   each side and 16px body text. Nothing is broken — it just stops using the
+   display. The column widens in steps rather than going full-bleed, because
+   line length past roughly 90 characters hurts readability.
+   ====================================================================== */
+
+@media (min-width: 1600px) {
+  .App .container {
+    max-width: 1400px;
+  }
+}
+
+/*
+ * The real constraint is not `.container` — eleven separate layout blocks carry
+ * their own `max-width: 1200px`, so widening the container alone changed
+ * nothing. They are lifted together via a single custom property so the cap
+ * lives in one place instead of eleven.
+ *
+ * `.App` scopes it, and each selector is listed explicitly rather than using a
+ * wildcard, because several 1200px caps (modal containers, hero content) are
+ * deliberate and should not grow.
+ */
+.App {
+  --legacy-wide: 1200px;
+}
+
+.App .projects-grid,
+.App .certifications-grid,
+.App .app-cards-grid,
+.App .skills-grid,
+.App .interests-grid,
+.App .hobbies-grid,
+.App .contact-grid,
+.App .mission-content,
+.App .category-filters,
+.App .showcase-content {
+  max-width: var(--legacy-wide);
+}
+
+@media (min-width: 1600px) {
+  .App {
+    --legacy-wide: 1400px;
+  }
+
+  .App .container {
+    max-width: 1400px;
+  }
+}
+
+@media (min-width: 1920px) {
+  .App {
+    --legacy-wide: 1560px;
+  }
+
+  .App .container {
+    max-width: 1560px;
+  }
+
+  /* With the cap lifted, let the grids use the room instead of stretching
+     three cards very wide. */
+  .App .projects-grid,
+  .App .certifications-grid,
+  .App .app-cards-grid {
+    grid-template-columns: repeat(auto-fill, minmax(21rem, 1fr));
+  }
+}
+
+@media (min-width: 2560px) {
+  /* Scaling the root scales every rem in the original stylesheets at once.
+     Gated to Regular mode: premium has its own [data-premium='1'] rules and
+     the two must not both apply. */
+  html:not([data-premium='1']) {
+    font-size: 18px;
+  }
+
+  .App {
+    --legacy-wide: 1800px;
+  }
+
+  .App .container {
+    max-width: 1800px;
+  }
+}
+
+@media (min-width: 3200px) {
+  html:not([data-premium='1']) {
+    font-size: 20px;
+  }
+
+  .App {
+    --legacy-wide: 2200px;
+  }
+
+  .App .container {
+    max-width: 2200px;
+  }
+}
+
+/* ======================================================================
+   5. Television
+   ======================================================================
+   Same reasoning as the premium layer: there is no reliable "is a TV" media
+   query, so the proxy is a large viewport with no hover-capable pointer — a
+   desktop at 1920px has a mouse, a television has a remote.
+
+   Type scales up because a set is viewed from roughly ten times a monitor's
+   distance, content pulls in from the edges because many sets still overscan
+   and crop 3-5%, and the focus ring becomes prominent because a D-pad user
+   has no other way to tell where they are.
+   ====================================================================== */
+
+@media screen and (min-width: 1280px) and (hover: none) {
+  html:not([data-premium='1']) {
+    font-size: 22px;
+  }
+
+  .App .container {
+    max-width: 1500px;
+    padding-left: 4rem;
+    padding-right: 4rem;
+  }
+
+  .App .nav-container {
+    padding: 1.5rem 4rem;
+  }
+
+  /* Overscan-safe inset for anything anchored to a viewport edge. */
+  .App .footer {
+    padding-bottom: 4rem;
+  }
+
+  .App a:focus-visible,
+  .App button:focus-visible,
+  .App input:focus-visible,
+  .App textarea:focus-visible,
+  .App .theme-option:focus-visible {
+    outline: 4px solid var(--accent-primary, #00d4ff);
+    outline-offset: 5px;
+  }
+}
+
+@media screen and (min-width: 2560px) and (hover: none) {
+  html:not([data-premium='1']) {
+    font-size: 30px;
+  }
+}
+
+/* ======================================================================
+   6. Touch and pointer
+   ====================================================================== */
+
+@media (pointer: coarse) {
+  /* 44px minimum on everything tappable. min-height rather than padding so
+     the original proportions are preserved. */
+  .App .btn-primary,
+  .App .btn-secondary,
+  .App .filter-btn,
+  .App .action-btn,
+  .App .hobby-btn,
+  .App .theme-btn,
+  .App .modal-close,
+  .App .nav-link,
+  .App .social-link,
+  .App .method-link {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* The original site attaches a custom cursor and tooltips to [data-tooltip]
+     on hover. On touch these latch open on first tap and stay. */
+  .App [data-tooltip]::before,
+  .App [data-tooltip]::after {
+    display: none !important;
+  }
+
+  #custom-cursor,
+  .custom-cursor,
+  .cursor-follower {
+    display: none !important;
+  }
+}
+
+/* ======================================================================
+   7. Theme modal
+   ======================================================================
+   The modal is the one piece of chrome every visitor needs — it is how the
+   30 themes and the premium switch are reached. On a small phone the original
+   3-column grid gives ~90px cells.
+   ====================================================================== */
+
+@media (max-width: 480px) {
+  .App .theme-modal-content {
+    width: calc(100vw - 1.5rem);
+    max-height: 88vh;
+    margin: 1rem auto;
+  }
+
+  .App .theme-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 0.75rem;
+  }
+
+  .App .theme-modal-header h2 {
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 340px) {
+  .App .theme-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* ======================================================================
+   8. Print
+   ====================================================================== */
+
+@media print {
+  .App .nav-container,
+  .App .footer,
+  .App .robot-assistant,
+  .App .theme-modal,
+  .App .starfield,
+  .cosmic-loader {
+    display: none !important;
+  }
+
+  .App {
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  .App * {
+    background: transparent !important;
+    box-shadow: none !important;
+    color: #000 !important;
+    text-shadow: none !important;
+  }
+
+  /* Show link targets, since a printed page cannot be clicked. */
+  .App a[href^='http']::after {
+    content: ' (' attr(href) ')';
+    font-size: 0.8em;
+    word-break: break-all;
+  }
+}
