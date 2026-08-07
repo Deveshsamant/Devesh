@@ -80,6 +80,50 @@ export const PREMIUM_THEMES = [
     accent: '#c8a45c',
     load: () => import(/* webpackChunkName: "pt-realm" */ '../themes/realm'),
   },
+  {
+    id: 'matrix',
+    name: 'Matrix Terminal',
+    tagline: 'Shell Session',
+    description:
+      'The whole site is one terminal. Prompt lines instead of cards, GPU digital rain with a generated glyph atlas, CRT scanlines, and a block caret snapped to character cells.',
+    swatch: ['#00ff6a', '#d7ffe4', '#000806'],
+    preview: 'linear-gradient(135deg, #000806 0%, #00c853 60%, #d7ffe4 100%)',
+    accent: '#00ff6a',
+    load: () => import(/* webpackChunkName: "pt-matrix" */ '../themes/matrix'),
+  },
+  {
+    id: 'atlantis',
+    name: 'Ocean Atlantis',
+    tagline: 'Deep Water',
+    description:
+      'Submerged. Shader caustics rippling overhead, pulsing jellyfish, schooling fish, and content held in morphing bubbles — the only theme without a straight edge.',
+    swatch: ['#5fd0c5', '#ff9ecf', '#01131f'],
+    preview: 'linear-gradient(135deg, #01131f 0%, #5fd0c5 55%, #9fe8ff 100%)',
+    accent: '#5fd0c5',
+    load: () => import(/* webpackChunkName: "pt-atlantis" */ '../themes/atlantis'),
+  },
+  {
+    id: 'blueprint',
+    name: 'Architect Blueprint',
+    tagline: 'Drawing Set',
+    description:
+      'A drawing sheet, not a page. Title-blocked frames with sheet numbers, dimensioned skills, setting-out cursor guides, and a wireframe city that builds as you scroll.',
+    swatch: ['#9fd4ff', '#ffcf6b', '#061d38'],
+    preview: 'linear-gradient(135deg, #061d38 0%, #0a2f5c 45%, #9fd4ff 100%)',
+    accent: '#9fd4ff',
+    load: () => import(/* webpackChunkName: "pt-blueprint" */ '../themes/blueprint'),
+  },
+  {
+    id: 'neural',
+    name: 'AI Neural Universe',
+    tagline: 'Inside the Model',
+    description:
+      'Content as a graph. A GPU node network with signals travelling its edges, a morphing shader core, and skills read as heat-map activations.',
+    swatch: ['#7df9ff', '#b98bff', '#06040f'],
+    preview: 'linear-gradient(135deg, #06040f 0%, #5b4bff 50%, #7df9ff 100%)',
+    accent: '#7df9ff',
+    load: () => import(/* webpackChunkName: "pt-neural" */ '../themes/neural'),
+  },
 ];
 
 export const DEFAULT_PREMIUM_THEME = 'cyberpunk';

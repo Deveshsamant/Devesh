@@ -452,3 +452,93 @@
     cursor: inherit;
   }
 }
+
+/* --- touch target sizing ---------------------------------------------- */
+
+/* On any coarse pointer, interactive elements get a 44px minimum hit area.
+   Several themes use 0.4-0.5rem padding on small controls, which is fine for a
+   mouse and far too small for a thumb. Applied via min-height rather than
+   padding so it cannot distort the visual design. */
+@media (pointer: coarse) {
+  .pv-root a[class*='btn'],
+  .pv-root button,
+  .pv-root [role='button'],
+  .pv-root input[type='checkbox'],
+  .pv-root input[type='radio'] {
+    min-height: 44px;
+  }
+
+  .pv-root nav a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+}
+
+/* --- television ------------------------------------------------------- */
+
+/*
+ * There is no reliable "is a TV" media query — the `tv` media type was
+ * deprecated and never widely implemented. The usable proxy is a large
+ * viewport combined with the absence of a hover-capable pointer: a desktop at
+ * 1920px has a mouse, a television at 1920px has a remote.
+ *
+ * Two things change for the living room:
+ *   1. Type scales up substantially. A TV is viewed from 2-3m, roughly ten
+ *      times the distance of a monitor, so 16px body text is unreadable.
+ *   2. Content pulls in from the edges. Many sets still overscan, cropping
+ *      3-5% of every edge, so anything in that band can be physically cut off.
+ */
+@media screen and (min-width: 1280px) and (hover: none) {
+  html[data-premium='1'] {
+    font-size: 22px;
+  }
+
+  .pv-root {
+    /* Overscan-safe inset on top of the theme's own gutter. */
+    --pv-gutter: clamp(3rem, 6vw, 7rem);
+    --pv-rail-opposite: clamp(3rem, 6vw, 7rem);
+    --pv-max-width: 1500px;
+  }
+
+  /* D-pad navigation makes the focus ring the only way to know where you are,
+     so it becomes thicker and higher-contrast than the pointer default. */
+  .pv-root :focus-visible {
+    outline-width: 4px;
+    outline-offset: 5px;
+  }
+}
+
+@media screen and (min-width: 2560px) and (hover: none) {
+  html[data-premium='1'] {
+    font-size: 30px;
+  }
+}
+
+/* --- print ------------------------------------------------------------ */
+
+/*
+ * Someone printing a portfolio page wants the content, not a WebGL scene that
+ * will not render and a fixed nav stamped over every sheet.
+ */
+@media print {
+  .pv-root {
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  .pv-root canvas,
+  .pv-root nav,
+  .pv-root [class$='-cursor'],
+  .pv-launch,
+  .pv-cc {
+    display: none !important;
+  }
+
+  .pv-root * {
+    background: transparent !important;
+    box-shadow: none !important;
+    color: #000 !important;
+    text-shadow: none !important;
+  }
+}

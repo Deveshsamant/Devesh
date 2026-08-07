@@ -1,0 +1,867 @@
+/**
+ * Theme 9 — Architect Blueprint.
+ *
+ * A drawing sheet, not a web page. Content sits inside title-blocked frames
+ * with sheet numbers, dimension lines and revision marks. The distinguishing
+ * move is that every panel is annotated the way a real drawing is — the
+ * chrome carries information rather than decoration.
+ *
+ * Scoped to [data-pv-theme='blueprint'].
+ */
+
+[data-pv-theme='blueprint'] {
+  --pv-bg: #061d38;
+  --pv-bg-elevated: #0a2f5c;
+  --pv-surface: rgba(159, 212, 255, 0.06);
+  --pv-surface-strong: rgba(159, 212, 255, 0.14);
+  --pv-border: rgba(159, 212, 255, 0.34);
+  --pv-border-strong: rgba(159, 212, 255, 0.8);
+
+  --pv-text: #e8f4ff;
+  --pv-text-muted: rgba(232, 244, 255, 0.7);
+  --pv-text-dim: rgba(232, 244, 255, 0.46);
+
+  --pv-accent: #9fd4ff;
+  --pv-accent-2: #ffcf6b;
+  --pv-accent-3: #ff6b6b;
+  --pv-accent-contrast: #061d38;
+
+  /* Drafting lettering: condensed technical caps over a monospace for
+     dimensions and sheet numbers. */
+  --pv-font: 'Segoe UI', 'Roboto Condensed', 'Arial Narrow', system-ui, sans-serif;
+  --pv-font-display: 'Roboto Condensed', 'Arial Narrow', 'Segoe UI', sans-serif;
+  --pv-font-mono: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  --pv-tracking: 0.08em;
+
+  --pv-radius: 0;
+  --pv-radius-sm: 0;
+  --pv-radius-lg: 0;
+}
+
+[data-pv-theme='blueprint'] .bp-model {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+}
+
+/*
+ * The blueprint grid itself — 8mm minor, 40mm major, drawn as two layered
+ * repeating gradients. Fixed so it behaves like a sheet under the content
+ * rather than scrolling with it.
+ */
+[data-pv-theme='blueprint']::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(159, 212, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(159, 212, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(rgba(159, 212, 255, 0.14) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(159, 212, 255, 0.14) 1px, transparent 1px);
+  background-size: 8px 8px, 8px 8px, 40px 40px, 40px 40px;
+}
+
+/* Sheet border with a corner mark, the outer trim line of a drawing. */
+[data-pv-theme='blueprint']::after {
+  content: '';
+  position: fixed;
+  inset: 0.75rem;
+  z-index: 9000;
+  pointer-events: none;
+  border: 1px solid rgba(159, 212, 255, 0.22);
+  outline: 1px solid rgba(159, 212, 255, 0.1);
+  outline-offset: 4px;
+}
+
+/* --- typography ------------------------------------------------------- */
+
+.bp-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--pv-font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--pv-accent);
+}
+
+.bp-label::before {
+  content: '';
+  width: 0.55rem;
+  height: 0.55rem;
+  border: 1px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.bp-title {
+  font-family: var(--pv-font-display);
+  font-size: clamp(2.2rem, 7vw, 5.2rem);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.bp-title em {
+  font-style: normal;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--pv-accent);
+  text-stroke: 1.5px var(--pv-accent);
+}
+
+.bp-section-title {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  font-family: var(--pv-font-display);
+  font-size: clamp(1.15rem, 2.6vw, 1.7rem);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Section headings get a dimension-line tail: a rule capped with ticks. */
+.bp-section-title::after {
+  content: '';
+  flex: 1;
+  height: 5px;
+  border-top: 1px solid var(--pv-border);
+  border-left: 1px solid var(--pv-border);
+  border-right: 1px solid var(--pv-border);
+}
+
+.bp-body {
+  max-width: 64ch;
+  font-size: 0.94rem;
+  line-height: 1.8;
+  letter-spacing: 0.01em;
+  color: var(--pv-text-muted);
+}
+
+.bp-dim {
+  font-family: var(--pv-font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  color: var(--pv-text-dim);
+}
+
+/* --- sheet-tab navigation --------------------------------------------- */
+
+/* Tabs along the top edge, like the sheet index on a drawing set. */
+.bp-nav {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  right: 0.75rem;
+  z-index: 8000;
+  display: flex;
+  align-items: stretch;
+  background: rgba(6, 29, 56, 0.94);
+  border-bottom: 1px solid var(--pv-border);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.bp-nav__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 0.9rem;
+  font-family: var(--pv-font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  border-right: 1px solid var(--pv-border);
+}
+
+.bp-nav__links {
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.bp-nav__links::-webkit-scrollbar {
+  display: none;
+}
+
+.bp-nav__link {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.95rem;
+  font-family: var(--pv-font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--pv-text-muted);
+  white-space: nowrap;
+  border-right: 1px solid var(--pv-border);
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+/* Each tab carries its sheet number, as a drawing index would. */
+.bp-nav__sheet {
+  font-size: 0.58rem;
+  color: var(--pv-accent);
+  opacity: 0.75;
+}
+
+.bp-nav__link:hover {
+  color: var(--pv-text);
+  background: var(--pv-surface);
+}
+
+.bp-nav__link.is-active {
+  color: var(--pv-accent-contrast);
+  background: var(--pv-accent);
+}
+
+.bp-nav__link.is-active .bp-nav__sheet {
+  color: var(--pv-accent-contrast);
+  opacity: 0.7;
+}
+
+/* --- layout ----------------------------------------------------------- */
+
+.bp-page {
+  padding-top: clamp(4.5rem, 9vh, 6.5rem);
+  padding-bottom: var(--pv-section-y);
+}
+
+.bp-hero {
+  display: flex;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding-top: 5rem;
+}
+
+.bp-grid {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  margin-top: 2.5rem;
+}
+
+/* --- drawing frames --------------------------------------------------- */
+
+/*
+ * Every panel is a framed drawing with a title block along the bottom.
+ * The frame is a real border; the title block is a flex row, not decoration.
+ */
+.bp-sheet {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: rgba(10, 47, 92, 0.68);
+  border: 1px solid var(--pv-border);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.bp-sheet:hover {
+  border-color: var(--pv-border-strong);
+  box-shadow: 0 0 0 1px rgba(159, 212, 255, 0.25), 0 20px 50px -24px rgba(0, 0, 0, 0.85);
+}
+
+/* Corner registration ticks — how a plotter marks sheet corners. */
+.bp-sheet::before,
+.bp-sheet::after {
+  content: '';
+  position: absolute;
+  width: 0.7rem;
+  height: 0.7rem;
+  border: 1px solid var(--pv-accent);
+  opacity: 0.6;
+}
+
+.bp-sheet::before {
+  top: 4px;
+  left: 4px;
+  border-right: 0;
+  border-bottom: 0;
+}
+
+.bp-sheet::after {
+  right: 4px;
+  bottom: 4px;
+  border-left: 0;
+  border-top: 0;
+}
+
+.bp-sheet__body {
+  flex: 1;
+  padding: clamp(1.1rem, 2.4vw, 1.6rem);
+}
+
+/* Title block: the strip along the bottom of every drawing carrying its
+   number, scale and revision. */
+.bp-sheet__block {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.45rem 0.8rem;
+  font-family: var(--pv-font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--pv-text-dim);
+  border-top: 1px solid var(--pv-border);
+  background: rgba(6, 29, 56, 0.7);
+}
+
+.bp-sheet__block strong {
+  color: var(--pv-accent);
+  font-weight: 600;
+}
+
+.bp-sheet__block span:last-child {
+  margin-left: auto;
+}
+
+/* --- elevation cards (projects) --------------------------------------- */
+
+.bp-elev {
+  overflow: visible;
+}
+
+.bp-elev__view {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-bottom: 1px solid var(--pv-border);
+}
+
+/* Imagery is treated as a drawing: high contrast, blue-tinted, low opacity,
+   so it reads as an underlay rather than a photograph. */
+.bp-elev__view img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.5) brightness(0.5);
+  opacity: 0.6;
+  transition: opacity 0.4s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bp-elev:hover .bp-elev__view img {
+  opacity: 0.85;
+  transform: scale(1.04);
+}
+
+.bp-elev__view::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 47, 92, 0.55);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+/* Dimension line across the top of the view. */
+.bp-elev__dim {
+  position: absolute;
+  top: 0.6rem;
+  left: 0.6rem;
+  right: 0.6rem;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--pv-font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.14em;
+  color: var(--pv-accent);
+}
+
+.bp-elev__dim::before,
+.bp-elev__dim::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.6;
+}
+
+.bp-elev__title {
+  font-family: var(--pv-font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.bp-elev__desc {
+  margin-top: 0.5rem;
+  font-size: 0.84rem;
+  line-height: 1.7;
+  color: var(--pv-text-muted);
+}
+
+.bp-specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-top: 0.85rem;
+}
+
+.bp-spec {
+  padding: 0.14rem 0.5rem;
+  font-family: var(--pv-font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--pv-text-muted);
+  border: 1px solid var(--pv-border);
+}
+
+/* --- buttons ---------------------------------------------------------- */
+
+.bp-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.3rem;
+  font-family: var(--pv-font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--pv-accent);
+  background: transparent;
+  border: 1px solid var(--pv-accent);
+  transition: color 0.22s ease, background 0.22s ease;
+}
+
+.bp-btn:hover {
+  color: var(--pv-accent-contrast);
+  background: var(--pv-accent);
+}
+
+.bp-btn--rev {
+  color: var(--pv-accent-2);
+  border-color: var(--pv-accent-2);
+}
+
+.bp-btn--rev:hover {
+  background: var(--pv-accent-2);
+}
+
+.bp-btn--small {
+  padding: 0.4rem 0.85rem;
+  font-size: 0.58rem;
+}
+
+.bp-btn[aria-disabled='true'] {
+  color: var(--pv-text-dim);
+  border-color: var(--pv-border);
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* --- skills as dimension bars ----------------------------------------- */
+
+/*
+ * Ninth presentation of the same numbers: a dimensioned length. The bar has
+ * end ticks and a numeric callout above it, exactly like a measurement on a
+ * drawing — no other theme expresses level as a *measured distance*.
+ */
+.bp-measure {
+  display: grid;
+  gap: 0.3rem;
+  padding: 0.55rem 0;
+}
+
+.bp-measure__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.bp-measure__value {
+  font-family: var(--pv-font-mono);
+  font-size: 0.68rem;
+  color: var(--pv-accent);
+}
+
+.bp-measure__line {
+  position: relative;
+  height: 10px;
+  border-left: 1px solid var(--pv-border-strong);
+  border-right: 1px solid var(--pv-border-strong);
+}
+
+/* The measured extent, drawn as a rule between the two witness lines. */
+.bp-measure__line::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  height: 1px;
+  width: var(--bp-len, 0%);
+  background: var(--pv-accent);
+  transition: width 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Arrow tick at the measured end. */
+.bp-measure__line::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: var(--bp-len, 0%);
+  width: 1px;
+  height: 10px;
+  background: var(--pv-accent);
+  transform: translate(-50%, -50%);
+  transition: left 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* --- schedule (timeline) ---------------------------------------------- */
+
+/* The timeline is a drawing schedule: a table of rows with reference numbers. */
+.bp-schedule {
+  margin-top: 2.5rem;
+  border: 1px solid var(--pv-border);
+}
+
+.bp-schedule__row {
+  display: grid;
+  gap: 0.35rem;
+  padding: 1rem 1.15rem;
+  border-bottom: 1px solid var(--pv-border);
+  transition: background 0.22s ease;
+}
+
+.bp-schedule__row:last-child {
+  border-bottom: 0;
+}
+
+.bp-schedule__row:hover {
+  background: var(--pv-surface);
+}
+
+.bp-schedule__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+
+.bp-schedule__ref {
+  font-family: var(--pv-font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  color: var(--pv-accent-2);
+}
+
+/* --- forms ------------------------------------------------------------ */
+
+.bp-field {
+  display: grid;
+  gap: 0.3rem;
+  margin-bottom: 0.95rem;
+}
+
+.bp-field label {
+  font-family: var(--pv-font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--pv-text-dim);
+}
+
+.bp-field input,
+.bp-field textarea {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  font-family: var(--pv-font);
+  font-size: 0.9rem;
+  color: var(--pv-text);
+  background: rgba(6, 29, 56, 0.85);
+  border: 1px solid var(--pv-border);
+  transition: border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.bp-field input:focus,
+.bp-field textarea:focus {
+  outline: none;
+  border-color: var(--pv-accent);
+  box-shadow: 0 0 0 2px rgba(159, 212, 255, 0.2);
+}
+
+.bp-field textarea {
+  min-height: 8rem;
+  resize: vertical;
+}
+
+.bp-field__error {
+  font-family: var(--pv-font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--pv-accent-3);
+}
+
+.bp-field--invalid input,
+.bp-field--invalid textarea {
+  border-color: var(--pv-accent-3);
+}
+
+/* --- footer ----------------------------------------------------------- */
+
+/* The footer is the sheet's own title block. */
+.bp-footer {
+  position: relative;
+  z-index: 1;
+  margin: 0 var(--pv-gutter) 1.5rem;
+  border: 1px solid var(--pv-border);
+  background: rgba(6, 29, 56, 0.8);
+}
+
+.bp-footer__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  padding: 0.85rem 1.1rem;
+  border-bottom: 1px solid var(--pv-border);
+}
+
+.bp-footer__row:last-child {
+  border-bottom: 0;
+}
+
+.bp-footer__socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-left: auto;
+}
+
+.bp-footer__social {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  color: var(--pv-text-muted);
+  border: 1px solid var(--pv-border);
+  transition: color 0.22s ease, background 0.22s ease;
+}
+
+.bp-footer__social:hover {
+  color: var(--pv-accent-contrast);
+  background: var(--pv-accent);
+}
+
+/* --- loader ----------------------------------------------------------- */
+
+.bp-boot {
+  position: fixed;
+  inset: 0;
+  z-index: 10045;
+  display: grid;
+  place-items: center;
+  background: #061d38;
+  animation: bp-boot-out 0.6s ease 2.6s forwards;
+}
+
+@keyframes bp-boot-out {
+  to { opacity: 0; visibility: hidden; }
+}
+
+/* Lines drawing themselves, as a plotter would lay them down. */
+.bp-boot__frame {
+  position: relative;
+  width: min(18rem, 62vw);
+  aspect-ratio: 4 / 3;
+  border: 1px solid var(--pv-border);
+}
+
+.bp-boot__line {
+  position: absolute;
+  background: var(--pv-accent);
+  animation-duration: 0.6s;
+  animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1);
+  animation-fill-mode: forwards;
+  /* Both axes start collapsed; whichever keyframe the element is given
+     expands the axis that matters. Setting scale on both means a horizontal
+     line is not left visibly 1px tall before its animation starts. */
+  transform: scale(0);
+}
+
+@keyframes bp-draw {
+  from { transform: scaleX(0) scaleY(1); }
+  to { transform: scaleX(1) scaleY(1); }
+}
+
+@keyframes bp-draw-v {
+  from { transform: scaleX(1) scaleY(0); }
+  to { transform: scaleX(1) scaleY(1); }
+}
+
+.bp-boot__label {
+  position: absolute;
+  bottom: clamp(2.5rem, 10vh, 5rem);
+  left: 50%;
+  font-family: var(--pv-font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--pv-text-muted);
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+/* --- cursor ----------------------------------------------------------- */
+
+.bp-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9500;
+  pointer-events: none;
+}
+
+.bp-cursor__pos {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform;
+}
+
+/* Full-viewport setting-out guides — the two ruler lines a draughtsman
+   works from. No other cursor in the set extends across the whole screen. */
+.bp-cursor__guide-h,
+.bp-cursor__guide-v {
+  position: fixed;
+  background: rgba(159, 212, 255, 0.28);
+}
+
+.bp-cursor__guide-h {
+  left: 0;
+  right: 0;
+  height: 1px;
+}
+
+.bp-cursor__guide-v {
+  top: 0;
+  bottom: 0;
+  width: 1px;
+}
+
+.bp-cursor__mark {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  border: 1px solid var(--pv-accent);
+  transition: width 0.2s ease, height 0.2s ease, margin 0.2s ease, border-color 0.2s ease;
+}
+
+.bp-cursor.is-active .bp-cursor__mark {
+  width: 28px;
+  height: 28px;
+  margin: -14px 0 0 -14px;
+  border-color: var(--pv-accent-2);
+}
+
+.bp-cursor__read {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  font-family: var(--pv-font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.12em;
+  color: var(--pv-accent);
+  white-space: nowrap;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  [data-pv-theme='blueprint'].pv-root,
+  [data-pv-theme='blueprint'] a,
+  [data-pv-theme='blueprint'] button,
+  [data-pv-theme='blueprint'] input,
+  [data-pv-theme='blueprint'] textarea {
+    cursor: none;
+  }
+}
+
+/* --- 404 -------------------------------------------------------------- */
+
+.bp-404__code {
+  font-family: var(--pv-font-display);
+  font-size: clamp(5rem, 20vw, 13rem);
+  font-weight: 700;
+  line-height: 0.85;
+  color: transparent;
+  -webkit-text-stroke: 2px var(--pv-accent);
+  text-stroke: 2px var(--pv-accent);
+}
+
+/* --- easter egg ------------------------------------------------------- */
+
+.bp-revision {
+  position: fixed;
+  inset: 0;
+  z-index: 9200;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  background: rgba(6, 29, 56, 0.82);
+  animation: bp-revision 3.4s ease forwards;
+}
+
+.bp-revision p {
+  padding: 1rem 2rem;
+  font-family: var(--pv-font-mono);
+  font-size: clamp(0.9rem, 3.4vw, 1.9rem);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--pv-accent-2);
+  border: 2px solid var(--pv-accent-2);
+  transform: rotate(-8deg);
+}
+
+@keyframes bp-revision {
+  0% { opacity: 0; }
+  15% { opacity: 1; }
+  82% { opacity: 1; }
+  100% { opacity: 0; visibility: hidden; }
+}
+
+/* --- responsive ------------------------------------------------------- */
+
+@media (max-width: 767px) {
+  .bp-nav__brand {
+    display: none;
+  }
+
+  .bp-nav__sheet {
+    display: none;
+  }
+
+  .bp-hero {
+    min-height: auto;
+    padding-top: 5.5rem;
+    padding-bottom: 3rem;
+  }
+
+  /* The 8px minor grid moirés badly on high-DPI phones. */
+  [data-pv-theme='blueprint']::before {
+    background-size: 20px 20px, 20px 20px, 80px 80px, 80px 80px;
+  }
+
+  [data-pv-theme='blueprint']::after {
+    inset: 0.35rem;
+  }
+}

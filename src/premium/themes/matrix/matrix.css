@@ -1,0 +1,730 @@
+/**
+ * Theme 7 — Matrix Terminal.
+ *
+ * The whole site is one terminal session. There are no cards, no panels and no
+ * rounded anything: content is prompt lines, command output and ASCII rules.
+ * That makes it structurally unlike every other theme in the set, all of which
+ * are built from some kind of container.
+ *
+ * Scoped to [data-pv-theme='matrix'].
+ */
+
+[data-pv-theme='matrix'] {
+  --pv-bg: #000806;
+  --pv-bg-elevated: #001208;
+  --pv-surface: rgba(0, 200, 83, 0.05);
+  --pv-surface-strong: rgba(0, 200, 83, 0.14);
+  --pv-border: rgba(0, 200, 83, 0.32);
+  --pv-border-strong: rgba(0, 200, 83, 0.8);
+
+  --pv-text: #7dffa8;
+  --pv-text-muted: rgba(125, 255, 168, 0.66);
+  --pv-text-dim: rgba(125, 255, 168, 0.42);
+
+  --pv-accent: #00ff6a;
+  --pv-accent-2: #d7ffe4;
+  --pv-accent-3: #ff3860;
+  --pv-accent-contrast: #000806;
+
+  /* Monospace everywhere, including headings. A terminal has one face. */
+  --pv-font: 'Cascadia Mono', 'SF Mono', Menlo, Consolas, 'Courier New', monospace;
+  --pv-font-display: var(--pv-font);
+  --pv-tracking: 0.02em;
+
+  --pv-radius: 0;
+  --pv-radius-sm: 0;
+  --pv-radius-lg: 0;
+
+  --mx-glow: 0 0 12px rgba(0, 255, 106, 0.55);
+}
+
+[data-pv-theme='matrix'] .mx-rain {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+}
+
+/*
+ * CRT treatment: scanlines, an aperture-grille tint and a curvature vignette.
+ * All three on one fixed pseudo-element so the whole effect is a single
+ * composited layer rather than three stacked ones.
+ */
+[data-pv-theme='matrix']::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.32) 0px,
+      rgba(0, 0, 0, 0.32) 1px,
+      transparent 2px,
+      transparent 4px
+    ),
+    repeating-linear-gradient(
+      to right,
+      rgba(255, 0, 0, 0.045),
+      rgba(0, 255, 0, 0.03) 1px,
+      rgba(0, 0, 255, 0.045) 2px
+    ),
+    radial-gradient(ellipse at center, transparent 58%, rgba(0, 0, 0, 0.75) 100%);
+}
+
+/* Rolling flicker bar, the artefact of a mistuned CRT. */
+[data-pv-theme='matrix']::before {
+  content: '';
+  position: fixed;
+  left: 0;
+  right: 0;
+  height: 32vh;
+  z-index: 8999;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(0, 255, 106, 0.035),
+    transparent
+  );
+  animation: mx-roll calc(7s / var(--pv-speed)) linear infinite;
+}
+
+@keyframes mx-roll {
+  0% { top: -32vh; }
+  100% { top: 100vh; }
+}
+
+/* --- prompt-based typography ------------------------------------------ */
+
+.mx-prompt {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  font-size: 0.78rem;
+  color: var(--pv-text-muted);
+}
+
+/* Every line is preceded by a shell prompt, which is how the theme signals
+   hierarchy instead of using size and weight. */
+.mx-prompt::before {
+  content: 'visitor@deveshsamant:~$';
+  flex: 0 0 auto;
+  color: var(--pv-accent);
+  text-shadow: var(--mx-glow);
+}
+
+.mx-title {
+  font-family: var(--pv-font);
+  font-size: clamp(1.9rem, 6vw, 4.4rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  color: var(--pv-accent-2);
+  text-shadow: 0 0 22px rgba(0, 255, 106, 0.45);
+}
+
+.mx-title em {
+  font-style: normal;
+  color: var(--pv-accent);
+}
+
+.mx-section-title {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: clamp(1rem, 2.2vw, 1.35rem);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--pv-accent);
+}
+
+.mx-section-title::before {
+  content: '>';
+}
+
+/* ASCII rule — a row of dashes, not a border. */
+.mx-section-title::after {
+  content: '';
+  flex: 1;
+  height: 0;
+  border-top: 1px dashed var(--pv-border);
+}
+
+.mx-body {
+  max-width: 76ch;
+  font-size: 0.86rem;
+  line-height: 1.8;
+  color: var(--pv-text-muted);
+}
+
+.mx-dim {
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: var(--pv-text-dim);
+}
+
+/* Caret that blinks like a real terminal cursor. */
+.mx-caret {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.05em;
+  vertical-align: text-bottom;
+  background: var(--pv-accent);
+  box-shadow: var(--mx-glow);
+  animation: mx-blink calc(1.05s / var(--pv-speed)) steps(1) infinite;
+}
+
+@keyframes mx-blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+/* --- command-list navigation ------------------------------------------ */
+
+.mx-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 8000;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.5rem clamp(0.85rem, 3vw, 2rem);
+  background: rgba(0, 8, 6, 0.92);
+  border-bottom: 1px solid var(--pv-border);
+  font-size: 0.72rem;
+}
+
+.mx-nav__host {
+  color: var(--pv-accent);
+  text-shadow: var(--mx-glow);
+  white-space: nowrap;
+}
+
+.mx-nav__links {
+  display: flex;
+  gap: 0.15rem;
+  margin-left: auto;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.mx-nav__links::-webkit-scrollbar {
+  display: none;
+}
+
+.mx-nav__link {
+  position: relative;
+  padding: 0.35rem 0.6rem;
+  color: var(--pv-text-muted);
+  white-space: nowrap;
+  transition: color 0.15s steps(2), background 0.15s steps(2);
+}
+
+/* Commands are typed, so the affordance is a leading dash that fills in. */
+.mx-nav__link::before {
+  content: '--';
+  margin-right: 0.35rem;
+  opacity: 0.35;
+}
+
+.mx-nav__link:hover {
+  color: var(--pv-accent-2);
+  background: var(--pv-surface-strong);
+}
+
+.mx-nav__link.is-active {
+  color: var(--pv-accent-contrast);
+  background: var(--pv-accent);
+}
+
+.mx-nav__link.is-active::before {
+  opacity: 1;
+}
+
+/* --- layout ----------------------------------------------------------- */
+
+.mx-page {
+  padding-top: clamp(4rem, 8vh, 6rem);
+  padding-bottom: var(--pv-section-y);
+}
+
+.mx-hero {
+  display: flex;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding-top: 4rem;
+}
+
+/* --- output blocks ---------------------------------------------------- */
+
+/*
+ * Not a card — a block of command output. Left rule only, no background fill,
+ * no radius. The 3D tilt gives it depth without turning it into a panel.
+ */
+.mx-out {
+  position: relative;
+  padding: 0.9rem 0 0.9rem 1.15rem;
+  border-left: 2px solid var(--pv-border);
+  transition: border-color 0.2s steps(2), background 0.2s steps(2);
+}
+
+.mx-out:hover {
+  border-left-color: var(--pv-accent);
+  background: var(--pv-surface);
+}
+
+.mx-out__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+
+.mx-out__title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--pv-accent-2);
+}
+
+.mx-out__meta {
+  margin-left: auto;
+  font-size: 0.68rem;
+  color: var(--pv-text-dim);
+}
+
+/* --- project records -------------------------------------------------- */
+
+.mx-grid {
+  display: grid;
+  gap: 1.15rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr));
+  margin-top: 2rem;
+}
+
+.mx-rec {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 0;
+  overflow: visible;
+  background: rgba(0, 18, 8, 0.72);
+  border: 1px solid var(--pv-border);
+  transition: border-color 0.2s steps(2), box-shadow 0.2s steps(2);
+}
+
+.mx-rec:hover {
+  border-color: var(--pv-accent);
+  box-shadow: var(--mx-glow);
+}
+
+.mx-rec__media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-bottom: 1px solid var(--pv-border);
+}
+
+/* Imagery is forced to the terminal's single colour: desaturate, then tint
+   green through a blend mode. Nothing on this site is full-colour. */
+.mx-rec__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.35) brightness(0.55);
+  transition: filter 0.3s steps(3), transform 0.5s steps(4);
+}
+
+.mx-rec:hover .mx-rec__media img {
+  filter: grayscale(1) contrast(1.15) brightness(0.85);
+  transform: scale(1.04);
+}
+
+.mx-rec__media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 255, 106, 0.28);
+  mix-blend-mode: color;
+  pointer-events: none;
+}
+
+.mx-rec__tag {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 1;
+  padding: 0.14rem 0.45rem;
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  color: var(--pv-accent-contrast);
+  background: var(--pv-accent);
+}
+
+.mx-rec__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 0.95rem;
+}
+
+.mx-rec__desc {
+  flex: 1;
+  font-size: 0.78rem;
+  line-height: 1.7;
+  color: var(--pv-text-muted);
+}
+
+.mx-flags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.mx-flag {
+  font-size: 0.62rem;
+  color: var(--pv-text-dim);
+}
+
+.mx-flag::before {
+  content: '--';
+  opacity: 0.6;
+}
+
+/* --- buttons ---------------------------------------------------------- */
+
+/* Buttons look like typed commands in brackets. */
+.mx-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 1rem;
+  font-family: var(--pv-font);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--pv-accent);
+  background: transparent;
+  border: 1px solid var(--pv-border);
+  transition: color 0.14s steps(2), background 0.14s steps(2), box-shadow 0.14s steps(2);
+}
+
+.mx-btn::before { content: '['; opacity: 0.6; }
+.mx-btn::after { content: ']'; opacity: 0.6; }
+
+.mx-btn:hover {
+  color: var(--pv-accent-contrast);
+  background: var(--pv-accent);
+  box-shadow: var(--mx-glow);
+}
+
+.mx-btn--danger {
+  color: var(--pv-accent-3);
+  border-color: rgba(255, 56, 96, 0.5);
+}
+
+.mx-btn--danger:hover {
+  background: var(--pv-accent-3);
+  box-shadow: 0 0 12px rgba(255, 56, 96, 0.6);
+}
+
+.mx-btn[aria-disabled='true'] {
+  color: var(--pv-text-dim);
+  cursor: not-allowed;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* --- skills as load meters -------------------------------------------- */
+
+/* Seventh presentation of the same numbers: an ASCII-style bar built from
+   block characters, because a terminal draws graphs out of text. */
+.mx-load {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.4rem 0;
+  font-size: 0.78rem;
+}
+
+.mx-load__head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+
+.mx-load__pct {
+  margin-left: auto;
+  color: var(--pv-accent);
+}
+
+.mx-load__bar {
+  display: flex;
+  gap: 1px;
+  font-size: 0.7rem;
+  letter-spacing: 0;
+}
+
+.mx-load__cell {
+  flex: 1;
+  height: 0.75rem;
+  background: rgba(0, 200, 83, 0.12);
+  transition: background 0.3s steps(2), box-shadow 0.3s steps(2);
+}
+
+.mx-load__cell.is-on {
+  background: var(--pv-accent);
+  box-shadow: var(--mx-glow);
+}
+
+/* --- forms ------------------------------------------------------------ */
+
+.mx-field {
+  display: grid;
+  gap: 0.25rem;
+  margin-bottom: 0.9rem;
+}
+
+.mx-field label {
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  color: var(--pv-text-dim);
+}
+
+.mx-field label::before {
+  content: '> ';
+  color: var(--pv-accent);
+}
+
+.mx-field input,
+.mx-field textarea {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  font-family: var(--pv-font);
+  font-size: 0.86rem;
+  color: var(--pv-accent-2);
+  background: rgba(0, 0, 0, 0.6);
+  border: 1px solid var(--pv-border);
+  caret-color: var(--pv-accent);
+  transition: border-color 0.16s steps(2), box-shadow 0.16s steps(2);
+}
+
+.mx-field input:focus,
+.mx-field textarea:focus {
+  outline: none;
+  border-color: var(--pv-accent);
+  box-shadow: var(--mx-glow);
+}
+
+.mx-field textarea {
+  min-height: 8rem;
+  resize: vertical;
+}
+
+.mx-field__error {
+  font-size: 0.68rem;
+  color: var(--pv-accent-3);
+}
+
+.mx-field__error::before {
+  content: 'ERR: ';
+}
+
+.mx-field--invalid input,
+.mx-field--invalid textarea {
+  border-color: var(--pv-accent-3);
+}
+
+/* --- footer ----------------------------------------------------------- */
+
+.mx-footer {
+  position: relative;
+  z-index: 1;
+  padding: 2rem 0 2.5rem;
+  border-top: 1px dashed var(--pv-border);
+}
+
+.mx-footer__socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin: 1rem 0;
+}
+
+.mx-footer__social {
+  font-size: 0.74rem;
+  color: var(--pv-text-muted);
+  transition: color 0.15s steps(2), text-shadow 0.15s steps(2);
+}
+
+.mx-footer__social::before {
+  content: './';
+  opacity: 0.5;
+}
+
+.mx-footer__social:hover {
+  color: var(--pv-accent);
+  text-shadow: var(--mx-glow);
+}
+
+/* --- loader ----------------------------------------------------------- */
+
+.mx-boot {
+  position: fixed;
+  inset: 0;
+  z-index: 10045;
+  padding: clamp(1rem, 4vw, 3rem);
+  overflow: hidden;
+  background: #000806;
+  animation: mx-boot-out 0.4s steps(3) 2.9s forwards;
+}
+
+@keyframes mx-boot-out {
+  to { opacity: 0; visibility: hidden; }
+}
+
+.mx-boot__line {
+  font-size: clamp(0.64rem, 1.6vw, 0.78rem);
+  line-height: 1.9;
+  color: var(--pv-accent);
+  white-space: nowrap;
+  overflow: hidden;
+  opacity: 0;
+  animation: mx-boot-line 0.1s steps(1) forwards;
+}
+
+@keyframes mx-boot-line {
+  to { opacity: 1; }
+}
+
+/* --- cursor ----------------------------------------------------------- */
+
+.mx-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9500;
+  pointer-events: none;
+}
+
+.mx-cursor__pos {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform;
+}
+
+/* A solid block caret — the only honest cursor for a terminal. */
+.mx-cursor__block {
+  position: absolute;
+  width: 10px;
+  height: 20px;
+  margin: -10px 0 0 -5px;
+  background: var(--pv-accent);
+  box-shadow: var(--mx-glow);
+  mix-blend-mode: screen;
+  transition: width 0.1s steps(2), height 0.1s steps(2), margin 0.1s steps(2);
+}
+
+.mx-cursor.is-active .mx-cursor__block {
+  width: 22px;
+  height: 26px;
+  margin: -13px 0 0 -11px;
+}
+
+.mx-cursor__label {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  font-family: var(--pv-font);
+  font-size: 0.56rem;
+  letter-spacing: 0.1em;
+  color: var(--pv-accent);
+  white-space: nowrap;
+  opacity: 0.7;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  [data-pv-theme='matrix'].pv-root,
+  [data-pv-theme='matrix'] a,
+  [data-pv-theme='matrix'] button,
+  [data-pv-theme='matrix'] input,
+  [data-pv-theme='matrix'] textarea {
+    cursor: none;
+  }
+}
+
+/* --- 404 -------------------------------------------------------------- */
+
+.mx-404__code {
+  font-size: clamp(4rem, 18vw, 11rem);
+  font-weight: 700;
+  line-height: 0.9;
+  color: var(--pv-accent-3);
+  text-shadow: 0 0 34px rgba(255, 56, 96, 0.5);
+}
+
+/* --- easter egg ------------------------------------------------------- */
+
+.mx-wake {
+  position: fixed;
+  inset: 0;
+  z-index: 9200;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  background: rgba(0, 8, 6, 0.86);
+  animation: mx-wake 3.6s steps(20) forwards;
+}
+
+.mx-wake p {
+  font-size: clamp(1rem, 4vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--pv-accent-2);
+  text-shadow: 0 0 30px rgba(0, 255, 106, 0.8);
+}
+
+@keyframes mx-wake {
+  0% { opacity: 0; }
+  12% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { opacity: 0; visibility: hidden; }
+}
+
+/* --- responsive ------------------------------------------------------- */
+
+@media (max-width: 767px) {
+  .mx-nav__host {
+    display: none;
+  }
+
+  .mx-nav__links {
+    margin-left: 0;
+  }
+
+  .mx-nav__link::before {
+    display: none;
+  }
+
+  .mx-prompt {
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .mx-hero {
+    min-height: auto;
+    padding-top: 5rem;
+    padding-bottom: 3rem;
+  }
+
+  /* Scanlines at 1px stripes shimmer badly on high-DPI phones. */
+  [data-pv-theme='matrix']::before {
+    display: none;
+  }
+}

@@ -1,0 +1,778 @@
+/**
+ * Theme 8 — Ocean Atlantis.
+ *
+ * Everything is a bubble or a current. This is the only theme built entirely
+ * from circles and organic blobs — no rectangle anywhere in the content layer —
+ * which is what separates it structurally from the seven before it.
+ *
+ * Scoped to [data-pv-theme='atlantis'].
+ */
+
+[data-pv-theme='atlantis'] {
+  --pv-bg: #01131f;
+  --pv-bg-elevated: #052a3e;
+  --pv-surface: rgba(159, 232, 255, 0.07);
+  --pv-surface-strong: rgba(159, 232, 255, 0.16);
+  --pv-border: rgba(159, 232, 255, 0.24);
+  --pv-border-strong: rgba(159, 232, 255, 0.62);
+
+  --pv-text: #e6f9ff;
+  --pv-text-muted: rgba(230, 249, 255, 0.72);
+  --pv-text-dim: rgba(230, 249, 255, 0.5);
+
+  --pv-accent: #5fd0c5;
+  --pv-accent-2: #ff9ecf;
+  --pv-accent-3: #ffd9a0;
+  --pv-accent-contrast: #01131f;
+
+  /* Soft humanist rounded — nothing angular. */
+  --pv-font: 'Segoe UI Variable', 'Segoe UI', system-ui, -apple-system, 'Trebuchet MS', sans-serif;
+  --pv-font-display: 'Segoe UI Variable Display', 'Segoe UI', system-ui, 'Trebuchet MS', sans-serif;
+  --pv-tracking: 0.005em;
+
+  /* Fully rounded, always. */
+  --pv-radius: 999px;
+  --pv-radius-sm: 28px;
+  --pv-radius-lg: 999px;
+
+  --at-glow: 0 0 50px -12px rgba(95, 208, 197, 0.7);
+  --at-shadow: 0 24px 60px -22px rgba(0, 20, 30, 0.9);
+}
+
+[data-pv-theme='atlantis'] .at-sea {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+}
+
+/* Depth gradient: darker at the bottom, light filtering from above. */
+[data-pv-theme='atlantis']::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom, rgba(159, 232, 255, 0.08) 0%, transparent 30%),
+    linear-gradient(to top, rgba(0, 12, 20, 0.7) 0%, transparent 45%);
+}
+
+/* --- typography ------------------------------------------------------- */
+
+.at-eyebrow {
+  display: inline-block;
+  padding: 0.3rem 0.95rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--pv-accent);
+  background: var(--pv-surface);
+  border: 1px solid var(--pv-border);
+  border-radius: 999px;
+}
+
+.at-title {
+  font-family: var(--pv-font-display);
+  font-size: clamp(2.4rem, 8vw, 5.8rem);
+  font-weight: 300;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+
+.at-title strong {
+  font-weight: 700;
+  color: var(--pv-accent);
+}
+
+.at-section-title {
+  font-family: var(--pv-font-display);
+  font-size: clamp(1.6rem, 3.6vw, 2.6rem);
+  font-weight: 300;
+  letter-spacing: -0.02em;
+}
+
+.at-lede {
+  max-width: 50ch;
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  font-weight: 300;
+  line-height: 1.75;
+  color: var(--pv-text-muted);
+}
+
+.at-body {
+  max-width: 60ch;
+  font-size: 0.96rem;
+  font-weight: 300;
+  line-height: 1.8;
+  color: var(--pv-text-muted);
+}
+
+.at-meta {
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--pv-text-dim);
+}
+
+/* --- bubble navigation ------------------------------------------------ */
+
+/* A cluster of bubbles floating at the bottom, each drifting on its own phase
+   so the group never looks like a rigid toolbar. */
+.at-nav {
+  position: fixed;
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+  left: 50%;
+  z-index: 8000;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  max-width: calc(100vw - 1.5rem);
+  padding: 0.55rem 0.7rem;
+  background: rgba(5, 42, 62, 0.62);
+  border: 1px solid var(--pv-border);
+  border-radius: 999px;
+  box-shadow: var(--at-shadow);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  transform: translateX(-50%);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.at-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.at-nav__link {
+  position: relative;
+  display: grid;
+  place-items: center;
+  gap: 0.1rem;
+  min-width: 3.6rem;
+  padding: 0.5rem 0.8rem;
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--pv-text-muted);
+  white-space: nowrap;
+  border-radius: 999px;
+  transition: color 0.45s ease, background 0.45s ease, transform 0.55s cubic-bezier(0.34, 1.4, 0.5, 1);
+  animation: at-bob calc(var(--at-bob, 5s) / var(--pv-speed)) ease-in-out infinite;
+}
+
+/* Each link bobs — the offset comes from an inline --at-bob per item. */
+@keyframes at-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+.at-nav__link i {
+  font-size: 1rem;
+}
+
+.at-nav__link:hover {
+  color: var(--pv-text);
+  background: var(--pv-surface-strong);
+}
+
+.at-nav__link.is-active {
+  color: var(--pv-accent-contrast);
+  background: var(--pv-accent);
+  box-shadow: var(--at-glow);
+}
+
+/* --- layout ----------------------------------------------------------- */
+
+.at-page {
+  padding-top: clamp(4rem, 10vh, 7rem);
+  padding-bottom: clamp(8rem, 14vw, 11rem);
+}
+
+.at-hero {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  text-align: center;
+}
+
+/* --- bubbles (the universal container) --------------------------------- */
+
+/*
+ * Content lives inside bubbles: circular on their own, blob-shaped when they
+ * hold text. border-radius with eight values gives an irregular organic edge
+ * that a single radius cannot.
+ */
+.at-bubble {
+  position: relative;
+  padding: clamp(1.6rem, 3vw, 2.4rem);
+  background: linear-gradient(
+    150deg,
+    rgba(159, 232, 255, 0.13) 0%,
+    rgba(95, 208, 197, 0.05) 100%
+  );
+  border: 1px solid var(--pv-border);
+  border-radius: 46% 54% 52% 48% / 50% 46% 54% 50%;
+  box-shadow: var(--at-shadow), inset 0 2px 20px rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  transition: border-radius 1.2s ease, border-color 0.5s ease, box-shadow 0.5s ease;
+}
+
+/* The blob slowly morphs between two shapes — a bubble is never still. */
+.at-bubble:hover {
+  border-radius: 54% 46% 48% 52% / 46% 52% 48% 54%;
+  border-color: var(--pv-border-strong);
+  box-shadow: var(--at-glow), inset 0 2px 24px rgba(255, 255, 255, 0.2);
+}
+
+/* Specular highlight, top-left, like light through a real bubble. */
+.at-bubble::before {
+  content: '';
+  position: absolute;
+  top: 8%;
+  left: 12%;
+  width: 24%;
+  height: 16%;
+  background: radial-gradient(ellipse, rgba(255, 255, 255, 0.45), transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* Softer, rounded-rect variant for anything with a lot of text or a form,
+   where an irregular blob would push lines around unreadably. */
+.at-bubble--soft {
+  border-radius: var(--pv-radius-sm);
+}
+
+.at-bubble--soft:hover {
+  border-radius: var(--pv-radius-sm);
+}
+
+/* --- project bubbles -------------------------------------------------- */
+
+.at-pods {
+  display: grid;
+  gap: clamp(2rem, 4vw, 3.5rem);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  margin-top: 3.5rem;
+}
+
+.at-pod {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* A perfectly circular bubble holding the project image. */
+.at-pod__orb {
+  position: relative;
+  width: clamp(9rem, 18vw, 12rem);
+  aspect-ratio: 1;
+  margin-bottom: 1.5rem;
+  overflow: visible;
+}
+
+.at-pod__shell {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 50%;
+  border: 1px solid var(--pv-border-strong);
+  box-shadow: inset 0 0 40px rgba(0, 20, 30, 0.7), 0 0 40px -8px var(--at-tint, #5fd0c5);
+  transition: box-shadow 0.6s ease;
+}
+
+.at-pod:hover .at-pod__shell {
+  box-shadow: inset 0 0 30px rgba(0, 20, 30, 0.5), 0 0 70px -6px var(--at-tint, #5fd0c5);
+}
+
+.at-pod__shell img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Blue-shifted and dimmed — everything down here is filtered by water. */
+  filter: saturate(0.7) brightness(0.72) hue-rotate(-10deg);
+  transition: filter 0.6s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.at-pod:hover .at-pod__shell img {
+  filter: saturate(1) brightness(0.95) hue-rotate(0deg);
+  transform: scale(1.09);
+}
+
+/* Bubble film — the iridescent sheen on the surface. */
+.at-pod__shell::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 30% 26%, rgba(255, 255, 255, 0.4), transparent 40%),
+    radial-gradient(circle at 72% 72%, rgba(255, 158, 207, 0.22), transparent 45%);
+  pointer-events: none;
+}
+
+/* Halo ring that expands outward on hover, like a bubble releasing. */
+.at-pod__halo {
+  position: absolute;
+  inset: -8%;
+  border: 1px solid var(--at-tint, #5fd0c5);
+  border-radius: 50%;
+  opacity: 0.35;
+  transition: inset 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.7s ease;
+  pointer-events: none;
+}
+
+.at-pod:hover .at-pod__halo {
+  inset: -20%;
+  opacity: 0;
+}
+
+.at-pod__title {
+  font-family: var(--pv-font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.at-pod__desc {
+  margin-top: 0.6rem;
+  font-size: 0.86rem;
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--pv-text-muted);
+}
+
+.at-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  justify-content: center;
+  margin-top: 1rem;
+}
+
+.at-tag {
+  padding: 0.2rem 0.7rem;
+  font-size: 0.7rem;
+  font-weight: 400;
+  color: var(--pv-text-muted);
+  background: var(--pv-surface);
+  border: 1px solid var(--pv-border);
+  border-radius: 999px;
+}
+
+/* --- buttons ---------------------------------------------------------- */
+
+.at-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.7rem;
+  font-family: var(--pv-font);
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--pv-accent-contrast);
+  background: var(--pv-accent);
+  border-radius: 999px;
+  box-shadow: 0 10px 30px -10px rgba(95, 208, 197, 0.7);
+  transition: transform 0.5s cubic-bezier(0.34, 1.4, 0.5, 1), box-shadow 0.4s ease,
+    background 0.4s ease;
+}
+
+/* Buttons rise like bubbles. */
+.at-btn:hover {
+  background: #7fe3d8;
+  transform: translateY(-4px);
+  box-shadow: 0 18px 44px -12px rgba(95, 208, 197, 0.85);
+}
+
+.at-btn--ghost {
+  color: var(--pv-text);
+  background: var(--pv-surface-strong);
+  box-shadow: none;
+}
+
+.at-btn--ghost:hover {
+  background: rgba(159, 232, 255, 0.24);
+  box-shadow: var(--at-glow);
+}
+
+.at-btn--small {
+  padding: 0.5rem 1.1rem;
+  font-size: 0.76rem;
+}
+
+.at-btn[aria-disabled='true'] {
+  cursor: not-allowed;
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+/* --- skills as pressure gauges ---------------------------------------- */
+
+/* Eighth presentation of the same numbers: a fill level, like water rising in
+   a tube. The fill is vertical, which nothing else in the set uses. */
+.at-gauges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.1rem;
+  justify-content: center;
+  margin-top: 1.25rem;
+}
+
+.at-gauge {
+  display: grid;
+  place-items: center;
+  gap: 0.5rem;
+  text-align: center;
+}
+
+.at-gauge__tube {
+  position: relative;
+  width: 2rem;
+  height: 6rem;
+  overflow: hidden;
+  background: rgba(159, 232, 255, 0.1);
+  border: 1px solid var(--pv-border);
+  border-radius: 999px;
+}
+
+.at-gauge__fill {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 0;
+  background: linear-gradient(to top, var(--pv-accent), #9fe8ff);
+  border-radius: 999px 999px 0 0;
+  transition: height 1.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* A wobbling meniscus on the water line. */
+.at-gauge__fill::after {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: -20%;
+  width: 140%;
+  height: 6px;
+  background: rgba(230, 249, 255, 0.85);
+  border-radius: 50%;
+  animation: at-slosh calc(2.6s / var(--pv-speed)) ease-in-out infinite;
+}
+
+@keyframes at-slosh {
+  0%, 100% { transform: translateX(-4%) rotate(-1.5deg); }
+  50% { transform: translateX(4%) rotate(1.5deg); }
+}
+
+.at-gauge__label {
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--pv-text-muted);
+}
+
+.at-gauge__pct {
+  font-size: 0.68rem;
+  color: var(--pv-accent);
+}
+
+/* --- current (timeline) ----------------------------------------------- */
+
+/* The timeline is a current: a wavy vertical line the entries hang off. */
+.at-current {
+  position: relative;
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+
+/* --- forms ------------------------------------------------------------ */
+
+.at-field {
+  display: grid;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+  text-align: left;
+}
+
+.at-field label {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--pv-text-muted);
+}
+
+.at-field input,
+.at-field textarea {
+  width: 100%;
+  padding: 0.85rem 1.15rem;
+  font-family: var(--pv-font);
+  font-size: 0.94rem;
+  font-weight: 300;
+  color: var(--pv-text);
+  background: rgba(1, 19, 31, 0.55);
+  border: 1px solid var(--pv-border);
+  border-radius: 999px;
+  transition: border-color 0.35s ease, box-shadow 0.35s ease, background 0.35s ease;
+}
+
+/* The message field is the one place a pill would be unusable. */
+.at-field textarea {
+  min-height: 9rem;
+  border-radius: 24px;
+  resize: vertical;
+}
+
+.at-field input:focus,
+.at-field textarea:focus {
+  outline: none;
+  background: rgba(5, 42, 62, 0.8);
+  border-color: var(--pv-accent);
+  box-shadow: var(--at-glow);
+}
+
+.at-field__error {
+  padding-left: 1.15rem;
+  font-size: 0.76rem;
+  color: #ffb0c8;
+}
+
+.at-field--invalid input,
+.at-field--invalid textarea {
+  border-color: #ffb0c8;
+}
+
+/* --- footer ----------------------------------------------------------- */
+
+.at-footer {
+  position: relative;
+  z-index: 1;
+  padding: 4rem 0 8rem;
+  text-align: center;
+}
+
+.at-footer__socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  justify-content: center;
+  margin: 2rem 0;
+}
+
+.at-footer__social {
+  display: grid;
+  place-items: center;
+  width: 2.8rem;
+  height: 2.8rem;
+  color: var(--pv-text-muted);
+  background: var(--pv-surface);
+  border: 1px solid var(--pv-border);
+  border-radius: 50%;
+  transition: color 0.4s ease, background 0.4s ease, transform 0.55s cubic-bezier(0.34, 1.4, 0.5, 1);
+}
+
+.at-footer__social:hover {
+  color: var(--pv-accent-contrast);
+  background: var(--pv-accent);
+  transform: translateY(-5px);
+}
+
+/* --- loader ----------------------------------------------------------- */
+
+.at-boot {
+  position: fixed;
+  inset: 0;
+  z-index: 10045;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(to bottom, #052a3e, #01131f 70%);
+  animation: at-boot-out 0.8s ease 2.5s forwards;
+}
+
+@keyframes at-boot-out {
+  to { opacity: 0; visibility: hidden; }
+}
+
+/* Bubbles rising to the surface. */
+.at-boot__bubbles {
+  position: relative;
+  width: min(14rem, 50vw);
+  height: 14rem;
+}
+
+.at-boot__bubble {
+  position: absolute;
+  bottom: 0;
+  background: radial-gradient(circle at 32% 30%, rgba(255, 255, 255, 0.7), rgba(95, 208, 197, 0.35) 60%, transparent 72%);
+  border-radius: 50%;
+  animation: at-rise calc(2.3s / var(--pv-speed)) ease-in infinite;
+}
+
+@keyframes at-rise {
+  0% { transform: translateY(0) scale(0.5); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translateY(-14rem) scale(1.1); opacity: 0; }
+}
+
+.at-boot__label {
+  position: absolute;
+  bottom: clamp(2.5rem, 10vh, 5rem);
+  left: 50%;
+  font-family: var(--pv-font-display);
+  font-size: 0.95rem;
+  font-weight: 300;
+  color: var(--pv-text-muted);
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+/* --- cursor ----------------------------------------------------------- */
+
+.at-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9500;
+  pointer-events: none;
+}
+
+.at-cursor__pos {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform;
+}
+
+/* A droplet with a ring that expands like a ripple. */
+.at-cursor__drop {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  background: radial-gradient(circle at 32% 30%, #fff, var(--pv-accent) 65%, transparent 75%);
+  border-radius: 50%;
+}
+
+.at-cursor__ripple {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  margin: -20px 0 0 -20px;
+  border: 1px solid var(--pv-accent);
+  border-radius: 50%;
+  opacity: 0.5;
+  transition: width 0.5s ease, height 0.5s ease, margin 0.5s ease, opacity 0.5s ease;
+}
+
+.at-cursor.is-active .at-cursor__ripple {
+  width: 72px;
+  height: 72px;
+  margin: -36px 0 0 -36px;
+  opacity: 1;
+  border-color: var(--pv-accent-2);
+}
+
+.at-cursor__trail {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  background: rgba(159, 232, 255, 0.6);
+  border-radius: 50%;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  [data-pv-theme='atlantis'].pv-root,
+  [data-pv-theme='atlantis'] a,
+  [data-pv-theme='atlantis'] button,
+  [data-pv-theme='atlantis'] input,
+  [data-pv-theme='atlantis'] textarea {
+    cursor: none;
+  }
+}
+
+/* --- 404 -------------------------------------------------------------- */
+
+.at-404__code {
+  font-family: var(--pv-font-display);
+  font-size: clamp(5rem, 22vw, 14rem);
+  font-weight: 200;
+  line-height: 0.85;
+  letter-spacing: -0.05em;
+  color: var(--pv-accent);
+  opacity: 0.4;
+}
+
+/* --- easter egg ------------------------------------------------------- */
+
+.at-abyss {
+  position: fixed;
+  inset: 0;
+  z-index: 9200;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  background: radial-gradient(circle at center, transparent 20%, #000810 75%);
+  animation: at-abyss 3.6s ease forwards;
+}
+
+.at-abyss p {
+  font-family: var(--pv-font-display);
+  font-size: clamp(1.1rem, 4vw, 2.6rem);
+  font-weight: 300;
+  color: var(--pv-accent);
+}
+
+@keyframes at-abyss {
+  0% { opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { opacity: 0; visibility: hidden; }
+}
+
+/* --- reduced transparency / low tier ---------------------------------- */
+
+@media (prefers-reduced-transparency: reduce) {
+  [data-pv-theme='atlantis'] .at-bubble,
+  [data-pv-theme='atlantis'] .at-nav {
+    background: #052a3e;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+[data-pv-theme='atlantis'][data-pv-tier='low'] .at-bubble,
+[data-pv-theme='atlantis'][data-pv-tier='low'] .at-nav {
+  background: rgba(5, 42, 62, 0.94);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* --- responsive ------------------------------------------------------- */
+
+@media (max-width: 767px) {
+  .at-nav__link span {
+    display: none;
+  }
+
+  .at-nav__link {
+    min-width: 3rem;
+    padding: 0.5rem;
+  }
+
+  .at-hero {
+    min-height: auto;
+    padding: 5rem 0 3rem;
+  }
+
+  /* Irregular blob radii cost too much readability at phone widths. */
+  .at-bubble {
+    border-radius: var(--pv-radius-sm);
+  }
+
+  .at-bubble:hover {
+    border-radius: var(--pv-radius-sm);
+  }
+}
