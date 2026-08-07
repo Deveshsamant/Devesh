@@ -25,6 +25,21 @@ const MyApps = () => {
 
   const windowsApps = [
     {
+      id: 'framex',
+      title: 'FrameX Media Player',
+      description: 'Portable build of the Tauri media player — no installer needed, just unzip and run tauri-appframe-x.exe. Bundles libmpv for playback. AI subtitle generation additionally needs Python, FFmpeg and openai-whisper on your PATH.',
+      version: '1.0.0',
+      size: '95.5 MB',
+      type: 'ZIP',
+      downloadLink: '/installers/FrameX.zip',
+      image: '/images/framex.webp',
+      features: ['Portable', 'libmpv Playback', 'Local AI Subtitles', 'TMDB Posters'],
+      stats: [
+        { icon: 'fas fa-desktop', text: 'Windows App' },
+        { icon: 'fas fa-weight-hanging', text: '95.5 MB' }
+      ]
+    },
+    {
       id: 'fileorganizer',
       title: 'FileOrganizer',
       description: 'Desktop application built with Python for organizing and managing files on Windows systems. Features file browsing and advanced sorting.',

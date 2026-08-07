@@ -64,7 +64,9 @@ export const projects = [
       { icon: 'fas fa-gauge-high', text: 'Native performance' },
     ],
     github: 'https://github.com/Deveshsamant/FrameX---Media-Player',
-    demo: '#',
+    // Portable Windows build rather than a hosted demo — a native media player
+    // has nothing to run in a browser. Themes treat it as a live action.
+    demo: '/installers/FrameX.zip',
     accent: '#a06bff',
   },
   {

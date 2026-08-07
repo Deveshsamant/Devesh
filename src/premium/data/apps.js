@@ -7,6 +7,21 @@
 
 export const apps = [
   {
+    id: 'framex',
+    title: 'FrameX Media Player',
+    platform: 'Windows',
+    platformIcon: 'fas fa-desktop',
+    type: 'ZIP',
+    version: '1.0.0',
+    size: '95.5 MB',
+    image: '/images/framex.webp',
+    description:
+      'Portable build of the Tauri media player — no installer needed. Unzip and run tauri-appframe-x.exe. Bundles libmpv for playback; AI subtitle generation additionally needs Python, FFmpeg and openai-whisper on your PATH.',
+    features: ['Portable', 'libmpv Playback', 'Local AI Subtitles', 'TMDB Posters'],
+    href: '/installers/FrameX.zip',
+    accent: '#a06bff',
+  },
+  {
     id: 'dockeep',
     title: 'DocKeep',
     platform: 'Android',
