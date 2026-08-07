@@ -23,6 +23,34 @@ const Projects = () => {
       demo: 'https://chromewebstore.google.com/detail/leetsync-auto-push-leetco/neghhaodkpiafoalaeldhbnboncnalec'
     },
     {
+      id: 'framex',
+      title: 'FrameX - Media Player',
+      category: 'web',
+      image: '/images/framex.webp',
+      description: 'Desktop media player built with Tauri, React and Rust. Playback runs on libmpv, subtitles are generated locally with OpenAI Whisper (no cloud keys), thumbnails come from FFmpeg, and posters are fetched from TMDB only for Movies and Anime folders. Glassmorphic dark UI with a cinematic info modal.',
+      tech: ['Tauri', 'Rust', 'TypeScript', 'React'],
+      stats: [
+        { icon: 'fas fa-closed-captioning', text: 'Local AI Subtitles' },
+        { icon: 'fas fa-gauge-high', text: 'Native Performance' }
+      ],
+      github: 'https://github.com/Deveshsamant/FrameX---Media-Player',
+      demo: '#'
+    },
+    {
+      id: 'medical-chatbot',
+      title: 'AI Medical Chatbot',
+      category: 'ml',
+      image: '/images/medical-chatbot.webp',
+      description: 'QLoRA fine-tuning pipeline for Llama 2 7B on ~120k medical Q&A pairs from HealthCareMagic-100k, iCliniq and a custom set. 4-bit quantisation and a paged 8-bit optimiser cut a ~14GB model to ~4GB so it trains on a 6GB RTX 3050. Includes preprocessing, TensorBoard monitoring, and local inference with no API keys.',
+      tech: ['Python', 'PyTorch', 'QLoRA', 'Transformers'],
+      stats: [
+        { icon: 'fas fa-database', text: '120k Q&A Pairs' },
+        { icon: 'fas fa-microchip', text: 'Trains on 6GB VRAM' }
+      ],
+      github: 'https://github.com/Deveshsamant/Ai-Medical-Chatbot',
+      demo: 'https://www.kaggle.com/datasets/deveshsamant/chat-medic'
+    },
+    {
       id: 'mobile',
       title: 'Mobile Price Prediction',
       category: 'ml',
