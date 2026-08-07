@@ -9,6 +9,20 @@ const Projects = () => {
 
   const projects = [
     {
+      id: 'leetsync',
+      title: 'LeetSync',
+      category: 'web',
+      image: '/images/leetsync.webp',
+      description: 'Chrome extension (Manifest V3) that watches LeetCode submissions and automatically pushes accepted solutions to GitHub — code, full problem description, per-problem README with badges, and a live progress dashboard. Zero clicks, 15+ languages, token stays in Chrome sync storage.',
+      tech: ['JavaScript', 'Chrome MV3', 'GitHub API', 'GraphQL'],
+      stats: [
+        { icon: 'fas fa-bolt', text: 'Fully Automatic' },
+        { icon: 'fas fa-code', text: '15+ Languages' }
+      ],
+      github: 'https://github.com/Deveshsamant/LeetSync',
+      demo: 'https://chromewebstore.google.com/detail/leetsync-auto-push-leetco/neghhaodkpiafoalaeldhbnboncnalec'
+    },
+    {
       id: 'mobile',
       title: 'Mobile Price Prediction',
       category: 'ml',

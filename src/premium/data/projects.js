@@ -30,6 +30,25 @@ export const categoryMeta = {
 
 export const projects = [
   {
+    id: 'leetsync',
+    title: 'LeetSync',
+    category: 'web',
+    categoryLabel: 'Chrome Extension',
+    year: '2026',
+    image: '/images/leetsync.webp',
+    blurb: 'Chrome extension that auto-pushes accepted LeetCode solutions to GitHub.',
+    description:
+      'Chrome extension (Manifest V3) that watches LeetCode submissions in the background and, the moment one is accepted, pushes the code and full problem description to GitHub. It organises everything into a clean folder structure, generates a per-problem README with difficulty and runtime badges, and maintains a live progress dashboard — zero clicks, no copy-paste. Supports 15+ languages, and the GitHub token never leaves Chrome sync storage.',
+    tech: ['JavaScript', 'Chrome MV3', 'GitHub API', 'GraphQL'],
+    stats: [
+      { icon: 'fas fa-bolt', text: 'Fully automatic' },
+      { icon: 'fas fa-code', text: '15+ languages' },
+    ],
+    github: 'https://github.com/Deveshsamant/LeetSync',
+    demo: 'https://chromewebstore.google.com/detail/leetsync-auto-push-leetco/neghhaodkpiafoalaeldhbnboncnalec',
+    accent: '#ffa116',
+  },
+  {
     id: 'mobile',
     title: 'Mobile Price Prediction',
     category: 'ml',
