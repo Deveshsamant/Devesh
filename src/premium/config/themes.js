@@ -36,6 +36,17 @@ export const PREMIUM_THEMES = [
     accent: '#f0a868',
     load: () => import(/* webpackChunkName: "pt-observatory" */ '../themes/observatory'),
   },
+  {
+    id: 'lobby',
+    name: 'AAA Gaming Lobby',
+    tagline: 'Main Menu',
+    description:
+      'A console main menu. Oversized left-pinned nav, a lit character-select stage, camera framings that change per route, and menu blips on hover.',
+    swatch: ['#ff7a1a', '#4d8dff', '#070911'],
+    preview: 'linear-gradient(135deg, #070911 0%, #4d8dff 40%, #ff7a1a 100%)',
+    accent: '#ff7a1a',
+    load: () => import(/* webpackChunkName: "pt-lobby" */ '../themes/lobby'),
+  },
 ];
 
 export const DEFAULT_PREMIUM_THEME = 'cyberpunk';
