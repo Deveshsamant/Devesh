@@ -229,3 +229,26 @@
         height: 150px;
     }
 }
+/* ----------------------------------------------------------------------
+   Chrome Extensions block.
+
+   A sibling of .apps-layout rather than a third column inside it: that
+   container paints a centred vertical divider across its whole height, so a
+   third row within it would be cut in half by the rule. Reuses .apps-column
+   for the panel treatment and only adds the spacing.
+   ---------------------------------------------------------------------- */
+.apps-extensions {
+    margin-top: 3rem;
+}
+
+/* One extension today — cap the card so a single item does not stretch to the
+   full container width and dwarf the platform cards above it. */
+.apps-extensions .app-cards-grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+}
+
+@media (max-width: 1024px) {
+    .apps-extensions {
+        margin-top: 2rem;
+    }
+}

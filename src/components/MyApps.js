@@ -72,6 +72,32 @@ const MyApps = () => {
   ];
 
   // Function to render app cards
+  // Chrome extensions are installed from the Web Store, not downloaded, so they
+  // carry `external: true` — the renderer then emits a normal outbound link
+  // instead of a `download` anchor, and uses the store wording.
+  const chromeExtensions = [
+    {
+      id: 'leetsync',
+      title: 'LeetSync',
+      description: 'Watches your LeetCode submissions and automatically pushes every accepted solution to GitHub — the code, the full problem description, a per-problem README with badges, and a live progress dashboard. Zero clicks, 15+ languages, and your token never leaves Chrome sync storage.',
+      version: '1.0.0',
+      size: 'Web Store',
+      type: 'Extension',
+      external: true,
+      downloadLink: 'https://chromewebstore.google.com/detail/neghhaodkpiafoalaeldhbnboncnalec?utm_source=item-share-cb',
+      ctaLabel: 'Add chrome extension',
+      ctaIcon: 'fab fa-chrome',
+      categoryIcon: 'fab fa-chrome',
+      categoryLabel: 'Chrome Extension',
+      image: '/images/leetsync.webp',
+      features: ['Fully Automatic', '15+ Languages', 'Live Dashboard', 'Private & Local'],
+      stats: [
+        { icon: 'fas fa-bolt', text: 'Zero Clicks' },
+        { icon: 'fab fa-github', text: 'Auto Push' }
+      ]
+    }
+  ];
+
   const renderAppCards = (apps) => (
     <div className="projects-grid app-cards-grid">
       {apps.map((app) => (
@@ -89,18 +115,20 @@ const MyApps = () => {
                 <a 
                   href={app.downloadLink} 
                   className="action-btn" 
-                  data-tooltip={`Download ${app.title}`}
-                  download
+                  data-tooltip={app.external ? `Open ${app.title} in the Chrome Web Store` : `Download ${app.title}`}
+                  target={app.external ? '_blank' : undefined}
+                  rel={app.external ? 'noopener noreferrer' : undefined}
+                  download={app.external ? undefined : true}
                 >
-                  <i className="fas fa-download"></i>
+                  <i className={app.external ? (app.ctaIcon || 'fas fa-arrow-up-right-from-square') : 'fas fa-download'}></i>
                 </a>
               </div>
             </div>
           </div>
           <div className="project-content">
             <div className="project-category">
-              <i className={`fas ${app.type === 'APK' ? 'fa-android' : 'fa-windows'}`}></i>
-              {app.type} Application
+              <i className={app.categoryIcon || `fas ${app.type === 'APK' ? 'fa-android' : 'fa-windows'}`}></i>
+              {app.categoryLabel || `${app.type} Application`}
             </div>
             <h3 className="project-title">{app.title}</h3>
             <p className="project-description">{app.description}</p>
@@ -125,10 +153,12 @@ const MyApps = () => {
               <a 
                 href={app.downloadLink} 
                 className="btn-primary"
-                download
+                target={app.external ? '_blank' : undefined}
+                rel={app.external ? 'noopener noreferrer' : undefined}
+                download={app.external ? undefined : true}
               >
-                <i className="fas fa-download"></i>
-                Download {app.type}
+                <i className={app.ctaIcon || 'fas fa-download'}></i>
+                {app.ctaLabel || `Download ${app.type}`}
               </a>
             </div>
           </div>
@@ -189,6 +219,18 @@ const MyApps = () => {
               </h2>
               {renderAppCards(windowsApps)}
             </div>
+          </div>
+
+          {/* Chrome Extensions sits outside .apps-layout on purpose: that
+              container draws a centred vertical divider spanning its full
+              height, so a third row inside it would have the rule running
+              straight through this card. */}
+          <div className="apps-column apps-extensions">
+            <h2 className="category-title">
+              <i className="fab fa-chrome"></i>
+              Chrome Extensions
+            </h2>
+            {renderAppCards(chromeExtensions)}
           </div>
         </div>
       </section>

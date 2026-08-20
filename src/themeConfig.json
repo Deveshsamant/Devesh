@@ -1,5 +1,33 @@
 [
   {
+    "id": "modernist-bone",
+    "name": "Modernist Bone",
+    "description": "Flat red on bone — 2px rules, zero radius, grayscale photography",
+    "preview": "linear-gradient(135deg, #f3f2f2 0%, #f3f2f2 50%, #ec3013 50%, #ec3013 100%)",
+    "category": "Modernist"
+  },
+  {
+    "id": "modernist-ink",
+    "name": "Modernist Ink",
+    "description": "The same grid inverted — bone type on ink, red for emphasis",
+    "preview": "linear-gradient(135deg, #201e1d 0%, #201e1d 50%, #ec3013 50%, #ec3013 100%)",
+    "category": "Modernist"
+  },
+  {
+    "id": "modernist-poster",
+    "name": "Modernist Poster",
+    "description": "Red runs as a full field, ink and bone carry the type",
+    "preview": "linear-gradient(135deg, #ec3013 0%, #ec3013 50%, #201e1d 50%, #201e1d 100%)",
+    "category": "Modernist"
+  },
+  {
+    "id": "modernist-blueprint",
+    "name": "Modernist Blueprint",
+    "description": "Muted paper ground with a deep oxide red — quietest of the four",
+    "preview": "linear-gradient(135deg, #eae9e9 0%, #eae9e9 50%, #ae1800 50%, #ae1800 100%)",
+    "category": "Modernist"
+  },
+  {
     "id": "original",
     "name": "Cosmic Dark",
     "description": "The original dark theme with cosmic blues and purples",
@@ -105,13 +133,6 @@
     "category": "Nature"
   },
   {
-    "id": "galaxy-nebula",
-    "name": "Cosmic Cloud",
-    "description": "Deep purples for nebula-like beauty",
-    "preview": "linear-gradient(135deg, #1a0033 0%, #2a0043 100%)",
-    "category": "Space"
-  },
-  {
     "id": "arctic-frost",
     "name": "Glacial Peak",
     "description": "Cool blues and cyans for arctic landscapes",
@@ -133,13 +154,6 @@
     "category": "Nature"
   },
   {
-    "id": "cosmic-storm",
-    "name": "Solar Flare",
-    "description": "Electric purples for cosmic storms",
-    "preview": "linear-gradient(135deg, #1a0033 0%, #2a0043 100%)",
-    "category": "Space"
-  },
-  {
     "id": "golden-harvest",
     "name": "Harvest Moon",
     "description": "Warm golds and yellows for harvest season",
@@ -152,13 +166,6 @@
     "description": "Bright neons for cyber aesthetics",
     "preview": "linear-gradient(135deg, #0e2b0e 0%, #1e3b1e 100%)",
     "category": "Gaming & Tech"
-  },
-  {
-    "id": "midnight-galaxy",
-    "name": "Void Wanderer",
-    "description": "Deep purples for midnight galaxy gazing",
-    "preview": "linear-gradient(135deg, #0a001a 0%, #1a002a 100%)",
-    "category": "Space"
   },
   {
     "id": "tropical-paradise",

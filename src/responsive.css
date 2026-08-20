@@ -268,9 +268,9 @@
 
 @media (min-width: 2560px) {
   /* Scaling the root scales every rem in the original stylesheets at once.
-     Gated to Regular mode: premium has its own [data-premium='1'] rules and
-     the two must not both apply. */
-  html:not([data-premium='1']) {
+     Applied to the root because `rem` always resolves against <html>
+     regardless of where it is used. */
+  html {
     font-size: 18px;
   }
 
@@ -284,7 +284,7 @@
 }
 
 @media (min-width: 3200px) {
-  html:not([data-premium='1']) {
+  html {
     font-size: 20px;
   }
 
@@ -300,9 +300,10 @@
 /* ======================================================================
    5. Television
    ======================================================================
-   Same reasoning as the premium layer: there is no reliable "is a TV" media
-   query, so the proxy is a large viewport with no hover-capable pointer — a
-   desktop at 1920px has a mouse, a television has a remote.
+   There is no reliable "is a TV" media query — the `tv` media type was
+   deprecated and never widely implemented. The workable proxy is a large
+   viewport with no hover-capable pointer: a desktop at 1920px has a mouse,
+   a television has a remote.
 
    Type scales up because a set is viewed from roughly ten times a monitor's
    distance, content pulls in from the edges because many sets still overscan
@@ -311,7 +312,7 @@
    ====================================================================== */
 
 @media screen and (min-width: 1280px) and (hover: none) {
-  html:not([data-premium='1']) {
+  html {
     font-size: 22px;
   }
 
@@ -341,7 +342,7 @@
 }
 
 @media screen and (min-width: 2560px) and (hover: none) {
-  html:not([data-premium='1']) {
+  html {
     font-size: 30px;
   }
 }
