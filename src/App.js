@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback, useMemo } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 // Import the original website styles first to ensure theme definitions are available
 import './styles.css';
@@ -6,9 +6,6 @@ import './App.css';
 // Additive responsive layer for the original themes. Imported last so it wins
 // at equal specificity; the original stylesheets are left byte-identical.
 import './responsive.css';
-// The theme picker, rebuilt on its own tokens so it takes on whichever theme
-// is active. Last, so its rules win at equal specificity.
-import './theme-picker.css';
 import Navigation from './components/Navigation';
 import Hero from './components/Hero';
 import GamingCSShowcase from './components/GamingCSShowcase';
@@ -24,6 +21,7 @@ import useRobotAssistant from './hooks/useRobotAssistant';
 import useThemeEffects from './hooks/useThemeEffects';
 import { themes, resolveThemeId } from './themeConfig';
 import ModernistSite from './modernist/ModernistSite';
+import ThemePicker from './components/ThemePicker';
 
 // Create a component to handle scroll to top on route changes
 function ScrollToTop() {
@@ -40,7 +38,6 @@ function App() {
   const [isLoading, setIsLoading] = useState(true);
   const [currentTheme, setCurrentTheme] = useState('original');
   const [isThemeModalOpen, setIsThemeModalOpen] = useState(false);
-  const [themeSearch, setThemeSearch] = useState('');
 
   useEffect(() => {
     // Simulate loading time
@@ -68,27 +65,6 @@ function App() {
   useRobotAssistant(!isLoading && !isModernist);
   useThemeEffects(currentTheme, !isLoading && !isModernist);
 
-  // Filter themes based on search - memoized for performance
-  const filteredThemes = useMemo(() => {
-    if (!themeSearch) return themes;
-    return themes.filter(theme => 
-      theme.name.toLowerCase().includes(themeSearch.toLowerCase()) || 
-      theme.description.toLowerCase().includes(themeSearch.toLowerCase())
-    );
-  }, [themeSearch]);
-
-  // Group themes by category for organized display - memoized for performance
-  const groupedThemes = useMemo(() => {
-    const grouped = {};
-    filteredThemes.forEach(theme => {
-      if (!grouped[theme.category]) {
-        grouped[theme.category] = [];
-      }
-      grouped[theme.category].push(theme);
-    });
-    return grouped;
-  }, [filteredThemes]);
-
   // Change theme function - optimized with useCallback
   const changeTheme = useCallback((themeId) => {
     setCurrentTheme(themeId);
@@ -96,8 +72,7 @@ function App() {
     localStorage.setItem('selectedTheme', themeId);
     
     setIsThemeModalOpen(false);
-    setThemeSearch('');
-    
+
     // Show theme confirmation
     showThemeConfirmation(themeId);
   }, []);
@@ -169,33 +144,7 @@ function App() {
   // Close theme modal - optimized with useCallback
   const closeThemeModal = useCallback(() => {
     setIsThemeModalOpen(false);
-    setThemeSearch('');
   }, []);
-
-  // Handle search input change - optimized with useCallback
-  const handleSearchChange = useCallback((e) => {
-    setThemeSearch(e.target.value);
-  }, []);
-
-  // Escape closes the picker, and the page behind it stops scrolling while it
-  // is open — it covers the viewport, so scrolling the page under it is only
-  // ever accidental.
-  useEffect(() => {
-    if (!isThemeModalOpen) return undefined;
-
-    const onKey = (event) => {
-      if (event.key === 'Escape') closeThemeModal();
-    };
-    document.addEventListener('keydown', onKey);
-
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-
-    return () => {
-      document.removeEventListener('keydown', onKey);
-      document.body.style.overflow = previousOverflow;
-    };
-  }, [isThemeModalOpen, closeThemeModal]);
 
   if (isLoading) {
     return (
@@ -269,71 +218,14 @@ function App() {
         </div>
         )}
 
-        {/* Theme Modal */}
+        {/* Theme picker */}
         {isThemeModalOpen && (
-          <div
-            id="theme-modal"
-            className="theme-modal"
-            style={{display: 'block'}}
-            onClick={closeThemeModal}
-            role="presentation"
-          >
-            <div
-              className="theme-modal-content"
-              role="dialog"
-              aria-modal="true"
-              aria-label="Select a theme"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="theme-modal-header">
-                <h2><i className="fas fa-palette"></i> Select a Theme</h2>
-                <span className="theme-modal-close" onClick={closeThemeModal}>&times;</span>
-              </div>
-              <div className="theme-modal-body">
-                <div className="theme-search">
-                  <input 
-                    type="text" 
-                    id="theme-search-input" 
-                    placeholder="Search themes..." 
-                    className="theme-search-input"
-                    value={themeSearch}
-                    onChange={handleSearchChange}
-                  />
-                </div>
-                <div className="theme-grid">
-                  {/* Group themes by category */}
-                  {Object.keys(groupedThemes).map(category => (
-                    <React.Fragment key={category}>
-                      <div className="theme-category-heading">
-                        <h2>{category}</h2>
-                      </div>
-                      {groupedThemes[category].map((theme) => (
-                        <div 
-                          key={theme.id} 
-                          className={`theme-option ${currentTheme === theme.id ? 'selected' : ''}`}
-                          data-theme={theme.id}
-                          onClick={() => changeTheme(theme.id)}
-                        >
-                          <div className="theme-preview" style={{background: theme.preview}}>
-                            <div className="preview-elements">
-                              <div className="preview-header"></div>
-                              <div className="preview-content">
-                                <div className="preview-box"></div>
-                                <div className="preview-box"></div>
-                                <div className="preview-box"></div>
-                              </div>
-                            </div>
-                          </div>
-                          <h3 className="theme-name">{theme.name}</h3>
-                          <p className="theme-description">{theme.description}</p>
-                        </div>
-                      ))}
-                    </React.Fragment>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
+          <ThemePicker
+            themes={themes}
+            currentTheme={currentTheme}
+            onSelect={changeTheme}
+            onClose={closeThemeModal}
+          />
         )}
 
         {isModernist ? (

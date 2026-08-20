@@ -77,9 +77,6 @@ const Nav = ({ theme, onTheme, openThemeModal }) => {
         Themes
       </button>
 
-      <a className="m-nav__cta" href={`mailto:${profile.email}`}>
-        Hire me
-      </a>
     </nav>
   );
 };

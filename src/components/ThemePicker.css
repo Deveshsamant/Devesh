@@ -1,0 +1,597 @@
+/* ======================================================================
+   Theme picker.
+
+   Built on its own token set rather than the site's, because it is the one
+   surface every theme has to share. Each theme family maps the tokens once
+   and every rule below is written against them — nothing here hardcodes a
+   colour, a radius or a typeface.
+
+   Two scopes are in play and the difference matters:
+
+     :root[data-theme=…]  → the FRAME. Panel, header, filters, footer. Pinned
+                            to :root so it follows the active theme only.
+     .tp__card[data-theme] → the CONTENTS. Each card carries its own
+                            data-theme, so every theme variable inside it
+                            resolves to the theme that card offers. That is
+                            what makes a card a real swatch instead of a
+                            caption describing one.
+   ====================================================================== */
+
+:root {
+  --tp-scrim: rgba(4, 6, 14, 0.82);
+  --tp-surface: var(--bg-secondary);
+  --tp-surface-2: var(--bg-tertiary);
+  --tp-text: var(--text-primary);
+  --tp-muted: var(--text-secondary);
+  --tp-accent: var(--accent-primary);
+  --tp-on-accent: #04060e;
+  --tp-line: rgba(255, 255, 255, 0.13);
+  --tp-line-strong: rgba(255, 255, 255, 0.26);
+  --tp-radius: 20px;
+  --tp-radius-sm: 12px;
+  --tp-radius-pill: 999px;
+  --tp-heading-font: inherit;
+  --tp-heading-weight: 800;
+  --tp-heading-spacing: -0.01em;
+  --tp-border-w: 1px;
+  --tp-shadow: 0 40px 90px rgba(0, 0, 0, 0.6);
+  --tp-lift: -6px;
+}
+
+:root[data-theme='original-light'],
+:root[data-theme='light'] {
+  --tp-scrim: rgba(18, 22, 32, 0.5);
+  --tp-line: rgba(10, 14, 24, 0.11);
+  --tp-line-strong: rgba(10, 14, 24, 0.22);
+  --tp-on-accent: #ffffff;
+  --tp-shadow: 0 40px 90px rgba(16, 24, 40, 0.26);
+}
+
+/* Square, ruled, Archivo, red on bone. */
+:root[data-theme^='modernist-'] {
+  --tp-scrim: rgba(32, 30, 29, 0.7);
+  --tp-surface: var(--color-bg);
+  --tp-surface-2: var(--color-bg);
+  --tp-text: var(--color-text);
+  --tp-muted: var(--color-neutral-700);
+  --tp-accent: var(--color-accent);
+  --tp-on-accent: var(--color-bg);
+  --tp-line: var(--color-divider);
+  --tp-line-strong: var(--color-text);
+  --tp-radius: 0px;
+  --tp-radius-sm: 0px;
+  --tp-radius-pill: 0px;
+  --tp-heading-font: var(--font-heading);
+  --tp-heading-spacing: -0.03em;
+  --tp-border-w: 2px;
+  --tp-shadow: 20px 20px 0 var(--color-accent);
+  --tp-lift: 0px;
+}
+
+/* ---- shell ------------------------------------------------------------ */
+
+.tp {
+  position: fixed;
+  inset: 0;
+  z-index: 10001;
+  display: grid;
+  place-items: center;
+  padding: clamp(12px, 3vh, 40px) clamp(12px, 3vw, 40px);
+  background: var(--tp-scrim);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  animation: tpIn 0.24s ease-out both;
+}
+
+.tp__panel {
+  display: flex;
+  flex-direction: column;
+  width: min(1120px, 100%);
+  /* A fixed shell with one scrolling region inside, so the header, the
+     filters and the footer stay put while the grid moves under them. */
+  max-height: min(860px, 100%);
+  overflow: hidden;
+  color: var(--tp-text);
+  background: var(--tp-surface);
+  border: var(--tp-border-w) solid var(--tp-line-strong);
+  border-radius: var(--tp-radius);
+  box-shadow: var(--tp-shadow);
+  animation: tpPanelIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ---- header ----------------------------------------------------------- */
+
+.tp__head {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 2vw, 24px);
+  flex: 0 0 auto;
+  padding: 20px clamp(16px, 2.4vw, 28px);
+  border-bottom: var(--tp-border-w) solid var(--tp-line-strong);
+}
+
+.tp__headings { flex: 0 0 auto; }
+
+.tp__eyebrow {
+  margin: 0 0 2px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--tp-accent);
+}
+
+.tp__title {
+  margin: 0;
+  font-family: var(--tp-heading-font);
+  font-size: clamp(20px, 2.2vw, 26px);
+  font-weight: var(--tp-heading-weight);
+  letter-spacing: var(--tp-heading-spacing);
+  line-height: 1;
+  color: var(--tp-text);
+  /* Several themes paint headings with a clipped gradient, which would leave
+     this invisible whenever the gradient matched the panel. */
+  background: none;
+  -webkit-text-fill-color: currentColor;
+}
+
+.tp__search {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.tp__search-icon {
+  position: absolute;
+  top: 50%;
+  left: 16px;
+  transform: translateY(-50%);
+  font-size: 13px;
+  color: var(--tp-muted);
+  pointer-events: none;
+}
+
+.tp__search-input {
+  width: 100%;
+  padding: 12px 40px 12px 42px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--tp-text);
+  background: var(--tp-surface-2);
+  border: var(--tp-border-w) solid var(--tp-line);
+  border-radius: var(--tp-radius-pill);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.tp__search-input::placeholder { color: var(--tp-muted); }
+.tp__search-input::-webkit-search-cancel-button { display: none; }
+
+.tp__search-input:focus {
+  outline: none;
+  border-color: var(--tp-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--tp-accent) 26%, transparent);
+}
+
+.tp__search-clear {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  font-size: 17px;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--tp-muted);
+  background: none;
+  border: 0;
+  border-radius: var(--tp-radius-pill);
+}
+
+.tp__search-clear:hover { color: var(--tp-text); }
+
+.tp__close {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--tp-text);
+  background: transparent;
+  border: var(--tp-border-w) solid var(--tp-line-strong);
+  border-radius: var(--tp-radius-sm);
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.tp__close:hover,
+.tp__close:focus-visible {
+  background: var(--tp-accent);
+  color: var(--tp-on-accent);
+  outline: none;
+}
+
+/* ---- category filters -------------------------------------------------- */
+
+.tp__filters {
+  display: flex;
+  gap: 8px;
+  flex: 0 0 auto;
+  padding: 14px clamp(16px, 2.4vw, 28px);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  border-bottom: var(--tp-border-w) solid var(--tp-line);
+}
+
+.tp__filters::-webkit-scrollbar { display: none; }
+
+.tp__filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+  padding: 8px 14px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  color: var(--tp-muted);
+  background: transparent;
+  border: var(--tp-border-w) solid var(--tp-line);
+  border-radius: var(--tp-radius-pill);
+  transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+
+.tp__filter:hover {
+  color: var(--tp-text);
+  border-color: var(--tp-line-strong);
+}
+
+.tp__filter.is-active {
+  color: var(--tp-on-accent);
+  background: var(--tp-accent);
+  border-color: var(--tp-accent);
+}
+
+.tp__filter:focus-visible {
+  outline: 2px solid var(--tp-accent);
+  outline-offset: 2px;
+}
+
+.tp__filter-count {
+  font-size: 10px;
+  opacity: 0.7;
+}
+
+/* ---- the grid ---------------------------------------------------------- */
+
+.tp__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(232px, 1fr));
+  gap: 18px;
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: clamp(16px, 2.4vw, 28px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.tp__empty {
+  grid-column: 1 / -1;
+  margin: 24px 0;
+  text-align: center;
+  color: var(--tp-muted);
+}
+
+/* ---- a card ------------------------------------------------------------ */
+
+/*
+   Every theme variable inside a card resolves to that card's own theme, so
+   the card is painted as a swatch of it: its ground, its ink, its accent.
+   The frame — radius, border weight — still comes from the active theme, so
+   the grid reads as one system.
+*/
+.tp__card {
+  --tp-card-bg: var(--bg-primary);
+  --tp-card-text: var(--text-primary);
+  --tp-card-muted: var(--text-secondary);
+  --tp-card-accent: var(--accent-primary);
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+  overflow: hidden;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  color: var(--tp-card-text);
+  background: var(--tp-card-bg);
+  border: var(--tp-border-w) solid color-mix(in srgb, var(--tp-card-accent) 55%, transparent);
+  border-radius: var(--tp-radius);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+/* Modernist names its colours differently. */
+.tp__card[data-theme^='modernist-'] {
+  --tp-card-bg: var(--color-bg);
+  --tp-card-text: var(--color-text);
+  --tp-card-muted: var(--color-neutral-700);
+  --tp-card-accent: var(--color-accent);
+}
+
+/*
+   Spring Bloom pairs forest green text and lime secondary text with a near
+   white ground — 4.3:1 and 2.1:1. Fine as a full page where type is large,
+   unreadable at 12px in a card. Darkened here only; the theme is untouched.
+*/
+.tp__card[data-theme='spring-bloom'] {
+  --tp-card-text: #14591b;
+  --tp-card-muted: #2f6b33;
+}
+
+.tp__card:hover {
+  transform: translateY(var(--tp-lift));
+  border-color: var(--tp-card-accent);
+  box-shadow: 0 18px 42px color-mix(in srgb, var(--tp-card-accent) 30%, transparent);
+}
+
+.tp__card:focus-visible {
+  outline: 3px solid var(--tp-card-accent);
+  outline-offset: 3px;
+}
+
+.tp__card.is-active {
+  border-color: var(--tp-card-accent);
+  box-shadow: inset 0 0 0 var(--tp-border-w) var(--tp-card-accent);
+}
+
+/* ---- the miniature ----------------------------------------------------- */
+
+/* Ground is the theme's own gradient, set inline from themeConfig. */
+.tp__frame {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 10;
+  margin-bottom: 12px;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center;
+  border-radius: var(--tp-radius-sm);
+  box-shadow: inset 0 0 0 var(--tp-border-w)
+    color-mix(in srgb, var(--tp-card-text) 18%, transparent);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tp__card:hover .tp__frame { transform: scale(1.03); }
+
+/* Drawn in the card's own ink rather than white, so it stays visible on a
+   light theme's gradient as well as a dark one. */
+.tp__mini {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 11px;
+}
+
+.tp__mini-bar,
+.tp__mini-line,
+.tp__mini-blocks i {
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--tp-card-text) 34%, transparent);
+}
+
+.tp__mini-bar { height: 9px; }
+
+.tp__mini-line {
+  width: 62%;
+  height: 13px;
+  background: color-mix(in srgb, var(--tp-card-text) 52%, transparent);
+}
+
+.tp__mini-blocks {
+  display: flex;
+  gap: 7px;
+  flex: 1;
+  align-items: flex-end;
+}
+
+.tp__mini-blocks i { flex: 1; }
+.tp__mini-blocks i:nth-child(1) { height: 52%; }
+
+/* The tallest block is the accent — the fastest read of what colour a theme
+   actually leads with. */
+.tp__mini-blocks i:nth-child(2) {
+  height: 82%;
+  background: color-mix(in srgb, var(--tp-card-accent) 88%, transparent);
+}
+
+.tp__mini-blocks i:nth-child(3) { height: 36%; }
+
+/* ---- card text --------------------------------------------------------- */
+
+.tp__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 0 4px 4px;
+}
+
+.tp__name {
+  position: relative;
+  margin-bottom: 8px;
+  padding-bottom: 8px;
+  font-family: var(--tp-heading-font);
+  font-size: 15px;
+  font-weight: var(--tp-heading-weight);
+  letter-spacing: var(--tp-heading-spacing);
+  color: var(--tp-card-text);
+  background: none;
+  -webkit-text-fill-color: currentColor;
+}
+
+/* Accent rule under the name, running the full width on hover. */
+.tp__name::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 26px;
+  height: 2px;
+  background: var(--tp-card-accent);
+  transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tp__card:hover .tp__name::after,
+.tp__card:focus-visible .tp__name::after { width: 100%; }
+
+.tp__desc {
+  flex: 1;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--tp-card-muted);
+}
+
+/* ---- Apply / Active ---------------------------------------------------- */
+
+.tp__state {
+  align-self: flex-start;
+  margin-top: 12px;
+  padding: 6px 11px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  border-radius: var(--tp-radius-pill);
+  /* Quiet until you reach for it. */
+  color: var(--tp-card-muted);
+  background: transparent;
+  border: var(--tp-border-w) solid color-mix(in srgb, var(--tp-card-text) 22%, transparent);
+  transition: color 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+}
+
+.tp__card:hover .tp__state,
+.tp__card:focus-visible .tp__state {
+  color: var(--tp-card-bg);
+  background: var(--tp-card-accent);
+  border-color: var(--tp-card-accent);
+}
+
+.tp__card.is-active .tp__state {
+  color: var(--tp-card-bg);
+  background: var(--tp-card-accent);
+  border-color: var(--tp-card-accent);
+}
+
+/* ---- footer ------------------------------------------------------------ */
+
+.tp__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex: 0 0 auto;
+  padding: 12px clamp(16px, 2.4vw, 28px);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--tp-muted);
+  border-top: var(--tp-border-w) solid var(--tp-line);
+}
+
+.tp__hint {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-align: right;
+}
+
+.tp__hint kbd {
+  padding: 2px 6px;
+  font: inherit;
+  font-size: 10px;
+  color: var(--tp-text);
+  background: var(--tp-surface-2);
+  border: var(--tp-border-w) solid var(--tp-line);
+  border-radius: 5px;
+}
+
+/* ---- motion ------------------------------------------------------------ */
+
+@keyframes tpIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes tpPanelIn {
+  from { opacity: 0; transform: translateY(20px) scale(0.99); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tp,
+  .tp__panel { animation: none; }
+
+  .tp__card,
+  .tp__frame,
+  .tp__name::after,
+  .tp__close,
+  .tp__filter { transition: none; }
+
+  .tp__card:hover { transform: none; }
+  .tp__card:hover .tp__frame { transform: none; }
+}
+
+/* ---- narrow screens ---------------------------------------------------- */
+
+@media (max-width: 767px) {
+  .tp { padding: 0; }
+
+  .tp__panel {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    border-width: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  /* The search needs the full width at this size, so it drops below the
+     title rather than sharing the row with it. */
+  .tp__head {
+    flex-wrap: wrap;
+    padding: 14px 16px;
+  }
+
+  .tp__search {
+    order: 3;
+    flex: 1 0 100%;
+  }
+
+  .tp__headings { flex: 1 1 auto; }
+
+  .tp__grid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .tp__card { padding: 10px; }
+  .tp__name { font-size: 13.5px; }
+  .tp__desc { font-size: 11.5px; }
+
+  /* The keyboard hint is not actionable on a touch device. */
+  .tp__hint { display: none; }
+}

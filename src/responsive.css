@@ -330,15 +330,6 @@
   .App .footer {
     padding-bottom: 4rem;
   }
-
-  .App a:focus-visible,
-  .App button:focus-visible,
-  .App input:focus-visible,
-  .App textarea:focus-visible,
-  .App .theme-option:focus-visible {
-    outline: 4px solid var(--accent-primary, #00d4ff);
-    outline-offset: 5px;
-  }
 }
 
 @media screen and (min-width: 2560px) and (hover: none) {
@@ -393,42 +384,15 @@
    ====================================================================== */
 
 @media (max-width: 480px) {
-  .App .theme-modal-content {
-    width: calc(100vw - 1.5rem);
-    max-height: 88vh;
-    margin: 1rem auto;
-  }
-
-  .App .theme-grid {
-    grid-template-columns: repeat(2, 1fr) !important;
-    gap: 0.75rem;
-  }
-
-  .App .theme-modal-header h2 {
-    font-size: 1.1rem;
-  }
 }
 
-@media (max-width: 340px) {
-  .App .theme-grid {
-    grid-template-columns: 1fr !important;
-  }
-}
+@media (max-width: 340px) {}
 
 /* ======================================================================
    8. Print
    ====================================================================== */
 
 @media print {
-  .App .nav-container,
-  .App .footer,
-  .App .robot-assistant,
-  .App .theme-modal,
-  .App .starfield,
-  .cosmic-loader {
-    display: none !important;
-  }
-
   .App {
     background: #fff !important;
     color: #000 !important;
