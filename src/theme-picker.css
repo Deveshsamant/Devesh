@@ -35,9 +35,15 @@
   --tp-lift: -6px;
 }
 
+/* Every remap below is pinned to :root.
+   The option cards each carry their own data-theme so they can preview the
+   theme they offer — without :root these blocks would match those cards too,
+   and the panel's frame would change colour and radius from one card to the
+   next. Card-local theme variables are used deliberately further down. */
+
 /* Light originals need a darker ink and a lighter scrim than the dark set. */
-[data-theme='original-light'],
-[data-theme='light'] {
+:root[data-theme='original-light'],
+:root[data-theme='light'] {
   --tp-scrim: rgba(20, 24, 34, 0.55);
   --tp-line: rgba(10, 14, 24, 0.12);
   --tp-line-strong: rgba(10, 14, 24, 0.26);
@@ -46,7 +52,7 @@
 }
 
 /* ---- Modernist: square, ruled, Archivo, red on bone ------------------- */
-[data-theme^='modernist-'] {
+:root[data-theme^='modernist-'] {
   --tp-scrim: rgba(32, 30, 29, 0.72);
   --tp-surface: var(--color-bg);
   --tp-surface-2: var(--color-bg);
@@ -249,7 +255,26 @@
 
 /* ---- option cards ----------------------------------------------------- */
 
+/*
+   Each card carries data-theme={theme.id} in the markup, which means every
+   theme variable inside it already resolves to *that* theme rather than the
+   active one. So the card is painted as a real swatch: its own ground, its
+   own ink, its own accent. You are looking at the theme, not a caption
+   describing it.
+
+   The frame around it — radius, border weight, gap — still comes from the
+   active theme's --tp-* tokens, inherited from :root. Uniform frame,
+   individual contents.
+*/
+
 .theme-option {
+  /* Original / seasonal themes. */
+  --tp-card-bg: var(--bg-primary);
+  --tp-card-raise: var(--bg-secondary);
+  --tp-card-text: var(--text-primary);
+  --tp-card-muted: var(--text-secondary);
+  --tp-card-accent: var(--accent-primary);
+
   position: relative;
   display: flex;
   flex-direction: column;
@@ -257,9 +282,11 @@
   overflow: hidden;
   text-align: left;
   cursor: pointer;
-  color: var(--tp-text);
-  background: var(--tp-surface-2);
-  border: var(--tp-border-w) solid var(--tp-line);
+  color: var(--tp-card-text);
+  background: var(--tp-card-bg);
+  /* An accent hairline, so a card whose ground nearly matches the panel still
+     has a visible edge. */
+  border: var(--tp-border-w) solid color-mix(in srgb, var(--tp-card-accent) 55%, transparent);
   border-radius: var(--tp-radius);
   box-shadow: none;
   transform: translateY(0);
@@ -267,28 +294,52 @@
               border-color 0.22s ease, box-shadow 0.22s ease;
 }
 
+/*
+   Spring Bloom pairs forest green text and lime secondary text with a near
+   white ground — 4.3:1 and 2.1:1. Readable enough as a full page where type
+   is large, unreadable at 13px in a card. Darkened here only, so the theme
+   itself is untouched: 8.4:1 and 5.7:1 on its own ground.
+*/
+.theme-option[data-theme='spring-bloom'] {
+  --tp-card-text: #14591b;
+  --tp-card-muted: #2f6b33;
+}
+
+/* Modernist cards name their colours differently. */
+.theme-option[data-theme^='modernist-'] {
+  --tp-card-bg: var(--color-bg);
+  --tp-card-raise: var(--color-neutral-200);
+  --tp-card-text: var(--color-text);
+  --tp-card-muted: var(--color-neutral-700);
+  --tp-card-accent: var(--color-accent);
+}
+
 .theme-option:hover {
   transform: translateY(var(--tp-lift));
-  border-color: var(--tp-accent);
-  box-shadow: 0 18px 40px color-mix(in srgb, var(--tp-accent) 22%, transparent);
-  background: var(--tp-surface-2);
+  /* Restated: App.css swaps in a gradient built from the *active* theme here,
+     which would repaint the swatch the moment you hover it. */
+  background: var(--tp-card-bg);
+  border-color: var(--tp-card-accent);
+  box-shadow: 0 18px 40px color-mix(in srgb, var(--tp-card-accent) 30%, transparent);
 }
 
 .theme-option:focus-visible {
-  outline: 3px solid var(--tp-accent);
+  outline: 3px solid var(--tp-card-accent);
   outline-offset: 2px;
 }
 
 .theme-option.selected {
   transform: none;
-  border-color: var(--tp-accent);
-  background: var(--tp-surface-2);
-  box-shadow: inset 0 0 0 var(--tp-border-w) var(--tp-accent);
+  /* Same reason as :hover — and this one was visible on load, since the
+     active theme's own card is always the selected one. */
+  background: var(--tp-card-bg);
+  border-color: var(--tp-card-accent);
+  box-shadow: inset 0 0 0 var(--tp-border-w) var(--tp-card-accent);
 }
 
-/* The old selected state was a green blob pinned to the corner, the one
+/* The old selected state was a green blob pinned to the corner — the one
    colour no theme in the set actually uses. It is a caption now, in the
-   theme's own accent. */
+   card's own accent. */
 .theme-option.selected::before {
   content: 'Active';
   position: absolute;
@@ -302,8 +353,8 @@
   font-weight: 800;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--tp-on-accent);
-  background: var(--tp-accent);
+  color: var(--tp-card-bg);
+  background: var(--tp-card-accent);
   border: 0;
   border-radius: calc(var(--tp-radius-sm) / 2);
   box-shadow: none;
@@ -312,25 +363,26 @@
 
 .theme-option.selected::after { content: none; }
 
+/* ---- the miniature ---------------------------------------------------- */
+
+/* Background is the theme's own gradient, set inline from themeConfig. */
 .theme-preview {
-  height: 132px;
+  height: 128px;
   margin-bottom: 14px;
   overflow: hidden;
   background-size: cover;
   background-position: center;
-  border: var(--tp-border-w) solid var(--tp-line);
+  border: var(--tp-border-w) solid color-mix(in srgb, var(--tp-card-text) 20%, transparent);
   border-radius: var(--tp-radius-sm);
   box-shadow: none;
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.theme-option:hover .theme-preview {
-  transform: scale(1.03);
-  box-shadow: none;
-}
+.theme-option:hover .theme-preview { transform: scale(1.03); }
 
-/* A miniature of the site: bar across the top, three blocks under it. Keeps
-   the same markup the picker already renders. */
+/* A tiny wireframe of the site: a nav bar, then three blocks of content.
+   Drawn in the card's own ink rather than white, so it stays visible on a
+   light theme's gradient as well as a dark one. */
 .theme-preview .preview-elements {
   display: flex;
   flex-direction: column;
@@ -340,8 +392,8 @@
 }
 
 .theme-preview .preview-header {
-  height: 14px;
-  background: rgba(255, 255, 255, 0.34);
+  height: 13px;
+  background: color-mix(in srgb, var(--tp-card-text) 42%, transparent);
   border-radius: calc(var(--tp-radius-sm) / 3);
 }
 
@@ -354,32 +406,58 @@
 
 .theme-preview .preview-box {
   flex: 1;
-  background: rgba(255, 255, 255, 0.22);
   border-radius: calc(var(--tp-radius-sm) / 3);
+  background: color-mix(in srgb, var(--tp-card-text) 26%, transparent);
 }
 
-.theme-preview .preview-box:nth-child(1) { height: 58%; }
-.theme-preview .preview-box:nth-child(2) { height: 82%; }
-.theme-preview .preview-box:nth-child(3) { height: 40%; }
+/* Uneven heights so it reads as a page, not three identical dots — and the
+   tallest block is the accent, which is the fastest way to see what colour
+   this theme actually leads with. */
+.theme-preview .preview-box:nth-child(1) { height: 54%; }
+
+.theme-preview .preview-box:nth-child(2) {
+  height: 84%;
+  background: color-mix(in srgb, var(--tp-card-accent) 85%, transparent);
+}
+
+.theme-preview .preview-box:nth-child(3) { height: 38%; }
+
+/* ---- card text -------------------------------------------------------- */
 
 .theme-name {
-  margin: 0 0 6px;
+  position: relative;
+  margin: 0 0 8px;
+  padding-bottom: 8px;
   font-family: var(--tp-heading-font);
   font-size: 16px;
   font-weight: var(--tp-heading-weight);
   letter-spacing: var(--tp-heading-spacing);
-  color: var(--tp-text);
+  color: var(--tp-card-text);
   background: none;
   -webkit-text-fill-color: currentColor;
 }
 
-.theme-option:hover .theme-name { color: var(--tp-accent); }
+/* Accent rule under the name — grows across on hover. */
+.theme-name::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 28px;
+  height: 2px;
+  background: var(--tp-card-accent);
+  transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.theme-option:hover .theme-name::after { width: 100%; }
+
+.theme-option:hover .theme-name { color: var(--tp-card-text); }
 
 .theme-description {
   margin: 0;
   font-size: 13px;
   line-height: 1.5;
-  color: var(--tp-muted);
+  color: var(--tp-card-muted);
 }
 
 /* ---- motion ----------------------------------------------------------- */
@@ -410,6 +488,7 @@
 
   .theme-option:hover { transform: none; }
   .theme-option:hover .theme-preview { transform: none; }
+  .theme-name::after { transition: none; }
 }
 
 /* ---- narrow screens --------------------------------------------------- */
