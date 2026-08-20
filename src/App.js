@@ -20,6 +20,7 @@ import useCustomCursor from './hooks/useCustomCursor';
 import useRobotAssistant from './hooks/useRobotAssistant';
 import useThemeEffects from './hooks/useThemeEffects';
 import { themes } from './themeConfig';
+import ModernistSite from './modernist/ModernistSite';
 
 // Create a component to handle scroll to top on route changes
 function ScrollToTop() {
@@ -52,10 +53,15 @@ function App() {
     return () => clearTimeout(timer);
   }, []);
 
+  // The Modernist pack is a different presentation, not a restyle: it supplies
+  // its own nav, pages and footer, so the original site's chrome must stand
+  // down rather than be hidden with CSS.
+  const isModernist = currentTheme.startsWith('modernist-');
+
   // Initialize custom cursor, robot assistant, and theme effects
   useCustomCursor();
-  useRobotAssistant(!isLoading);
-  useThemeEffects(currentTheme, !isLoading);
+  useRobotAssistant(!isLoading && !isModernist);
+  useThemeEffects(currentTheme, !isLoading && !isModernist);
 
   // Filter themes based on search - memoized for performance
   const filteredThemes = useMemo(() => {
@@ -222,6 +228,7 @@ function App() {
         <ScrollToTop />
         
         {/* Robot Assistant */}
+        {!isModernist && (
         <div id="robot-assistant" className="robot-assistant" data-tooltip="Click me to get helpful tips!">
           <div className="robot-body">
             <div className="robot-head">
@@ -235,6 +242,7 @@ function App() {
             <span className="tooltip-text">Welcome to my cosmic portfolio!</span>
           </div>
         </div>
+        )}
 
         {/* Theme Modal */}
         {isThemeModalOpen && (
@@ -291,6 +299,17 @@ function App() {
           </div>
         )}
 
+        {isModernist ? (
+          /* A whole different presentation: its own nav, pages and footer, with
+             the same routes so deep links and the back button still work. The
+             theme modal above stays mounted, so the other themes remain one
+             click away. */
+          <ModernistSite
+            theme={currentTheme}
+            onTheme={changeTheme}
+            openThemeModal={openThemeModal}
+          />
+        ) : (
         <Routes>
           <Route path="/" element={
             <>
@@ -344,6 +363,7 @@ function App() {
             </>
           } />
         </Routes>
+        )}
       </div>
     </Router>
   );

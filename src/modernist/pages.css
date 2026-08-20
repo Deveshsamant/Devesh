@@ -1,0 +1,861 @@
+/**
+ * Modernist — page components.
+ *
+ * The design expresses everything as inline styles on the markup. Those are
+ * lifted into classes here so the JSX stays readable and the responsive rules
+ * have something to hook onto (inline styles cannot carry media queries).
+ *
+ * Split from modernist.css only for file size; both load together.
+ */
+
+/* --- hero ------------------------------------------------------------- */
+
+.m-hero {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  border-bottom: 2px solid var(--color-text);
+  min-height: calc(100vh - 64px);
+}
+
+.m-hero__text {
+  padding: 64px 48px 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-right: 2px solid var(--color-text);
+}
+
+.m-hero__title {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: clamp(52px, 6.4vw, 104px);
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+  margin: 28px 0 20px;
+  text-transform: uppercase;
+}
+
+.m-hero__role {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: clamp(18px, 2vw, 26px);
+  font-weight: 600;
+  margin-bottom: 24px;
+  min-height: 40px;
+  white-space: nowrap;
+}
+
+.m-hero__intro {
+  max-width: 52ch;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--color-neutral-800);
+  margin: 0 0 32px;
+  text-wrap: pretty;
+}
+
+.m-hero__stack {
+  display: flex;
+  flex-wrap: wrap;
+  border-top: 2px solid var(--color-text);
+  border-left: 2px solid var(--color-text);
+  margin-bottom: 34px;
+}
+
+.m-hero__chip {
+  padding: 14px 22px;
+  border-right: 2px solid var(--color-text);
+  border-bottom: 2px solid var(--color-text);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.m-hero__chip:hover {
+  background: var(--color-accent);
+  color: var(--color-bg);
+}
+
+.m-hero__actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.m-hero__visual {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* WebGL centrepiece: fills the visual cell and sits behind the portrait.
+   Pointer-events off so the cage never eats a click meant for the photo. */
+.m-hero__3d {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+.m-hero__portrait {
+  position: relative;
+  z-index: 2;
+  /* Capped against the cell height too, so the portrait shrinks on short
+     viewports instead of pushing past the offset block. */
+  width: min(330px, 60%, 62vh);
+}
+
+/* Offset accent block behind the photo — the signature move of the design. */
+.m-hero__portrait-block {
+  position: absolute;
+  top: 22px;
+  left: 22px;
+  right: -22px;
+  bottom: -22px;
+  background: var(--color-accent);
+}
+
+.m-hero__portrait img {
+  position: relative;
+  display: block;
+  width: 100%;
+  /* Square, matching the source. Without an explicit height the `height`
+     attribute in the markup applies as a presentational hint and stretches
+     the photo. */
+  aspect-ratio: 1 / 1;
+  height: auto;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.08);
+  border: 2px solid var(--color-text);
+  transition: filter 0.4s ease, transform 0.4s ease;
+}
+
+.m-hero__portrait:hover img {
+  filter: none;
+  transform: translate(-6px, -6px);
+}
+
+/* --- metrics ---------------------------------------------------------- */
+
+.m-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-bottom: 2px solid var(--color-text);
+}
+
+.m-metric {
+  padding: 40px 28px;
+  border-right: 2px solid var(--color-text);
+}
+
+.m-metric:last-child {
+  border-right: 0;
+}
+
+.m-metric__value {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 52px;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--color-accent);
+}
+
+.m-metric__label {
+  margin-top: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-neutral-700);
+}
+
+/* --- split: terminal + capability bars -------------------------------- */
+
+.m-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 2px solid var(--color-text);
+}
+
+.m-split__cell {
+  padding: 56px 48px;
+  border-right: 2px solid var(--color-text);
+}
+
+.m-split__cell--last {
+  border-right: 0;
+}
+
+.m-split__kicker {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-accent-700);
+  margin-bottom: 16px;
+}
+
+.m-split__title {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 40px;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  margin: 0 0 28px;
+  text-transform: uppercase;
+}
+
+.m-term {
+  background: var(--color-text);
+  color: var(--color-bg);
+  border: 2px solid var(--color-text);
+}
+
+.m-term__bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-bottom: 2px solid var(--color-bg);
+}
+
+.m-term__dot {
+  width: 10px;
+  height: 10px;
+  background: var(--color-bg);
+}
+
+.m-term__dot--accent {
+  background: var(--color-accent);
+}
+
+.m-term__host {
+  margin-left: 8px;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+}
+
+.m-term__body {
+  padding: 20px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 14px;
+  line-height: 2;
+  overflow-x: auto;
+}
+
+.m-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.m-bar__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.m-bar__track {
+  height: 10px;
+  background: var(--color-neutral-300);
+}
+
+.m-bar__fill {
+  height: 100%;
+  background: var(--color-accent);
+}
+
+/* --- page heads ------------------------------------------------------- */
+
+.m-head {
+  padding: 72px 48px 40px;
+  border-bottom: 2px solid var(--color-text);
+}
+
+.m-head__kicker {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-accent-700);
+  margin-bottom: 18px;
+}
+
+.m-head__title {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: clamp(44px, 5.4vw, 84px);
+  line-height: 0.94;
+  letter-spacing: -0.035em;
+  margin: 0 0 20px;
+  text-transform: uppercase;
+}
+
+.m-head__lead {
+  max-width: 62ch;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--color-neutral-800);
+  margin: 0;
+}
+
+/* --- about ------------------------------------------------------------ */
+
+.m-about {
+  padding: 72px 48px 56px;
+  border-bottom: 2px solid var(--color-text);
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 48px;
+  align-items: end;
+}
+
+.m-facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: 2px solid var(--color-text);
+  border-left: 2px solid var(--color-text);
+}
+
+.m-fact {
+  padding: 20px;
+  border-right: 2px solid var(--color-text);
+  border-bottom: 2px solid var(--color-text);
+}
+
+.m-fact__value {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 20px;
+  letter-spacing: -0.02em;
+}
+
+.m-fact__label {
+  margin-top: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-neutral-700);
+}
+
+/* --- bordered cell grids ---------------------------------------------- */
+
+.m-grid3,
+.m-grid2 {
+  display: grid;
+  border-top: 2px solid var(--color-text);
+  border-left: 2px solid var(--color-text);
+}
+
+.m-grid3 { grid-template-columns: repeat(3, 1fr); }
+.m-grid2 { grid-template-columns: repeat(2, 1fr); }
+
+.m-cell {
+  padding: 28px;
+  border-right: 2px solid var(--color-text);
+  border-bottom: 2px solid var(--color-text);
+  transition: background 0.2s ease;
+}
+
+.m-cell:hover {
+  background: var(--color-accent-100);
+}
+
+.m-cell__date {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--color-accent);
+  margin-bottom: 12px;
+}
+
+.m-cell__title {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 22px;
+  letter-spacing: -0.02em;
+  margin: 0 0 4px;
+}
+
+.m-cell__org {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-neutral-700);
+  margin-bottom: 14px;
+}
+
+.m-cell__body {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--color-neutral-800);
+  margin: 0 0 16px;
+}
+
+.m-skillgroup__title {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 16px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin: 0 0 18px;
+  color: var(--color-accent-700);
+}
+
+.m-skill { margin-bottom: 12px; }
+
+.m-skill__head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+
+.m-skill__track {
+  height: 8px;
+  background: var(--color-neutral-300);
+}
+
+.m-skill__fill {
+  height: 100%;
+  background: var(--color-text);
+}
+
+/* --- filters ---------------------------------------------------------- */
+
+.m-filters {
+  display: flex;
+  border-bottom: 2px solid var(--color-text);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.m-filters::-webkit-scrollbar { display: none; }
+
+.m-filter {
+  padding: 16px 24px;
+  border-right: 2px solid var(--color-text);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  background: transparent;
+  color: var(--color-text);
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.m-filter:hover,
+.m-filter.is-active {
+  background: var(--color-accent);
+  color: var(--color-bg);
+}
+
+/* --- cards ------------------------------------------------------------ */
+
+.m-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.m-card {
+  border: 2px solid var(--color-text);
+  background: var(--color-bg);
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  transform-style: preserve-3d;
+  transition: box-shadow 0.25s ease;
+}
+
+.m-card:hover {
+  box-shadow: 12px 12px 0 var(--color-accent);
+}
+
+/* The preview half of a project card: everything above the link row opens the
+   detail modal. A bare button, so the card keeps its own border and shadow. */
+.m-card__open {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.m-card__open:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: -3px;
+}
+
+/* Repo / demo / details, pinned to the foot of the card so the row lines up
+   across a grid of cards with different body lengths. */
+.m-card__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  padding: 16px 22px;
+  border-top: 2px solid var(--color-text);
+}
+
+.m-card__more {
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-neutral-700);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: color 0.18s ease, border-color 0.18s ease;
+}
+
+.m-card__more:hover {
+  color: var(--color-accent);
+  border-bottom-color: var(--color-accent);
+}
+
+/* A link that does not exist for this project. Stays in the row so the cards
+   stay aligned, but reads and behaves as unavailable. */
+.m-btn.is-disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Three controls have to sit on one line inside a ~327px card, so the row
+   runs its buttons tighter than the standalone ones elsewhere. */
+.m-card__links .m-btn {
+  padding: 8px 11px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+.m-card__links .m-btn i {
+  margin-right: 6px;
+  font-size: 0.95em;
+}
+
+.m-card__media {
+  overflow: hidden;
+  border-bottom: 2px solid var(--color-text);
+  aspect-ratio: 16 / 10;
+}
+
+.m-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.08);
+  transition: filter 0.4s ease, transform 0.6s ease;
+}
+
+.m-card:hover .m-card__media img {
+  filter: none;
+  transform: scale(1.06);
+}
+
+.m-card__body {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.m-card__kicker {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  margin-bottom: 10px;
+}
+
+.m-card__title {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 21px;
+  letter-spacing: -0.02em;
+  margin: 0 0 10px;
+}
+
+.m-card__short {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--color-neutral-800);
+  margin: 0 0 16px;
+  flex: 1;
+}
+
+.m-card__stats {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  padding-top: 14px;
+  margin-top: auto;
+  border-top: 2px solid var(--color-divider);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-neutral-700);
+}
+
+.m-card__actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
+/* --- modal ------------------------------------------------------------ */
+
+.m-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(32, 30, 29, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+
+.m-modal__panel {
+  position: relative;
+  max-width: 920px;
+  width: 100%;
+  max-height: 90vh;
+  overflow: auto;
+  background: var(--color-bg);
+  border: 2px solid var(--color-text);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.m-modal__panel > img {
+  width: 100%;
+  height: 100%;
+  max-height: 520px;
+  object-fit: cover;
+  border-right: 2px solid var(--color-text);
+  filter: grayscale(1) contrast(1.08);
+}
+
+.m-modal__body {
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.m-modal__title {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 30px;
+  letter-spacing: -0.03em;
+  margin: 0;
+}
+
+.m-modal__actions {
+  display: flex;
+  gap: 12px;
+  margin-top: auto;
+  flex-wrap: wrap;
+}
+
+.m-modal__close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 40px;
+  height: 40px;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--color-bg);
+  background: var(--color-text);
+  border: 2px solid var(--color-bg);
+}
+
+/* --- contact ---------------------------------------------------------- */
+
+.m-contact {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  border-bottom: 2px solid var(--color-text);
+}
+
+.m-contact__cell {
+  padding: 56px 48px;
+  border-right: 2px solid var(--color-text);
+}
+
+.m-contact__cell--last { border-right: 0; }
+
+.m-field {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.m-field label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-neutral-700);
+}
+
+.m-field input,
+.m-field textarea {
+  width: 100%;
+  padding: 12px 14px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 2px solid var(--color-text);
+  border-radius: 0;
+  caret-color: var(--color-accent);
+}
+
+.m-field input:focus,
+.m-field textarea:focus {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -2px;
+}
+
+.m-field textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+
+.m-field__error {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.m-channels { border-top: 2px solid var(--color-text); }
+
+.m-channel {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 2px solid var(--color-divider);
+  font-size: 14px;
+}
+
+.m-channel__label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-neutral-700);
+}
+
+/* --- responsive ------------------------------------------------------- */
+
+@media (max-width: 1023px) {
+  .m-hero { grid-template-columns: 1fr; min-height: 0; }
+
+  .m-hero__text {
+    border-right: 0;
+    border-bottom: 2px solid var(--color-text);
+    padding: 40px 24px;
+  }
+
+  .m-hero__visual { min-height: 58vh; }
+
+  .m-metrics { grid-template-columns: repeat(2, 1fr); }
+  .m-metric:nth-child(2) { border-right: 0; }
+
+  .m-split { grid-template-columns: 1fr; }
+
+  .m-split__cell {
+    border-right: 0;
+    border-bottom: 2px solid var(--color-text);
+    padding: 40px 24px;
+  }
+
+  .m-split__cell--last { border-bottom: 0; }
+
+  .m-about { grid-template-columns: 1fr; padding: 48px 24px; gap: 32px; }
+  .m-head { padding: 48px 24px 28px; }
+
+  .m-grid3 { grid-template-columns: repeat(2, 1fr); }
+  .m-cards { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+
+  .m-contact { grid-template-columns: 1fr; }
+
+  .m-contact__cell {
+    border-right: 0;
+    border-bottom: 2px solid var(--color-text);
+    padding: 40px 24px;
+  }
+
+  .m-contact__cell--last { border-bottom: 0; }
+
+  .m-modal { padding: 20px; }
+  .m-modal__panel { grid-template-columns: 1fr; }
+
+  .m-modal__panel > img {
+    max-height: 240px;
+    border-right: 0;
+    border-bottom: 2px solid var(--color-text);
+  }
+}
+
+@media (max-width: 767px) {
+  .m-hero__text { padding: 32px 18px; }
+  .m-hero__title { font-size: clamp(40px, 13vw, 64px); }
+
+  .m-metrics { grid-template-columns: 1fr 1fr; }
+  .m-metric { padding: 24px 18px; }
+  .m-metric__value { font-size: 36px; }
+
+  .m-grid3,
+  .m-grid2,
+  .m-cards { grid-template-columns: 1fr; }
+
+  .m-cell { padding: 22px; }
+  .m-split__cell { padding: 32px 18px; }
+  .m-split__title { font-size: 30px; }
+  .m-about { padding: 36px 18px; }
+  .m-head { padding: 36px 18px 24px; }
+  .m-contact__cell { padding: 32px 18px; }
+
+  /* Tilt is a pointer affordance; on touch it only fights scrolling. */
+  .m-card { transform: none !important; }
+}

@@ -1,0 +1,490 @@
+/**
+ * Modernist — design system, ported from the Claude Design project
+ * "Portfolio theme with animations" (Portfolio Modernist.dc.html).
+ *
+ * Tokens and component classes come from that project's design-system
+ * styles.css; the four theme variable sets come from the `themes` array in
+ * the .dc.html logic block.
+ *
+ * Scoped under [data-theme^="modernist-"]. The site only renders Modernist
+ * markup when one of these themes is active, so these rules never meet the
+ * original components and the other 27 themes are untouched.
+ */
+
+/* --- tokens ---------------------------------------------------------- */
+
+[data-theme^='modernist-'] {
+  --color-bg: #f3f2f2;
+  --color-surface: #eae9e9;
+  --color-text: #201e1d;
+  --color-accent: #ec3013;
+  --color-accent-2: #e15b47;
+  --color-divider: rgba(32, 30, 29, 0.4);
+
+  --color-neutral-100: #f8f4f4;
+  --color-neutral-200: #eae7e7;
+  --color-neutral-300: #d7d3d3;
+  --color-neutral-400: #bab6b6;
+  --color-neutral-500: #9b9797;
+  --color-neutral-600: #7d7979;
+  --color-neutral-700: #605d5d;
+  --color-neutral-800: #444141;
+  --color-neutral-900: #2d2b2b;
+
+  --color-accent-100: #fff2ef;
+  --color-accent-200: #ffe0d9;
+  --color-accent-300: #ffc4b8;
+  --color-accent-400: #ff9783;
+  --color-accent-500: #ff563c;
+  --color-accent-600: #dd2b0f;
+  --color-accent-700: #ae1800;
+  --color-accent-800: #7c1405;
+  --color-accent-900: #4d170e;
+
+  --font-heading: 'Archivo', system-ui, sans-serif;
+  --font-body: 'Archivo', system-ui, sans-serif;
+  --font-heading-weight: 800;
+
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+
+  /* Read by the 3D hero so it recolours with the theme. */
+  --m-3d-accent: var(--color-accent);
+  --m-3d-ink: var(--color-text);
+}
+
+/* --- the four themes -------------------------------------------------- */
+/* Bone is the base above and needs no overrides. */
+
+[data-theme='modernist-ink'] {
+  --color-bg: #201e1d;
+  --color-surface: #2a2725;
+  --color-text: #f3f2f2;
+  --color-divider: rgba(243, 242, 242, 0.4);
+  --color-neutral-300: #4a4644;
+  --color-neutral-600: #a29e9b;
+  --color-neutral-700: #c2bfbd;
+  --color-neutral-800: #e2dfdd;
+  --color-accent: #ec3013;
+  --color-accent-100: #3b1a12;
+  --color-accent-400: #ff7a5e;
+  --color-accent-700: #ff7a5e;
+  --color-accent-800: #ff7a5e;
+}
+
+[data-theme='modernist-poster'] {
+  --color-bg: #ec3013;
+  --color-surface: #d42a0e;
+  --color-text: #f3f2f2;
+  --color-divider: rgba(243, 242, 242, 0.4);
+  --color-neutral-300: #c02a10;
+  --color-neutral-600: #f7c9bf;
+  --color-neutral-700: #fadbd4;
+  --color-neutral-800: #fdece8;
+  --color-accent: #201e1d;
+  --color-accent-100: #c02a10;
+  --color-accent-400: #f3f2f2;
+  --color-accent-700: #f3f2f2;
+  --color-accent-800: #f3f2f2;
+}
+
+[data-theme='modernist-blueprint'] {
+  --color-bg: #eae9e9;
+  --color-surface: #f3f2f2;
+  --color-neutral-300: #cfcdcb;
+  --color-accent: #ae1800;
+  --color-accent-100: #f2ddd8;
+  --color-accent-400: #d13a1f;
+  --color-accent-700: #8a1200;
+  --color-accent-800: #8a1200;
+}
+
+/* --- ground ----------------------------------------------------------- */
+
+.m-root {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.55;
+  min-height: 100vh;
+  /* Clears the fixed 64px bar, as the design does. */
+  padding-top: 64px;
+}
+
+.m-root *,
+.m-root *::before,
+.m-root *::after {
+  box-sizing: border-box;
+}
+
+.m-root h1,
+.m-root h2,
+.m-root h3,
+.m-root h4,
+.m-root h5,
+.m-root h6 {
+  font-family: var(--font-heading);
+  font-weight: var(--font-heading-weight);
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+  margin: 0 0 8px;
+}
+
+.m-root p { margin: 0 0 12px; }
+.m-root img { display: block; max-width: 100%; }
+.m-root ul, .m-root ol { margin: 0; padding: 0; list-style: none; }
+.m-root a { color: var(--color-accent-700); text-decoration: none; }
+.m-root a:hover { color: var(--color-accent); }
+.m-root button { font: inherit; color: inherit; background: none; border: 0; }
+.m-root :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.m-root ::selection { background: rgba(236, 48, 19, 0.3); }
+
+.m-muted { color: var(--color-neutral-700); }
+
+/* --- keyframes -------------------------------------------------------- */
+
+@keyframes mBlinkCaret { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+@keyframes mMarqueeRun { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+.m-caret { color: var(--color-accent); animation: mBlinkCaret 1s steps(1) infinite; }
+
+/* --- nav -------------------------------------------------------------- */
+
+.m-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  display: flex;
+  align-items: stretch;
+  height: 64px;
+  background: var(--color-bg);
+  border-bottom: 2px solid var(--color-text);
+}
+
+.m-nav__brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 24px;
+  border-right: 2px solid var(--color-text);
+  cursor: pointer;
+  color: var(--color-text);
+}
+
+.m-nav__mark { width: 18px; height: 18px; background: var(--color-accent); flex: none; }
+
+.m-nav__name {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-size: 17px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.m-nav__links {
+  display: flex;
+  align-items: stretch;
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.m-nav__links::-webkit-scrollbar { display: none; }
+
+.m-nav__link {
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--color-text);
+  border-right: 1px solid var(--color-divider);
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.m-nav__link:hover { background: var(--color-accent); color: var(--color-bg); }
+.m-nav__link.is-active { background: var(--color-accent); color: var(--color-bg); }
+
+.m-nav__swatches {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 20px;
+  border-left: 2px solid var(--color-text);
+}
+
+.m-swatch {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 2px solid var(--color-text);
+  cursor: pointer;
+  transition: transform 0.18s ease;
+}
+
+.m-swatch:hover { transform: translateY(-2px); }
+.m-swatch.is-active { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+
+/* Escape hatch to the site's full theme picker. Deliberately quieter than the
+   CTA — it is a utility, not the nav's call to action. */
+.m-nav__themes {
+  display: flex;
+  align-items: center;
+  padding: 0 18px;
+  border: 0;
+  border-left: 1px solid var(--color-divider);
+  background: none;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--color-text);
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.m-nav__themes:hover { background: var(--color-text); color: var(--color-bg); }
+
+.m-nav__cta {
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  border-left: 2px solid var(--color-text);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--color-accent);
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.m-nav__cta:hover { background: var(--color-accent); color: var(--color-bg); }
+
+/* The original stylesheet paints <body> a near-black; .m-root covers it, but
+   the raw body still shows through on overscroll and behind the fixed nav's
+   backdrop. Scoped at (0,1,1) so it outranks the bare `body` rule without
+   !important, and only while a Modernist theme is on. */
+[data-theme^='modernist-'] body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+}
+
+/* --- section furniture ------------------------------------------------ */
+
+.m-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-accent-700);
+}
+
+.m-eyebrow::before {
+  content: '';
+  width: 36px;
+  height: 2px;
+  background: var(--color-accent);
+  display: block;
+  flex: none;
+}
+
+.m-section { padding: 56px 48px; border-bottom: 2px solid var(--color-text); }
+.m-section--head { padding: 72px 48px 40px; border-bottom: 2px solid var(--color-text); }
+.m-section--grid { padding: 48px; perspective: 1400px; }
+
+.m-h2 {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: clamp(32px, 4vw, 56px);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  margin: 14px 0 0;
+}
+
+.m-lead {
+  max-width: 62ch;
+  margin: 16px 0 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--color-neutral-800);
+}
+
+/* --- buttons ---------------------------------------------------------- */
+
+.m-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  padding: 14px 22px;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border: 2px solid transparent;
+  border-radius: 0;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.m-btn--primary { background: var(--color-accent); color: var(--color-bg); }
+.m-btn--primary:hover { background: var(--color-accent-600); color: var(--color-bg); }
+.m-btn--secondary { border-color: var(--color-text); color: var(--color-text); background: transparent; }
+.m-btn--secondary:hover { background: var(--color-text); color: var(--color-bg); }
+.m-btn--sm { padding: 9px 14px; font-size: 12px; }
+
+.m-btn[aria-disabled='true'] { opacity: 0.4; cursor: not-allowed; pointer-events: none; }
+
+/* --- tags ------------------------------------------------------------- */
+
+.m-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.m-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  background: var(--color-accent-100);
+  color: var(--color-accent-800);
+}
+
+.m-tag--outline {
+  background: transparent;
+  border: 1px solid var(--color-divider);
+  color: var(--color-neutral-700);
+}
+
+/* --- marquee ---------------------------------------------------------- */
+
+.m-marquee {
+  background: var(--color-accent);
+  color: var(--color-bg);
+  border-bottom: 2px solid var(--color-text);
+  overflow: hidden;
+  padding: 18px 0;
+}
+
+.m-marquee__track {
+  display: flex;
+  width: 200%;
+  gap: 40px;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 34px;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  animation: mMarqueeRun 22s linear infinite;
+}
+
+/* --- footer ----------------------------------------------------------- */
+
+.m-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding: 32px 48px;
+  flex-wrap: wrap;
+  border-top: 2px solid var(--color-text);
+}
+
+.m-footer__socials { display: flex; flex-wrap: wrap; }
+
+.m-footer__social {
+  padding: 10px 16px;
+  margin: -1px 0 0 -2px;
+  border: 2px solid var(--color-text);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text);
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.m-footer__social:hover { background: var(--color-accent); color: var(--color-bg); }
+
+/* --- reveal on scroll ------------------------------------------------- */
+
+.m-reveal { opacity: 0; transform: translateY(34px); }
+
+.m-reveal.is-in {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* --- page transition -------------------------------------------------- */
+
+/* The design flips the page container on navigation. Kept as a short
+   rotateX so a route change reads as one card turning rather than a fade. */
+.m-page { transform-style: preserve-3d; }
+
+.m-page.is-flipping {
+  opacity: 0;
+  transform: rotateX(8deg) translateY(18px);
+  transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.m-page.is-settled {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.32s ease, transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* --- responsive ------------------------------------------------------- */
+
+@media (max-width: 1023px) {
+  .m-section,
+  .m-section--head,
+  .m-section--grid { padding-left: 24px; padding-right: 24px; }
+
+  .m-footer { padding: 24px; }
+}
+
+@media (max-width: 767px) {
+  .m-nav__name { display: none; }
+  .m-nav__brand { padding: 0 14px; }
+  .m-nav__link { padding: 0 14px; letter-spacing: 0.1em; }
+  .m-nav__swatches { padding: 0 12px; gap: 6px; }
+  .m-nav__themes { padding: 0 12px; letter-spacing: 0.08em; }
+  .m-nav__cta { display: none; }
+
+  .m-section,
+  .m-section--head,
+  .m-section--grid { padding-left: 18px; padding-right: 18px; }
+
+  .m-section { padding-top: 40px; padding-bottom: 40px; }
+  .m-section--head { padding-top: 48px; padding-bottom: 28px; }
+
+  .m-marquee__track { font-size: 22px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .m-reveal { opacity: 1; transform: none; }
+  .m-marquee__track { animation: none; }
+  .m-caret { animation: none; }
+  .m-page.is-flipping,
+  .m-page.is-settled { transition-duration: 0.001ms; transform: none; opacity: 1; }
+}

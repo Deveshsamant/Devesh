@@ -3,38 +3,38 @@ import React, { useEffect, useRef, useState } from 'react';
 /**
  * Hero3D — the Modernist hero centrepiece.
  * A red wireframe cage around a faceted ink core, on a receding grid plate.
- * Reacts to cursor and scroll; recolours itself when the site theme changes.
+ * Reacts to cursor and scroll; recolours itself when the variant changes.
  *
- * Requires three.js:  npm install three
- * Renders nothing unless a modernist-* theme is active.
+ * Only ever mounted inside the Modernist shell, which App renders only under a
+ * modernist-* theme — so `import('three')` (~173 kB) never loads on the other
+ * themes, and this file stays out of the main bundle.
  */
-const isModernistActive = () =>
-  (document.documentElement.getAttribute('data-theme') || '').startsWith('modernist-');
+const prefersStill = () =>
+  typeof window.matchMedia === 'function' &&
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const Hero3D = ({ className = 'modernist-hero-3d' }) => {
+const Hero3D = ({ className = 'm-hero__3d' }) => {
   const hostRef = useRef(null);
 
   /**
-   * Only the Modernist pack shows this canvas, so nothing here should cost
-   * anything on the other 30 themes.
-   *
-   * Without this gate the effect below runs on every theme and its
-   * `import('three')` pulls ~173 kB plus a WebGL context for an element the
-   * stylesheet has set to display:none. Tracking the attribute rather than
-   * reading it once means switching into a Modernist theme still mounts the
-   * scene live, with no reload.
+   * A permanently spinning WebGL scene is exactly what reduced motion asks us
+   * not to render, and there is no still frame worth the download — so on that
+   * preference the canvas is skipped outright and three.js is never fetched.
+   * Tracked rather than read once, since the setting can change mid-session.
    */
-  const [active, setActive] = useState(isModernistActive);
+  const [active, setActive] = useState(() => !prefersStill());
 
   useEffect(() => {
-    const sync = () => setActive(isModernistActive());
-    sync();
-    const observer = new MutationObserver(sync);
-    observer.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ['data-theme'],
-    });
-    return () => observer.disconnect();
+    if (typeof window.matchMedia !== 'function') return undefined;
+    const query = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const sync = () => setActive(!query.matches);
+    // Safari < 14 only has the deprecated listener API.
+    if (query.addEventListener) query.addEventListener('change', sync);
+    else query.addListener(sync);
+    return () => {
+      if (query.removeEventListener) query.removeEventListener('change', sync);
+      else query.removeListener(sync);
+    };
   }, []);
 
   useEffect(() => {
@@ -158,7 +158,7 @@ const Hero3D = ({ className = 'modernist-hero-3d' }) => {
     return () => { alive = false; cleanup(); };
   }, [active]);
 
-  // No node at all off-theme: keeps the DOM clean and guarantees the effect
+  // No node at all when inactive: keeps the DOM clean and guarantees the effect
   // above cannot find a host to mount into.
   if (!active) return null;
 

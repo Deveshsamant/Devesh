@@ -11,29 +11,3 @@ code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
 }
-
-/* ----------------------------------------------------------------------
-   Modernist pack — off-theme guards.
-
-   .modernist-marquee and .modernist-hero-3d are markup that Hero.js always
-   renders, but modernist-themes.css only styles them under
-   [data-theme^="modernist-"]. Without these defaults the marquee shows as raw
-   running text and the 3D canvas sits unpositioned on the other 30 themes.
-
-   The pack's own rules score (0,2,0) against this (0,1,0), so they still win
-   wherever a modernist theme is active — no !important and no ordering
-   dependency. Kept here rather than inside modernist-themes.css so that
-   re-importing an updated pack cannot drop the guard.
-   ---------------------------------------------------------------------- */
-.modernist-marquee,
-.modernist-hero-3d {
-  display: none;
-}
-
-/* The pack styles these elements but never sets `display` on them, so the
-   guard above would also hide them under a modernist theme. Restore it
-   explicitly at (0,2,0), which outranks the (0,1,0) default. */
-[data-theme^="modernist-"] .modernist-marquee,
-[data-theme^="modernist-"] .modernist-hero-3d {
-  display: block;
-}

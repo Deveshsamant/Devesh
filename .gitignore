@@ -25,3 +25,6 @@
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# Decoded Claude Design source, kept locally for reference only
+.design-import/

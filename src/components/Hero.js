@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { getThemeProfileImage } from '../themeConfig';
-import Hero3D from './Hero3D';
 
 const typewriterPhrases = [
   'Full Stack Developer',
@@ -124,11 +123,6 @@ const Hero = ({ currentTheme, openThemeModal }) => {
         </div>
         
         <div className="hero-visual">
-          {/* Modernist 3D centrepiece. Renders only under a modernist-*
-              theme (the CSS positions it there); three.js is loaded by a
-              dynamic import inside the component, so it stays out of the
-              main bundle for every other theme. */}
-          <Hero3D />
           <div className="profile-container">
             <div className="profile-card">
               <div className="profile-image">
@@ -178,16 +172,6 @@ const Hero = ({ currentTheme, openThemeModal }) => {
               </a>
             </div>
           </div>
-        </div>
-      </div>
-
-      {/* Running band under the hero. Styled only by the Modernist pack; it is
-          inert (display:none) under the other themes. Duplicated span is the
-          seam-free loop — the second copy scrolls in as the first leaves. */}
-      <div className="modernist-marquee" aria-hidden="true">
-        <div>
-          <span>Code — Create — Innovate — Machine Learning — Web — Android — </span>
-          <span>Code — Create — Innovate — Machine Learning — Web — Android — </span>
         </div>
       </div>
     </section>
