@@ -18,7 +18,7 @@ export const profile = {
   email: 'aani64257@gmail.com',
   phone: '+91 7820020955',
   location: 'Dehradun, Uttarakhand, India',
-  resume: '/resume.pdf',
+  resume: '/documents/Devesh_Samant_Resume.pdf',
   photo: '/images/myphoto.jpg',
   intro:
     'Computer Science graduate building machine-learning models, web apps and desktop tools. I care about systems that are fast, legible and useful — the same things a good grid cares about.',
@@ -442,7 +442,6 @@ export const social = [
 export const themeSwatches = [
   { id: 'modernist-bone', name: 'Bone', ground: '#f3f2f2', accent: '#ec3013' },
   { id: 'modernist-ink', name: 'Ink', ground: '#201e1d', accent: '#ec3013' },
-  { id: 'modernist-poster', name: 'Poster', ground: '#ec3013', accent: '#201e1d' },
   { id: 'modernist-blueprint', name: 'Blueprint', ground: '#eae9e9', accent: '#ae1800' },
 ];
 

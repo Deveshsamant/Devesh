@@ -6,6 +6,9 @@ import './App.css';
 // Additive responsive layer for the original themes. Imported last so it wins
 // at equal specificity; the original stylesheets are left byte-identical.
 import './responsive.css';
+// The theme picker, rebuilt on its own tokens so it takes on whichever theme
+// is active. Last, so its rules win at equal specificity.
+import './theme-picker.css';
 import Navigation from './components/Navigation';
 import Hero from './components/Hero';
 import GamingCSShowcase from './components/GamingCSShowcase';
@@ -19,7 +22,7 @@ import MyApps from './components/MyApps';
 import useCustomCursor from './hooks/useCustomCursor';
 import useRobotAssistant from './hooks/useRobotAssistant';
 import useThemeEffects from './hooks/useThemeEffects';
-import { themes } from './themeConfig';
+import { themes, resolveThemeId } from './themeConfig';
 import ModernistSite from './modernist/ModernistSite';
 
 // Create a component to handle scroll to top on route changes
@@ -45,10 +48,12 @@ function App() {
       setIsLoading(false);
     }, 3000);
 
-    // Load saved theme from localStorage
-    const savedTheme = localStorage.getItem('selectedTheme') || 'original';
+    // Load saved theme from localStorage, dropping back to the default if the
+    // stored theme has since been retired.
+    const savedTheme = resolveThemeId(localStorage.getItem('selectedTheme'));
     setCurrentTheme(savedTheme);
     document.documentElement.setAttribute('data-theme', savedTheme);
+    localStorage.setItem('selectedTheme', savedTheme);
 
     return () => clearTimeout(timer);
   }, []);
@@ -172,6 +177,26 @@ function App() {
     setThemeSearch(e.target.value);
   }, []);
 
+  // Escape closes the picker, and the page behind it stops scrolling while it
+  // is open — it covers the viewport, so scrolling the page under it is only
+  // ever accidental.
+  useEffect(() => {
+    if (!isThemeModalOpen) return undefined;
+
+    const onKey = (event) => {
+      if (event.key === 'Escape') closeThemeModal();
+    };
+    document.addEventListener('keydown', onKey);
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [isThemeModalOpen, closeThemeModal]);
+
   if (isLoading) {
     return (
       <div id="cosmic-loader" className="cosmic-loader">
@@ -246,8 +271,20 @@ function App() {
 
         {/* Theme Modal */}
         {isThemeModalOpen && (
-          <div id="theme-modal" className="theme-modal" style={{display: 'block'}}>
-            <div className="theme-modal-content">
+          <div
+            id="theme-modal"
+            className="theme-modal"
+            style={{display: 'block'}}
+            onClick={closeThemeModal}
+            role="presentation"
+          >
+            <div
+              className="theme-modal-content"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Select a theme"
+              onClick={(e) => e.stopPropagation()}
+            >
               <div className="theme-modal-header">
                 <h2><i className="fas fa-palette"></i> Select a Theme</h2>
                 <span className="theme-modal-close" onClick={closeThemeModal}>&times;</span>

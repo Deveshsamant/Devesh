@@ -14,13 +14,6 @@
     "category": "Modernist"
   },
   {
-    "id": "modernist-poster",
-    "name": "Modernist Poster",
-    "description": "Red runs as a full field, ink and bone carry the type",
-    "preview": "linear-gradient(135deg, #ec3013 0%, #ec3013 50%, #201e1d 50%, #201e1d 100%)",
-    "category": "Modernist"
-  },
-  {
     "id": "modernist-blueprint",
     "name": "Modernist Blueprint",
     "description": "Muted paper ground with a deep oxide red — quietest of the four",
@@ -42,62 +35,6 @@
     "category": "Originals"
   },
   {
-    "id": "gaming-coding-space",
-    "name": "Neon Nexus",
-    "description": "Vibrant neon blues and purples for immersive coding",
-    "preview": "linear-gradient(135deg, #00d4ff 0%, #7c3aed 100%)",
-    "category": "Gaming & Tech"
-  },
-  {
-    "id": "retro-arcade-tech-neon",
-    "name": "Retro Arcade",
-    "description": "Nostalgic magenta and cyan for classic gaming vibes",
-    "preview": "linear-gradient(135deg, #ff00ff 0%, #00ffff 100%)",
-    "category": "Gaming & Tech"
-  },
-  {
-    "id": "space-sci-fi-robotics",
-    "name": "Galactic Explorer",
-    "description": "Deep space blues for futuristic tech adventures",
-    "preview": "linear-gradient(135deg, #0066ff 0%, #00ccff 100%)",
-    "category": "Gaming & Tech"
-  },
-  {
-    "id": "cyberpunk-coding-ai",
-    "name": "Neon Dystopia",
-    "description": "Bold pinks and purples for cyberpunk aesthetics",
-    "preview": "linear-gradient(135deg, #ff0066 0%, #cc00ff 100%)",
-    "category": "Gaming & Tech"
-  },
-  {
-    "id": "fantasy-rpg-coding-quest",
-    "name": "Dragon's Lair",
-    "description": "Warm oranges and browns for fantasy-inspired coding",
-    "preview": "linear-gradient(135deg, #ff9800 0%, #ff5722 100%)",
-    "category": "Gaming & Tech"
-  },
-  {
-    "id": "esports-coding-tech-arena",
-    "name": "Champion's Arena",
-    "description": "Vibrant pinks and purples for competitive coding",
-    "preview": "linear-gradient(135deg, #e91e63 0%, #9c27b0 100%)",
-    "category": "Gaming & Tech"
-  },
-  {
-    "id": "astronomy-minimal-techie",
-    "name": "Stellar Minimal",
-    "description": "Clean blues and purples for focused astronomy work",
-    "preview": "linear-gradient(135deg, #64b5f6 0%, #bb86fc 100%)",
-    "category": "Gaming & Tech"
-  },
-  {
-    "id": "puzzle-coding-brainstorm",
-    "name": "Mind Bender",
-    "description": "Cool blues and purples for intense problem-solving",
-    "preview": "linear-gradient(135deg, #4cc9f0 0%, #4361ee 100%)",
-    "category": "Gaming & Tech"
-  },
-  {
     "id": "winter-wonderland",
     "name": "Frozen Tundra",
     "description": "Cool blues and whites for a winter atmosphere",
@@ -112,81 +49,11 @@
     "category": "Seasonal"
   },
   {
-    "id": "midnight-ocean",
-    "name": "Abyssal Depths",
-    "description": "Deep blues for mysterious ocean exploration",
-    "preview": "linear-gradient(135deg, #001111 0%, #002222 100%)",
-    "category": "Nature"
-  },
-  {
-    "id": "sunset-desert",
-    "name": "Desert Dusk",
-    "description": "Warm oranges and reds for desert landscapes",
-    "preview": "linear-gradient(135deg, #2b0e0e 0%, #3b2b27 100%)",
-    "category": "Nature"
-  },
-  {
-    "id": "forest-coding",
-    "name": "Emerald Grove",
-    "description": "Rich greens for a forest coding environment",
-    "preview": "linear-gradient(135deg, #0b1a0b 0%, #1b2a1b 100%)",
-    "category": "Nature"
-  },
-  {
-    "id": "arctic-frost",
-    "name": "Glacial Peak",
-    "description": "Cool blues and cyans for arctic landscapes",
-    "preview": "linear-gradient(135deg, #f0ffff 0%, #e0f0f0 100%)",
-    "category": "Nature"
-  },
-  {
-    "id": "volcanic-eruption",
-    "name": "Molten Core",
-    "description": "Fiery reds and oranges for volcanic energy",
-    "preview": "linear-gradient(135deg, #2b0e0e 0%, #3b1e1e 100%)",
-    "category": "Nature"
-  },
-  {
-    "id": "deep-sea-exploration",
-    "name": "Oceanic Abyss",
-    "description": "Deep blues for underwater exploration",
-    "preview": "linear-gradient(135deg, #000033 0%, #000044 100%)",
-    "category": "Nature"
-  },
-  {
     "id": "golden-harvest",
     "name": "Harvest Moon",
     "description": "Warm golds and yellows for harvest season",
     "preview": "linear-gradient(135deg, #2b2b0e 0%, #3b3b1e 100%)",
     "category": "Seasonal"
-  },
-  {
-    "id": "neon-cyber",
-    "name": "Digital Pulse",
-    "description": "Bright neons for cyber aesthetics",
-    "preview": "linear-gradient(135deg, #0e2b0e 0%, #1e3b1e 100%)",
-    "category": "Gaming & Tech"
-  },
-  {
-    "id": "tropical-paradise",
-    "name": "Paradise Isle",
-    "description": "Turquoise and greens for tropical relaxation",
-    "preview": "linear-gradient(135deg, #0e2b2b 0%, #1e3b3b 100%)",
-    "category": "Nature"
-  },
-  {
-    "id": "autumn-forest",
-    "name": "Crimson Woods",
-    "description": "Rich reds and browns for autumn forest walks",
-    "preview": "linear-gradient(135deg, #2b0e0e 0%, #3b1e1e 100%)",
-    "category": "Nature"
-  },
-  {
-    "id": "arctic-lights",
-    "name": "Northern Glow",
-    "description": "Cool cyans for aurora-like beauty",
-    "preview": "linear-gradient(135deg, #0e2b2b 0%, #1e3b3b 100%)",
-    "category": "Nature"
   },
   {
     "id": "rainy-thunderbolt",

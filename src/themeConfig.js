@@ -8,13 +8,12 @@ export const defaultThemeId = 'original';
  * /images/profile-themes/<id>.webp.
  *
  * The Modernist pack renders photography in grayscale via CSS, so it shares one
- * neutral portrait rather than carrying four near-identical copies of the same
+ * neutral portrait rather than carrying a near-identical copy of the same
  * image. Anything not listed here falls back to that shared file.
  */
 const THEMES_WITHOUT_PORTRAIT = new Set([
   'modernist-bone',
   'modernist-ink',
-  'modernist-poster',
   'modernist-blueprint',
 ]);
 
@@ -32,6 +31,17 @@ export const getThemeById = (themeId) =>
   themes.find((theme) => theme.id === themeId) ||
   themes.find((theme) => theme.id === defaultThemeId) ||
   themes[0];
+
+/**
+ * Resolve a stored theme id to one that still exists.
+ *
+ * Themes get retired — the Gaming & Tech and Nature sets are gone — but a
+ * visitor's localStorage still names one, and their CSS went with them. Without
+ * this the saved id would be written to data-theme and match nothing, leaving
+ * an unstyled page with no obvious way back.
+ */
+export const resolveThemeId = (themeId) =>
+  themes.some((theme) => theme.id === themeId) ? themeId : defaultThemeId;
 
 export const getThemeProfileImage = (themeId) => {
   const activeTheme = getThemeById(themeId);

@@ -1,13 +1,71 @@
 import React from 'react';
-import { useReveal } from '../shell';
+import { useReveal, useTilt } from '../shell';
 import { apps } from '../data';
+
+/**
+ * One app.
+ *
+ * Split out from the map so each card can hold a tilt ref of its own — a hook
+ * cannot be called inside a callback, and one shared ref would tilt only the
+ * last card.
+ */
+const AppCard = ({ app }) => {
+  const tilt = useTilt();
+
+  return (
+    <article ref={tilt} className="m-card m-reveal">
+      <div className="m-card__media">
+        <img
+          src={app.image}
+          alt={app.title}
+          loading="lazy"
+          decoding="async"
+          width="640"
+          height="400"
+        />
+      </div>
+
+      <div className="m-card__body">
+        <div className="m-card__kicker">
+          {app.platform} · {app.type} · {app.size}
+        </div>
+        <h3 className="m-card__title">{app.title}</h3>
+        <p className="m-card__short">{app.description}</p>
+
+        <div className="m-tags">
+          {app.features.map((f) => (
+            <span key={f} className="m-tag">
+              {f}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      {/* Same footer row as a project card, so the grid reads as one system. */}
+      <div className="m-card__links">
+        <a
+          className="m-btn m-btn--primary"
+          href={app.href}
+          // A Web Store listing is a link out; everything else is a file the
+          // browser should save.
+          target={app.external ? '_blank' : undefined}
+          rel={app.external ? 'noopener noreferrer' : undefined}
+          download={app.external ? undefined : true}
+        >
+          {app.cta}
+        </a>
+        <span className="m-card__meta">v{app.version}</span>
+      </div>
+    </article>
+  );
+};
 
 /**
  * My Apps.
  *
  * Same card grammar as Projects, but the action is a download or a store link
- * rather than a modal — so the card is a plain article with an explicit button
- * instead of a clickable card.
+ * rather than a modal — so there is no detail view and the card is an article,
+ * not a button.
  */
 const Apps = () => {
   useReveal([]);
@@ -30,59 +88,7 @@ const Apps = () => {
       <section className="m-section--grid">
         <div className="m-cards">
           {apps.map((app) => (
-            <article key={app.id} className="m-card m-reveal" style={{ cursor: 'default' }}>
-              <div className="m-card__media">
-                <img
-                  src={app.image}
-                  alt={app.title}
-                  loading="lazy"
-                  decoding="async"
-                  width="640"
-                  height="400"
-                />
-              </div>
-              <div className="m-card__body">
-                <div className="m-card__kicker">
-                  {app.platform} · {app.type} · {app.size}
-                </div>
-                <h3 className="m-card__title">{app.title}</h3>
-                <p className="m-card__short">{app.description}</p>
-
-                <div className="m-tags">
-                  {app.features.map((f) => (
-                    <span key={f} className="m-tag">
-                      {f}
-                    </span>
-                  ))}
-                </div>
-
-                <div className="m-card__actions">
-                  <a
-                    className="m-btn m-btn--primary m-btn--sm"
-                    href={app.href}
-                    // A Web Store listing is a link out; everything else is a
-                    // file the browser should save.
-                    target={app.external ? '_blank' : undefined}
-                    rel={app.external ? 'noopener noreferrer' : undefined}
-                    download={app.external ? undefined : true}
-                  >
-                    {app.cta}
-                  </a>
-                  <span
-                    style={{
-                      alignSelf: 'center',
-                      fontSize: 11,
-                      fontWeight: 700,
-                      letterSpacing: '0.16em',
-                      textTransform: 'uppercase',
-                      color: 'var(--color-neutral-700)',
-                    }}
-                  >
-                    v{app.version}
-                  </span>
-                </div>
-              </div>
-            </article>
+            <AppCard key={app.id} app={app} />
           ))}
         </div>
       </section>

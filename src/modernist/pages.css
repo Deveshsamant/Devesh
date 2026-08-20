@@ -277,6 +277,22 @@
   background: var(--color-accent);
 }
 
+/* Meters grow from the left as they scroll into view. The inline `width` is
+   still the real value — the reveal only scales up to it, so the number stays
+   readable to assistive tech the whole time.
+   (.m-skill__fill keeps its own ink colour, set further down.) */
+.m-bar__fill,
+.m-skill__fill { transform-origin: left center; }
+
+.m-reveal .m-bar__fill,
+.m-reveal .m-skill__fill { transform: scaleX(0); }
+
+.m-reveal.is-in .m-bar__fill,
+.m-reveal.is-in .m-skill__fill {
+  transform: scaleX(1);
+  transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.15s;
+}
+
 /* --- page heads ------------------------------------------------------- */
 
 .m-head {
@@ -561,6 +577,26 @@
 .m-card__links .m-btn i {
   margin-right: 6px;
   font-size: 0.95em;
+}
+
+/* Version number / small print at the right of an app card's footer row. */
+.m-card__meta {
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-neutral-700);
+}
+
+/* The tilt rotates the card in 3D; without this the far edge can shimmer as
+   the browser re-rasterises it mid-rotation. */
+.m-card {
+  backface-visibility: hidden;
+}
+
+.m-card__media img {
+  backface-visibility: hidden;
 }
 
 .m-card__media {

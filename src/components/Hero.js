@@ -110,7 +110,7 @@ const Hero = ({ currentTheme, openThemeModal }) => {
           </div>
 
           <div className="hero-actions">
-            <button className="btn-primary" onClick={() => window.open('/resume.pdf', '_blank')} data-tooltip="Download my mission report">
+            <button className="btn-primary" onClick={() => window.open('/documents/Devesh_Samant_Resume.pdf', '_blank')} data-tooltip="Download my mission report">
               <i className="fas fa-download"></i>
               Download Resume
             </button>

@@ -1,58 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { useReveal } from '../shell';
+import { useReveal, useTilt } from '../shell';
 import { categoryLabel, filters, isLive, projects } from '../data';
 
-/**
- * Pointer tilt, as the design does it: read the cursor position within the
- * card and rotate on both axes.
- *
- * Written straight to style.transform rather than through state — this fires
- * on every mousemove and a re-render per event would be the most expensive
- * thing on the page. Skipped entirely on coarse pointers and reduced motion.
- */
-const useTilt = () => {
-  const ref = useRef(null);
-
-  useEffect(() => {
-    const node = ref.current;
-    if (!node) return undefined;
-
-    const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!fine || still) return undefined;
-
-    const onMove = (event) => {
-      const r = node.getBoundingClientRect();
-      const px = (event.clientX - r.left) / r.width - 0.5;
-      const py = (event.clientY - r.top) / r.height - 0.5;
-      node.style.transform =
-        `perspective(1400px) rotateY(${(px * 12).toFixed(2)}deg) ` +
-        `rotateX(${(-py * 12).toFixed(2)}deg) translateZ(18px)`;
-    };
-
-    const onLeave = () => {
-      node.style.transform = '';
-    };
-
-    node.addEventListener('pointermove', onMove);
-    node.addEventListener('pointerleave', onLeave);
-    return () => {
-      node.removeEventListener('pointermove', onMove);
-      node.removeEventListener('pointerleave', onLeave);
-    };
-  }, []);
-
-  return ref;
-};
-
-/**
- * Repo and demo links, rendered the same way on the card and in the modal.
- *
- * Not every project has both — a couple are private and a couple have no
- * hosted build — so the absent side stays visible as a disabled control rather
- * than vanishing, which would leave the two cards in a row misaligned and give
- * no answer to "is there a demo?".
- */
 const ProjectLinks = ({ project, size = 'm-btn--sm' }) => (
   <>
     {isLive(project.github) ? (

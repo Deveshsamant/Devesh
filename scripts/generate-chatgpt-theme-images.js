@@ -19,46 +19,6 @@ const THEME_SPECS = {
     scene:
       'a clean bright daylight profile photo with soft natural lighting, a light elegant background, and a fresh minimal atmosphere using cream and pale blue tones',
   },
-  'gaming-coding-space': {
-    themeName: 'Neon Nexus',
-    scene:
-      'a futuristic gaming and coding room with neon blue and violet lights, holographic screens, and subtle outer-space ambience',
-  },
-  'retro-arcade-tech-neon': {
-    themeName: 'Retro Arcade',
-    scene:
-      'a retro arcade room with glowing magenta and cyan neon lights, softly blurred arcade machines, and nostalgic high-energy atmosphere',
-  },
-  'space-sci-fi-robotics': {
-    themeName: 'Galactic Explorer',
-    scene:
-      'a sleek sci-fi robotics lab with futuristic panels, deep blue lighting, and space-station windows showing stars outside',
-  },
-  'cyberpunk-coding-ai': {
-    themeName: 'Neon Dystopia',
-    scene:
-      'a cyberpunk city-night portrait with pink and purple neon signs, holographic code panels, and a polished futuristic mood',
-  },
-  'fantasy-rpg-coding-quest': {
-    themeName: "Dragon's Lair",
-    scene:
-      'a fantasy quest chamber with warm torchlight, magical glowing runes, rich wooden textures, and a heroic adventurous vibe',
-  },
-  'esports-coding-tech-arena': {
-    themeName: "Champion's Arena",
-    scene:
-      'an esports arena with LED screens, dynamic magenta and purple stage lighting, and competitive tech energy',
-  },
-  'astronomy-minimal-techie': {
-    themeName: 'Stellar Minimal',
-    scene:
-      'a clean modern observatory terrace with subtle telescope details, calm blue-hour light, and a minimal tech aesthetic',
-  },
-  'puzzle-coding-brainstorm': {
-    themeName: 'Mind Bender',
-    scene:
-      'a creative puzzle-themed studio with floating geometric puzzle pieces, cool focused blue lighting, and a smart problem-solving mood',
-  },
   'winter-wonderland': {
     themeName: 'Frozen Tundra',
     scene:
@@ -69,40 +29,10 @@ const THEME_SPECS = {
     scene:
       'an autumn park with drifting golden leaves, warm orange sunlight, and a cozy seasonal atmosphere',
   },
-  'midnight-ocean': {
-    themeName: 'Abyssal Depths',
-    scene:
-      'a moonlit seaside setting with dark ocean tones, misty air, reflective wet surfaces, and deep navy lighting',
-  },
-  'sunset-desert': {
-    themeName: 'Desert Dusk',
-    scene:
-      'a cinematic desert-at-sunset portrait with warm amber dunes, rich orange light, and a dramatic twilight sky',
-  },
-  'forest-coding': {
-    themeName: 'Emerald Grove',
-    scene:
-      'a lush forest clearing with rich green tones, subtle tech-inspired glow in the environment, and fresh atmospheric depth',
-  },
   'galaxy-nebula': {
     themeName: 'Cosmic Cloud',
     scene:
       'a vivid galaxy nebula portrait with deep purples, stardust, and elegant sci-fi lighting',
-  },
-  'arctic-frost': {
-    themeName: 'Glacial Peak',
-    scene:
-      'an arctic landscape with icy textures, pale cyan light, crisp frosty air, and a premium cold-weather feel',
-  },
-  'volcanic-eruption': {
-    themeName: 'Molten Core',
-    scene:
-      'a dramatic volcanic setting with glowing lava reflections, dark rock textures, sparks in the air, and fiery orange highlights',
-  },
-  'deep-sea-exploration': {
-    themeName: 'Oceanic Abyss',
-    scene:
-      'a deep-sea inspired portrait with bioluminescent blue underwater light, subtle bubbles, and aquatic glow while keeping him clearly visible and not wearing a mask',
   },
   'cosmic-storm': {
     themeName: 'Solar Flare',
@@ -114,30 +44,10 @@ const THEME_SPECS = {
     scene:
       'a golden harvest field at dusk with wheat, warm sunlight, rich gold tones, and a peaceful seasonal mood',
   },
-  'neon-cyber': {
-    themeName: 'Digital Pulse',
-    scene:
-      'a sharp futuristic neon scene dominated by electric green and teal digital light with a sleek cyber aesthetic',
-  },
   'midnight-galaxy': {
     themeName: 'Void Wanderer',
     scene:
       'a dark galaxy-night portrait with deep indigo and violet star fields and elegant mysterious lighting',
-  },
-  'tropical-paradise': {
-    themeName: 'Paradise Isle',
-    scene:
-      'a tropical paradise with palm silhouettes, turquoise water, sunlit island atmosphere, and clean bright colors',
-  },
-  'autumn-forest': {
-    themeName: 'Crimson Woods',
-    scene:
-      'a forest path filled with deep crimson and orange leaves, richer darker autumn tones, and cinematic woodland depth',
-  },
-  'arctic-lights': {
-    themeName: 'Northern Glow',
-    scene:
-      'a snowy northern night with aurora borealis glowing in cyan and green across the sky',
   },
   'rainy-thunderbolt': {
     themeName: 'Storm Watch',

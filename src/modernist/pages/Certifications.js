@@ -1,6 +1,61 @@
 import React from 'react';
-import { useReveal } from '../shell';
+import { useReveal, useTilt } from '../shell';
 import { certs } from '../data';
+
+/** One credential. Own tilt ref per card, same as the app and project grids. */
+const CertCard = ({ cert }) => {
+  const tilt = useTilt();
+
+  return (
+    <article ref={tilt} className="m-card m-reveal">
+      <div className="m-card__media">
+        <img
+          src={cert.image}
+          alt={cert.title}
+          loading="lazy"
+          decoding="async"
+          width="640"
+          height="400"
+        />
+      </div>
+
+      <div className="m-card__body">
+        <div className="m-card__kicker">
+          {cert.issuer} · {cert.year} · {cert.hours}
+        </div>
+        <h3 className="m-card__title">{cert.title}</h3>
+        <p className="m-card__short">{cert.description}</p>
+
+        <div className="m-tags">
+          {cert.tech.map((t) => (
+            <span key={t} className="m-tag">
+              {t}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <div className="m-card__links">
+        <a
+          className="m-btn m-btn--primary"
+          href={cert.verify}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Verify
+        </a>
+        <a
+          className="m-btn m-btn--secondary"
+          href={cert.download}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Certificate
+        </a>
+      </div>
+    </article>
+  );
+};
 
 const Certifications = () => {
   useReveal([]);
@@ -23,52 +78,7 @@ const Certifications = () => {
       <section className="m-section--grid">
         <div className="m-cards">
           {certs.map((c) => (
-            <article key={c.id} className="m-card m-reveal" style={{ cursor: 'default' }}>
-              <div className="m-card__media">
-                <img
-                  src={c.image}
-                  alt={c.title}
-                  loading="lazy"
-                  decoding="async"
-                  width="640"
-                  height="400"
-                />
-              </div>
-              <div className="m-card__body">
-                <div className="m-card__kicker">
-                  {c.issuer} · {c.year} · {c.hours}
-                </div>
-                <h3 className="m-card__title">{c.title}</h3>
-                <p className="m-card__short">{c.description}</p>
-
-                <div className="m-tags">
-                  {c.tech.map((t) => (
-                    <span key={t} className="m-tag">
-                      {t}
-                    </span>
-                  ))}
-                </div>
-
-                <div className="m-card__actions">
-                  <a
-                    className="m-btn m-btn--primary m-btn--sm"
-                    href={c.verify}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Verify
-                  </a>
-                  <a
-                    className="m-btn m-btn--secondary m-btn--sm"
-                    href={c.download}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Certificate
-                  </a>
-                </div>
-              </div>
-            </article>
+            <CertCard key={c.id} cert={c} />
           ))}
         </div>
       </section>

@@ -117,16 +117,33 @@ const Footer = () => (
  */
 const PageFlip = ({ children }) => {
   const { pathname } = useLocation();
-  const [settled, setSettled] = useState(false);
+  // Settled from the start: the first paint of the site should not be a flip,
+  // and starting flipped means a page that never receives an animation frame —
+  // a background tab, a prerender — stays at opacity 0 with nothing on screen.
+  const [settled, setSettled] = useState(true);
+  const firstRender = useRef(true);
   const frame = useRef(0);
+  const timer = useRef(0);
 
   useEffect(() => {
+    if (firstRender.current) {
+      firstRender.current = false;
+      return undefined;
+    }
+
     setSettled(false);
     // Two frames: one to paint the flipped state, one to transition out of it.
     frame.current = requestAnimationFrame(() => {
       frame.current = requestAnimationFrame(() => setSettled(true));
     });
-    return () => cancelAnimationFrame(frame.current);
+    // requestAnimationFrame does not fire while the tab is hidden. Without this
+    // the new page would stay flipped and invisible until the tab is focused.
+    timer.current = setTimeout(() => setSettled(true), 120);
+
+    return () => {
+      cancelAnimationFrame(frame.current);
+      clearTimeout(timer.current);
+    };
   }, [pathname]);
 
   return (

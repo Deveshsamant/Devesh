@@ -80,47 +80,6 @@ const themeOverrides = {
     effectOpacity: 0.12,
     gradientBlend: 'screen'
   },
-  'gaming-coding-space': {
-    effect: 'neon-grid',
-    effectOpacity: 0.3
-  },
-  'retro-arcade-tech-neon': {
-    effect: 'scanlines',
-    effectOpacity: 0.26
-  },
-  'space-sci-fi-robotics': {
-    effect: 'circuit',
-    effectOpacity: 0.28
-  },
-  'cyberpunk-coding-ai': {
-    brightness: 0.96,
-    saturation: 1.24,
-    effect: 'neon-grid',
-    effectOpacity: 0.32
-  },
-  'fantasy-rpg-coding-quest': {
-    brightness: 1.02,
-    saturation: 1.1,
-    effect: 'embers',
-    effectOpacity: 0.2
-  },
-  'esports-coding-tech-arena': {
-    brightness: 0.97,
-    saturation: 1.22,
-    effect: 'pulse-ring',
-    effectOpacity: 0.28
-  },
-  'astronomy-minimal-techie': {
-    brightness: 1.04,
-    saturation: 1.04,
-    gradientOpacity: 0.16,
-    effect: 'stars',
-    effectOpacity: 0.12
-  },
-  'puzzle-coding-brainstorm': {
-    effect: 'circuit',
-    effectOpacity: 0.24
-  },
   'winter-wonderland': {
     brightness: 1.08,
     saturation: 0.9,
@@ -134,48 +93,11 @@ const themeOverrides = {
     effect: 'leaves',
     effectOpacity: 0.22
   },
-  'midnight-ocean': {
-    brightness: 0.92,
-    saturation: 1.02,
-    effect: 'wave',
-    effectOpacity: 0.18
-  },
-  'sunset-desert': {
-    brightness: 1.04,
-    saturation: 1.08,
-    effect: 'sunlight',
-    effectOpacity: 0.22
-  },
-  'forest-coding': {
-    brightness: 0.98,
-    saturation: 1.1,
-    effect: 'forest-glow',
-    effectOpacity: 0.18
-  },
   'galaxy-nebula': {
     brightness: 0.94,
     saturation: 1.14,
     effect: 'nebula',
     effectOpacity: 0.28
-  },
-  'arctic-frost': {
-    brightness: 1.06,
-    saturation: 0.92,
-    effect: 'frost',
-    effectOpacity: 0.22,
-    gradientBlend: 'screen'
-  },
-  'volcanic-eruption': {
-    brightness: 0.96,
-    saturation: 1.18,
-    effect: 'embers',
-    effectOpacity: 0.28
-  },
-  'deep-sea-exploration': {
-    brightness: 0.92,
-    saturation: 1.04,
-    effect: 'bubbles',
-    effectOpacity: 0.22
   },
   'cosmic-storm': {
     brightness: 0.93,
@@ -189,34 +111,11 @@ const themeOverrides = {
     effect: 'bokeh',
     effectOpacity: 0.22
   },
-  'neon-cyber': {
-    saturation: 1.2,
-    effect: 'circuit',
-    effectOpacity: 0.28
-  },
   'midnight-galaxy': {
     brightness: 0.9,
     saturation: 1.12,
     effect: 'stars',
     effectOpacity: 0.24
-  },
-  'tropical-paradise': {
-    brightness: 1.04,
-    saturation: 1.12,
-    effect: 'sunlight',
-    effectOpacity: 0.18
-  },
-  'autumn-forest': {
-    brightness: 1.02,
-    saturation: 1.12,
-    effect: 'leaves',
-    effectOpacity: 0.24
-  },
-  'arctic-lights': {
-    brightness: 1.02,
-    saturation: 1.02,
-    effect: 'aurora',
-    effectOpacity: 0.22
   },
   'rainy-thunderbolt': {
     brightness: 0.9,
