@@ -190,7 +190,11 @@ const Projects = () => {
         ))}
       </div>
 
-      <p className="pv-visually-hidden" role="status" aria-live="polite" style={{ position: 'absolute', left: -9999 }}>
+      {/* Announced to screen readers when the filter changes. Clipped rather
+          than pushed to left:-9999px — an off-screen element still occupies
+          layout space and reports a position outside the viewport, which is
+          indistinguishable from a genuine overflow bug. */}
+      <p className="m-sr-only" role="status" aria-live="polite">
         {shown.length} projects shown
       </p>
 

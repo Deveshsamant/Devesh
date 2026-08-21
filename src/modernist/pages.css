@@ -895,3 +895,60 @@
   /* Tilt is a pointer affordance; on touch it only fights scrolling. */
   .m-card { transform: none !important; }
 }
+
+
+/* ======================================================================
+   Small screens: things whose minimum is set by content, not by the screen
+   ====================================================================== */
+
+@media (max-width: 520px) {
+  /* Two columns of facts come to 306px against a 284px content box on a
+     320px phone. One column below this width. */
+  .m-facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .m-fact {
+    padding: 16px;
+  }
+}
+
+/*
+   The design sets its small caps at 11px. That is right on a desktop, where
+   the type sits at reading distance in a wide measure; on a phone it is
+   below what is comfortable. Raised to 12px — still small caps, still the
+   same hierarchy, just readable.
+*/
+/* 1023px, not 767: a portrait tablet is a touch device with the same reading
+   distance as a phone, and the boundary matches the nav's. */
+@media (max-width: 1023px) {
+  .m-card__kicker,
+  .m-card__meta,
+  .m-tag,
+  .m-fact__label,
+  .m-channel__label,
+  .m-field label,
+  .m-btn--sm,
+  /* .m-card__links .m-btn sets 11px at (0,2,0); matching that specificity is
+     what makes this win, not the later position in the file. */
+  .m-card__links .m-btn,
+  .m-card__links .m-btn i {
+    font-size: 12px;
+  }
+}
+
+/* A 23px control is not a reliable touch target. The row has room. */
+@media (pointer: coarse), (max-width: 1023px) {
+  .m-card__more {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  /* Contact channel links are 22px of inline text. */
+  .m-channel a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}

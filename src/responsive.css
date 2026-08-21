@@ -27,9 +27,15 @@
    Restored as a horizontally scrollable row: no JavaScript, no markup change,
    and no change to the desktop nav. Seven links do not fit across 360px, so
    the row scrolls rather than wrapping into a header three rows tall.
+
+   The breakpoint is 1023px, not 768px, because the desktop nav needs about
+   1010px to lay out and does not shrink: measured at 844px wide — a phone in
+   landscape — the links ran to x=948 and the theme button sat at x=964..1004,
+   entirely off-screen. Between 769px and ~1010px the header was broken in the
+   same way it had been on phones, with the picker unreachable.
    ====================================================================== */
 
-@media (max-width: 768px) {
+@media (max-width: 1023px) {
   .App .nav-container {
     /* Stack brand above the link row so the links get the full width. */
     flex-wrap: wrap;
@@ -98,9 +104,10 @@
   }
 }
 
-/* The page content sits below a fixed header that is now two rows tall on
-   mobile, so anything relying on the old single-row height needs clearing. */
-@media (max-width: 768px) {
+/* The page content sits below a fixed header that is now two rows tall
+   wherever the nav wraps, so anything relying on the old single-row height
+   needs clearing. Matches the nav breakpoint above. */
+@media (max-width: 1023px) {
   .App .hero,
   .App .about-hero,
   .App .projects-hero,
@@ -391,6 +398,140 @@
 /* ======================================================================
    8. Print
    ====================================================================== */
+
+/* ======================================================================
+   7. Components that cannot shrink
+   ======================================================================
+   Three fixed sizes in the original stylesheets set a floor that a narrow
+   screen cannot get under. None of them scroll or wrap, so instead of
+   overflowing visibly they push their own container wider than the viewport.
+   ====================================================================== */
+
+/*
+   .skill-item is a flex row: a 2rem icon, a label, and a 100px progress bar
+   that cannot shrink. Its min-content is 273px; add .skill-category's 2rem
+   padding on each side and the grid track is forced to 348px inside a 312px
+   column. `1fr` is `minmax(auto, 1fr)` and that auto floor is min-content, so
+   the track obeys the bar rather than the container.
+*/
+@media (max-width: 620px) {
+  .App .skills-grid {
+    /* minmax(0, 1fr) lets the track shrink past its content. */
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .App .skill-category {
+    padding: 1.25rem;
+  }
+
+  .App .skill-item {
+    gap: 0.65rem;
+    padding: 0.75rem;
+  }
+
+  /* The label must be allowed to wrap; flex items refuse to shrink below
+     min-content until min-width is cleared. */
+  .App .skill-item span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  /* The bar keeps its shape but stops being a hard floor. */
+  .App .skill-level {
+    flex: 0 1 auto;
+    width: clamp(48px, 18vw, 100px);
+    min-width: 48px;
+  }
+}
+
+/*
+   Inline links inside the contact methods are 17px tall — a target a finger
+   cannot reliably hit.
+
+   Gated on both a coarse pointer and a narrow viewport rather than either
+   alone: pointer media queries miss touchscreen laptops and hybrid devices,
+   and a 17px target is awkward on a small screen whatever is pointing at it.
+   Desktop is untouched either way.
+*/
+@media (pointer: coarse), (max-width: 1023px) {
+  .App .method-link,
+  .App .social-link-small,
+  .App .footer-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
+/* 0.7rem is below what is comfortable to read on a phone held at arm's
+   length, and the showcase stat rows are nowhere near tight for space. */
+@media (max-width: 1023px) {
+  .App .stat-frontend .stat-label,
+  .App .stat-backend .stat-label,
+  .App .stat-label {
+    font-size: 0.8rem;
+  }
+}
+
+/* ======================================================================
+   8. Rows and tracks that refuse to shrink below 360px
+   ======================================================================
+   Two more instances of the same shape as the skill bar: a container whose
+   minimum is set by its contents rather than by the screen. Neither scrolls,
+   so both simply hang off the right edge.
+   ====================================================================== */
+
+/*
+   The footer's social row is six 40px icons with 1rem gaps and no flex-wrap:
+   6x40 + 5x16 = exactly 320px, against a 256px content box on a 320px phone.
+   Wrapping costs nothing at any width — the row only ever wraps when it
+   genuinely cannot fit — so this is not gated on a breakpoint.
+*/
+.App .social-links {
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+@media (max-width: 400px) {
+  /* Tighter, so six icons still make two clean rows of three. */
+  .App .social-links { gap: 0.6rem; }
+  .App .footer { padding: 2rem 1rem; }
+  .App .footer-content { justify-content: center; text-align: center; }
+}
+
+/*
+   The hero grid collapses to `1fr` on mobile, and `1fr` is `minmax(auto, 1fr)`
+   whose auto floor is min-content — so the hero text's longest unbreakable
+   run, not the viewport, decided the column width. 300px against a 256px box.
+*/
+@media (max-width: 900px) {
+  .App .hero-content {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .App .hero-text,
+  .App .hero-title,
+  .App .hero-description,
+  .App .typewriter-container {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 400px) {
+  .App .hero { padding-left: 1rem; padding-right: 1rem; }
+
+  /* The glow is deliberately larger than the portrait it sits behind. At
+     320px that puts it past both edges — clipped rather than scrolling, but
+     only because an ancestor happens to hide the overflow. Constrained so it
+     does not depend on that. */
+  .App .profile-glow {
+    max-width: 100%;
+    left: 0;
+    right: 0;
+  }
+}
 
 @media print {
   .App {
