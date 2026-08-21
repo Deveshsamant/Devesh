@@ -449,7 +449,7 @@ body {
   font-family: 'Orbitron', monospace;
   font-size: 1.5rem;
   font-weight: 900;
-  background: var(--gradient-primary);
+  background: var(--gradient-heading);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -587,7 +587,7 @@ body {
   font-family: 'Orbitron', monospace;
   font-size: 4rem;
   font-weight: 900;
-  background: var(--gradient-primary);
+  background: var(--gradient-heading);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;

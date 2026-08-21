@@ -2,6 +2,21 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import '../projects.css'; // Import the projects page styles
 
+/**
+ * What each category is called on a card, and the icon that goes with it.
+ *
+ * A table rather than the chain of ternaries this used to be: that fell
+ * through to "AI & Computer Vision" for anything it did not recognise, so
+ * adding a category silently mislabelled it instead of failing.
+ */
+const CATEGORIES = {
+  ml: { label: 'Machine Learning', icon: 'fa-brain' },
+  ai: { label: 'AI & Computer Vision', icon: 'fa-robot' },
+  desktop: { label: 'Desktop App', icon: 'fa-desktop' },
+  mobile: { label: 'Mobile App', icon: 'fa-mobile-alt' },
+  extension: { label: 'Browser Extension', icon: 'fa-puzzle-piece' },
+};
+
 const Projects = () => {
   const [activeFilter, setActiveFilter] = useState('all');
   const [selectedProject, setSelectedProject] = useState(null);
@@ -11,7 +26,7 @@ const Projects = () => {
     {
       id: 'leetsync',
       title: 'LeetSync',
-      category: 'web',
+      category: 'extension',
       image: '/images/leetsync.webp',
       description: 'Chrome extension (Manifest V3) that watches LeetCode submissions and automatically pushes accepted solutions to GitHub — code, full problem description, per-problem README with badges, and a live progress dashboard. Zero clicks, 15+ languages, token stays in Chrome sync storage.',
       tech: ['JavaScript', 'Chrome MV3', 'GitHub API', 'GraphQL'],
@@ -25,7 +40,7 @@ const Projects = () => {
     {
       id: 'framex',
       title: 'FrameX - Media Player',
-      category: 'web',
+      category: 'desktop',
       image: '/images/framex.webp',
       description: 'Desktop media player built with Tauri, React and Rust. Playback runs on libmpv, subtitles are generated locally with OpenAI Whisper (no cloud keys), thumbnails come from FFmpeg, and posters are fetched from TMDB only for Movies and Anime folders. Glassmorphic dark UI with a cinematic info modal.',
       tech: ['Tauri', 'Rust', 'TypeScript', 'React'],
@@ -93,23 +108,9 @@ const Projects = () => {
       demo: '#'
     },
     {
-      id: 'portfolio',
-      title: 'Space-Themed Portfolio',
-      category: 'web',
-      image: '/images/myphoto.jpg',
-      description: 'A responsive, interactive portfolio website with space/gaming theme. Features custom animations, dark/light mode, and a robot assistant. Built with modern web technologies and best practices.',
-      tech: ['HTML5', 'CSS3', 'JavaScript', 'Node.js'],
-      stats: [
-        { icon: 'fas fa-mobile-alt', text: 'Responsive' },
-        { icon: 'fas fa-palette', text: 'Custom Theme' }
-      ],
-      github: 'https://github.com/Deveshsamant',
-      demo: '/'
-    },
-    {
       id: 'todo',
       title: 'Project-To-Do-Manager',
-      category: 'web',
+      category: 'desktop',
       image: '/images/Project-To-Do-Manager.png',
       description: 'Desktop application built with Electron.js for organizing tasks within different projects. Features drag-and-drop functionality and dark/light themes.',
       tech: ['Electron.js', 'JavaScript', 'HTML', 'CSS'],
@@ -137,7 +138,7 @@ const Projects = () => {
     {
       id: 'fileorganizer',
       title: 'FileOrganizer',
-      category: 'web',
+      category: 'desktop',
       image: '/images/FileOrganizer.png',
       description: 'Desktop application built with Python for organizing and managing files on Windows systems. Features file browsing and advanced sorting.',
       tech: ['Python', 'Tkinter', 'FFmpeg', 'Threading'],
@@ -226,13 +227,13 @@ const Projects = () => {
               Machine Learning
             </button>
             <button 
-              className={`filter-btn ${activeFilter === 'web' ? 'active' : ''}`} 
-              data-filter="web" 
-              data-tooltip="Web development projects"
-              onClick={() => setActiveFilter('web')}
+              className={`filter-btn ${activeFilter === 'desktop' ? 'active' : ''}`} 
+              data-filter="desktop" 
+              data-tooltip="Desktop applications"
+              onClick={() => setActiveFilter('desktop')}
             >
-              <i className="fas fa-laptop-code"></i>
-              Web Development
+              <i className="fas fa-desktop"></i>
+              Desktop Apps
             </button>
             <button 
               className={`filter-btn ${activeFilter === 'mobile' ? 'active' : ''}`} 
@@ -242,6 +243,15 @@ const Projects = () => {
             >
               <i className="fas fa-mobile-alt"></i>
               Mobile Apps
+            </button>
+            <button 
+              className={`filter-btn ${activeFilter === 'extension' ? 'active' : ''}`} 
+              data-filter="extension" 
+              data-tooltip="Browser extensions"
+              onClick={() => setActiveFilter('extension')}
+            >
+              <i className="fas fa-puzzle-piece"></i>
+              Extensions
             </button>
             <button 
               className={`filter-btn ${activeFilter === 'ai' ? 'active' : ''}`} 
@@ -300,8 +310,8 @@ const Projects = () => {
                 </div>
                 <div className="project-content">
                   <div className="project-category">
-                    <i className={`fas ${project.category === 'ml' || project.category === 'ai' ? 'fa-brain' : project.category === 'web' ? 'fa-laptop-code' : 'fa-mobile-alt'}`}></i>
-                    {project.category === 'ml' ? 'Machine Learning' : project.category === 'web' ? 'Web Development' : project.category === 'mobile' ? 'Mobile App' : 'AI & Computer Vision'}
+                    <i className={`fas ${CATEGORIES[project.category].icon}`}></i>
+                    {CATEGORIES[project.category].label}
                   </div>
                   <h3 className="project-title">{project.title}</h3>
                   <p className="project-description">{project.description}</p>

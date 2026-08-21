@@ -156,18 +156,23 @@ export const skillGroups = [
   },
 ];
 
+/* Nothing here is a website, so there is no Web filter: LeetSync is a browser
+   extension, and FrameX, the To-Do Manager and FileOrganizer are desktop
+   applications that happen to be built with web technology. */
 export const filters = [
   { id: 'all', label: 'All' },
   { id: 'ml', label: 'Machine Learning' },
-  { id: 'web', label: 'Web' },
+  { id: 'desktop', label: 'Desktop Apps' },
   { id: 'mobile', label: 'Mobile' },
+  { id: 'extension', label: 'Extensions' },
   { id: 'ai', label: 'AI & Vision' },
 ];
 
 export const categoryLabel = {
   ml: 'Machine Learning',
-  web: 'Web Development',
+  desktop: 'Desktop App',
   mobile: 'Mobile App',
+  extension: 'Browser Extension',
   ai: 'AI & Computer Vision',
 };
 
@@ -175,7 +180,7 @@ export const projects = [
   {
     id: 'leetsync',
     title: 'LeetSync',
-    category: 'web',
+    category: 'extension',
     image: '/images/leetsync.webp',
     short: 'Chrome extension that auto-pushes every accepted LeetCode solution to GitHub.',
     description:
@@ -188,7 +193,7 @@ export const projects = [
   {
     id: 'framex',
     title: 'FrameX',
-    category: 'web',
+    category: 'desktop',
     image: '/images/framex.webp',
     short: 'Tauri and Rust media player with locally generated AI subtitles.',
     description:
@@ -251,22 +256,9 @@ export const projects = [
     demo: '#',
   },
   {
-    id: 'portfolio',
-    title: 'This Portfolio',
-    category: 'web',
-    image: '/images/myphoto.jpg',
-    short: 'Responsive React portfolio with 31 themes and a 3D Modernist mode.',
-    description:
-      'A responsive, interactive portfolio built with React and React Router. 31 switchable themes driven entirely by CSS custom properties, plus this Modernist presentation with a three.js hero.',
-    tech: ['React', 'React Router', 'CSS', 'three.js'],
-    stats: ['31 themes', 'Fully responsive'],
-    github: 'https://github.com/Deveshsamant',
-    demo: '/',
-  },
-  {
     id: 'todo',
     title: 'Project To-Do Manager',
-    category: 'web',
+    category: 'desktop',
     image: '/images/Project-To-Do-Manager.png',
     short: 'Electron desktop app for per-project task boards with drag and drop.',
     description:
@@ -292,7 +284,7 @@ export const projects = [
   {
     id: 'fileorganizer',
     title: 'FileOrganizer',
-    category: 'web',
+    category: 'desktop',
     image: '/images/FileOrganizer.png',
     short: 'Threaded Python tool that sorts and organises a Windows drive.',
     description:
