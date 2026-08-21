@@ -168,6 +168,7 @@ const ThemePicker = ({ themes, currentTheme, onSelect, onClose }) => {
             <p className="tp__eyebrow">Appearance</p>
             <h2 className="tp__title" id="tp-title">
               Themes
+              <i className="fa-solid fa-wand-magic-sparkles tp__spark" aria-hidden="true" />
             </h2>
           </div>
 
@@ -177,7 +178,7 @@ const ThemePicker = ({ themes, currentTheme, onSelect, onClose }) => {
               ref={searchRef}
               type="search"
               className="tp__search-input"
-              placeholder="Search themes"
+              placeholder="Search themes..."
               aria-label="Search themes"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
@@ -246,25 +247,43 @@ const ThemePicker = ({ themes, currentTheme, onSelect, onClose }) => {
                 onPointerLeave={restore}
                 onBlur={restore}
               >
-                <span className="tp__frame" style={{ background: theme.preview }}>
-                  {/* A miniature of a page: nav bar, headline, three blocks. */}
-                  <span className="tp__mini" aria-hidden="true">
-                    <span className="tp__mini-bar" />
-                    <span className="tp__mini-line" />
-                    <span className="tp__mini-blocks">
-                      <i />
-                      <i />
-                      <i />
-                    </span>
-                  </span>
+                {/* The scene, and a wash over it so the caption stays legible
+                    on the light themes as well as the dark ones.
+
+                    Loaded eagerly: the whole set is ~128 kB and only fetched
+                    when the picker is opened, so deferring it would just mean
+                    the grid paints as twelve empty rectangles first. */}
+                <img
+                  className="tp__art"
+                  src={theme.card}
+                  alt=""
+                  aria-hidden="true"
+                  decoding="async"
+                  width="800"
+                  height="500"
+                />
+                <span className="tp__wash" aria-hidden="true" />
+
+                <span className="tp__badge" aria-hidden="true">
+                  <i className={theme.icon} />
+                </span>
+
+                {/* Decoration, not a control — there is no card menu to open.
+                    Marked hidden so it is not announced as one. */}
+                <span className="tp__dots" aria-hidden="true">
+                  <i />
+                  <i />
+                  <i />
                 </span>
 
                 <span className="tp__body">
                   <span className="tp__name">{theme.name}</span>
                   <span className="tp__desc">{theme.description}</span>
+                  <span className="tp__state">
+                    {active && <i className="fa-solid fa-check" aria-hidden="true" />}
+                    {active ? 'Active' : 'Apply'}
+                  </span>
                 </span>
-
-                <span className="tp__state">{active ? 'Active' : 'Apply'}</span>
               </button>
             );
           })}
@@ -281,7 +300,14 @@ const ThemePicker = ({ themes, currentTheme, onSelect, onClose }) => {
             {shown.length} of {themes.length} themes
           </span>
           <span className="tp__hint">
-            Hover to preview · <kbd>↑</kbd> <kbd>↓</kbd> to browse · <kbd>Esc</kbd> to close
+            Hover to preview
+            <span className="tp__dot" aria-hidden="true" />
+            <kbd>↓</kbd>
+            <kbd>↑</kbd>
+            to browse
+            <span className="tp__dot" aria-hidden="true" />
+            <kbd>Esc</kbd>
+            to close
           </span>
         </footer>
       </div>

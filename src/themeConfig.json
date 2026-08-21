@@ -4,83 +4,107 @@
     "name": "Modernist Bone",
     "description": "Flat red on bone — 2px rules, zero radius, grayscale photography",
     "preview": "linear-gradient(135deg, #f3f2f2 0%, #f3f2f2 50%, #ec3013 50%, #ec3013 100%)",
-    "category": "Modernist"
+    "category": "Modernist",
+    "icon": "fa-solid fa-shapes",
+    "card": "/images/theme-cards/modernist-bone.webp"
   },
   {
     "id": "modernist-ink",
     "name": "Modernist Ink",
     "description": "The same grid inverted — bone type on ink, red for emphasis",
     "preview": "linear-gradient(135deg, #201e1d 0%, #201e1d 50%, #ec3013 50%, #ec3013 100%)",
-    "category": "Modernist"
+    "category": "Modernist",
+    "icon": "fa-solid fa-pen-nib",
+    "card": "/images/theme-cards/modernist-ink.webp"
   },
   {
     "id": "modernist-blueprint",
     "name": "Modernist Blueprint",
     "description": "Muted paper ground with a deep oxide red — quietest of the four",
     "preview": "linear-gradient(135deg, #eae9e9 0%, #eae9e9 50%, #ae1800 50%, #ae1800 100%)",
-    "category": "Modernist"
+    "category": "Modernist",
+    "icon": "fa-solid fa-compass-drafting",
+    "card": "/images/theme-cards/modernist-blueprint.webp"
   },
   {
     "id": "original",
     "name": "Cosmic Dark",
     "description": "The original dark theme with cosmic blues and purples",
     "preview": "linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 100%)",
-    "category": "Originals"
+    "category": "Originals",
+    "icon": "fa-solid fa-earth-americas",
+    "card": "/images/theme-cards/original.webp"
   },
   {
     "id": "original-light",
     "name": "Stellar Light",
     "description": "A clean light theme with stellar accents",
     "preview": "linear-gradient(135deg, #f0f4f8 0%, #e2e8f0 100%)",
-    "category": "Originals"
+    "category": "Originals",
+    "icon": "fa-solid fa-wand-magic-sparkles",
+    "card": "/images/theme-cards/original-light.webp"
   },
   {
     "id": "winter-wonderland",
     "name": "Frozen Tundra",
     "description": "Cool blues and whites for a winter atmosphere",
     "preview": "linear-gradient(135deg, #e6f7ff 0%, #b3e0ff 100%)",
-    "category": "Seasonal"
+    "category": "Seasonal",
+    "icon": "fa-solid fa-snowflake",
+    "card": "/images/theme-cards/winter-wonderland.webp"
   },
   {
     "id": "autumn-season",
     "name": "Golden Leaves",
     "description": "Warm oranges and browns for autumn inspiration",
     "preview": "linear-gradient(135deg, #f9f3e6 0%, #f4e0b5 100%)",
-    "category": "Seasonal"
+    "category": "Seasonal",
+    "icon": "fa-solid fa-leaf",
+    "card": "/images/theme-cards/autumn-season.webp"
   },
   {
     "id": "golden-harvest",
     "name": "Harvest Moon",
     "description": "Warm golds and yellows for harvest season",
     "preview": "linear-gradient(135deg, #2b2b0e 0%, #3b3b1e 100%)",
-    "category": "Seasonal"
+    "category": "Seasonal",
+    "icon": "fa-solid fa-moon",
+    "card": "/images/theme-cards/golden-harvest.webp"
   },
   {
     "id": "rainy-thunderbolt",
     "name": "Storm Watch",
     "description": "Moody blues and purples for rainy days",
     "preview": "linear-gradient(135deg, #0a0a1a 0%, #1a1a2e 100%)",
-    "category": "Weather"
+    "category": "Weather",
+    "icon": "fa-solid fa-cloud-bolt",
+    "card": "/images/theme-cards/rainy-thunderbolt.webp"
   },
   {
     "id": "summer-on-beach",
     "name": "Sandy Shores",
     "description": "Warm golds and blues for beachside coding",
     "preview": "linear-gradient(135deg, #fff8dc 0%, #ffe4b5 100%)",
-    "category": "Seasonal"
+    "category": "Seasonal",
+    "icon": "fa-solid fa-sun",
+    "card": "/images/theme-cards/summer-on-beach.webp"
   },
   {
     "id": "spring-bloom",
     "name": "Cherry Blossom",
     "description": "Soft pinks and greens for spring renewal",
     "preview": "linear-gradient(135deg, #f5fff5 0%, #e6ffe6 100%)",
-    "category": "Seasonal"
+    "category": "Seasonal",
+    "icon": "fa-solid fa-fan",
+    "card": "/images/theme-cards/spring-bloom.webp"
   },
   {
     "id": "starry-night",
     "name": "Celestial Canvas",
     "description": "Deep blues and purples for starlit nights",
     "preview": "linear-gradient(135deg, #000033 0%, #000044 100%)",
-    "category": "Space"
+    "category": "Space",
+    "icon": "fa-solid fa-star",
+    "card": "/images/theme-cards/starry-night.webp"
   }
 ]
