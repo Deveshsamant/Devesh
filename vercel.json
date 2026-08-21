@@ -3,44 +3,59 @@
   "buildCommand": "npm run build",
   "outputDirectory": "build",
   "framework": "create-react-app",
-
   "rewrites": [
     {
-      "comment": "React Router uses BrowserRouter, so /projects is not a real file on disk. Without this rewrite a direct visit or a refresh on any route except / returns 404. The negative lookahead keeps /api/* on the serverless functions instead of swallowing them into index.html. Vercel checks the filesystem before applying rewrites, so /static/* assets are unaffected.",
       "source": "/((?!api/).*)",
       "destination": "/index.html"
     }
   ],
-
   "headers": [
     {
-      "comment": "Hashed build assets are immutable — the filename changes whenever the content does, so they can be cached for a year.",
       "source": "/static/(.*)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
       ]
     },
     {
-      "comment": "index.html must never be cached, or visitors keep loading an old bundle after a deploy.",
       "source": "/index.html",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
       ]
     },
     {
-      "comment": "Installers and PDFs are large and change rarely. A week is a reasonable compromise between bandwidth and being able to ship a new build.",
-      "source": "/(installers|.*\\.pdf)(.*)",
+      "source": "/(.*\\.pdf)(.*)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=604800" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
       ]
     },
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        }
       ]
     }
   ]
