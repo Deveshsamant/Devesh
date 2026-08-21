@@ -176,25 +176,7 @@ const scenes = {
        ${scrimRect}`
     ),
 
-  'original-light': () =>
-    wrap(
-      `<linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-         <stop offset="0%" stop-color="#ffffff"/><stop offset="55%" stop-color="#eaf2fb"/>
-         <stop offset="100%" stop-color="#dfe8f4"/>
-       </linearGradient>
-       <linearGradient id="aur" x1="0" y1="0" x2="1" y2="0">
-         <stop offset="0%" stop-color="#a5b4fc" stop-opacity="0.75"/>
-         <stop offset="45%" stop-color="#7dd3fc" stop-opacity="0.6"/>
-         <stop offset="100%" stop-color="#f0abfc" stop-opacity="0.7"/>
-       </linearGradient>${scrim('#1a202c', 0, 0.3)}`,
-      `<rect width="100%" height="100%" fill="url(#g)"/>
-       <path d="M0,210 C180,120 300,270 470,180 C620,100 720,220 800,170 L800,330 C700,380 600,270 460,330 C320,390 170,280 0,350 Z" fill="url(#aur)"/>
-       <path d="M0,270 C200,200 320,330 500,250 C650,185 730,290 800,250 L800,320 C700,360 600,260 470,320 C330,384 180,300 0,360 Z" fill="#ffffff" opacity="0.5"/>
-       ${stars(23, 60, '#8ea6c8', 1.1, 0.4)}
-       ${scrimRect}`
-    ),
-
-  /* --- Seasonal ---------------------------------------------------------- */
+/* --- Seasonal ---------------------------------------------------------- */
 
   'winter-wonderland': () =>
     wrap(
@@ -232,30 +214,7 @@ const scenes = {
        ${scrimRect}`
     ),
 
-  'golden-harvest': () =>
-    wrap(
-      `<linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
-         <stop offset="0%" stop-color="#12130a"/><stop offset="45%" stop-color="#33320f"/>
-         <stop offset="100%" stop-color="#8a7418"/>
-       </linearGradient>
-       <radialGradient id="moon" cx="50%" cy="50%" r="50%">
-         <stop offset="0%" stop-color="#fff3bf"/><stop offset="100%" stop-color="#ffd700" stop-opacity="0"/>
-       </radialGradient>${scrim('#0b0c06', 0, 0.6)}`,
-      `<rect width="100%" height="100%" fill="url(#g)"/>
-       ${stars(71, 120, '#ffeeaa', 1.2, 0.55)}
-       <circle cx="620" cy="145" r="120" fill="url(#moon)"/>
-       <path d="M600,90 a58,58 0 1,0 44,104 a68,68 0 1,1 -44,-104 Z" fill="#ffe89a"/>
-       ${ridge(470, 120, '#2c2a0c', 13, 0.95)}
-       <g stroke="#c8a93a" stroke-width="2" opacity="0.65">
-         ${Array.from({ length: 34 }, (_, i) => {
-           const x = 12 + i * 24;
-           return `<line x1="${x}" y1="500" x2="${x + 5}" y2="${400 + (i % 5) * 9}"/>`;
-         }).join('')}
-       </g>
-       ${scrimRect}`
-    ),
-
-  'summer-on-beach': () =>
+'summer-on-beach': () =>
     wrap(
       `<linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
          <stop offset="0%" stop-color="#3d2a6b"/><stop offset="38%" stop-color="#c96a3c"/>

@@ -36,15 +36,6 @@
     "card": "/images/theme-cards/original.webp"
   },
   {
-    "id": "original-light",
-    "name": "Stellar Light",
-    "description": "A clean light theme with stellar accents",
-    "preview": "linear-gradient(135deg, #f0f4f8 0%, #e2e8f0 100%)",
-    "category": "Originals",
-    "icon": "fa-solid fa-wand-magic-sparkles",
-    "card": "/images/theme-cards/original-light.webp"
-  },
-  {
     "id": "winter-wonderland",
     "name": "Frozen Tundra",
     "description": "Cool blues and whites for a winter atmosphere",
@@ -61,15 +52,6 @@
     "category": "Seasonal",
     "icon": "fa-solid fa-leaf",
     "card": "/images/theme-cards/autumn-season.webp"
-  },
-  {
-    "id": "golden-harvest",
-    "name": "Harvest Moon",
-    "description": "Warm golds and yellows for harvest season",
-    "preview": "linear-gradient(135deg, #2b2b0e 0%, #3b3b1e 100%)",
-    "category": "Seasonal",
-    "icon": "fa-solid fa-moon",
-    "card": "/images/theme-cards/golden-harvest.webp"
   },
   {
     "id": "rainy-thunderbolt",

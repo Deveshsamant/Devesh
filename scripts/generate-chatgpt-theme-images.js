@@ -14,12 +14,7 @@ const THEME_SPECS = {
     scene:
       'a moody dark-night portrait with subtle cosmic blue lighting, elegant starry ambience, and a premium deep-space aesthetic',
   },
-  'original-light': {
-    themeName: 'Stellar Light',
-    scene:
-      'a clean bright daylight profile photo with soft natural lighting, a light elegant background, and a fresh minimal atmosphere using cream and pale blue tones',
-  },
-  'winter-wonderland': {
+'winter-wonderland': {
     themeName: 'Frozen Tundra',
     scene:
       'a snowy winter scene with gentle falling snow, crisp icy air, pale blue light, and a cozy winter atmosphere',
@@ -39,12 +34,7 @@ const THEME_SPECS = {
     scene:
       'a cosmic lightning storm with stars, nebula clouds, and electric purple highlights around the background',
   },
-  'golden-harvest': {
-    themeName: 'Harvest Moon',
-    scene:
-      'a golden harvest field at dusk with wheat, warm sunlight, rich gold tones, and a peaceful seasonal mood',
-  },
-  'midnight-galaxy': {
+'midnight-galaxy': {
     themeName: 'Void Wanderer',
     scene:
       'a dark galaxy-night portrait with deep indigo and violet star fields and elegant mysterious lighting',

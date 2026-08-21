@@ -300,12 +300,6 @@ const ThemePicker = ({ themes, currentTheme, onSelect, onClose }) => {
             {shown.length} of {themes.length} themes
           </span>
           <span className="tp__hint">
-            Hover to preview
-            <span className="tp__dot" aria-hidden="true" />
-            <kbd>↓</kbd>
-            <kbd>↑</kbd>
-            to browse
-            <span className="tp__dot" aria-hidden="true" />
             <kbd>Esc</kbd>
             to close
           </span>

@@ -28,6 +28,17 @@
   inset: 0;
   z-index: 10001;
   display: grid;
+  /*
+     minmax(0, 1fr), not the implicit `auto` track.
+
+     An auto track is sized by its content, and the panel's max-content width
+     is the whole card grid laid out on one line — so the track grew past the
+     viewport and the panel's `width: 100%` resolved against *that*, leaving a
+     790px panel on a 360px phone. Pinning both axes to the container is what
+     makes 100% mean "the screen".
+  */
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
   place-items: center;
   padding: clamp(10px, 3vh, 34px) clamp(10px, 3vw, 34px);
   font-family: 'Exo 2', system-ui, sans-serif;
@@ -48,6 +59,7 @@
   display: flex;
   flex-direction: column;
   width: min(1180px, 100%);
+  max-width: 100%;
   /* Fixed shell, one scrolling region: the header, filters and footer hold
      still while the grid moves under them. */
   max-height: min(880px, 100%);
@@ -259,7 +271,10 @@
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
   gap: 22px;
   flex: 1 1 auto;
+  /* Both zeros matter: without them a flex item refuses to shrink below its
+     content, which is what let the card grid dictate the panel's size. */
   min-height: 0;
+  min-width: 0;
   padding: 4px clamp(18px, 2.6vw, 32px) 24px;
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -288,8 +303,21 @@
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  aspect-ratio: 4 / 3;
-  padding: 18px;
+  /*
+     No aspect-ratio. It set the card's height from the column width, so a
+     narrow column made a short card and the caption — pinned to the bottom —
+     ran into the badge and then out of the box. `min-height: fit-content`
+     does not rescue it either: on a stretched grid item that resolves against
+     the row, not the content.
+
+     A plain min-height does. Grid rows size to their tallest item and items
+     stretch to the row, so the row grows if any caption needs it and every
+     card in a row still matches its neighbours. The top padding reserves the
+     badge's strip; the art is absolutely positioned and fills whatever
+     height results.
+  */
+  min-height: 230px;
+  padding: 66px 18px 18px;
   overflow: hidden;
   font: inherit;
   text-align: left;
@@ -307,8 +335,7 @@
 
 /* Light scenes need dark type; the wash below is flipped to match. */
 .tp__card[data-theme='modernist-bone'],
-.tp__card[data-theme='modernist-blueprint'],
-.tp__card[data-theme='original-light'] {
+.tp__card[data-theme='modernist-blueprint'] {
   --tp-c-ink: #14172b;
 }
 
@@ -360,8 +387,7 @@
 }
 
 .tp__card[data-theme='modernist-bone'] .tp__wash,
-.tp__card[data-theme='modernist-blueprint'] .tp__wash,
-.tp__card[data-theme='original-light'] .tp__wash {
+.tp__card[data-theme='modernist-blueprint'] .tp__wash {
   background: linear-gradient(
     to top,
     rgba(246, 247, 252, 0.94) 0%,
@@ -425,11 +451,33 @@
   color: var(--tp-c-ink);
 }
 
+/*
+   Clamped to two lines.
+
+   Left to run, the longer descriptions wrap to four lines in a narrow column
+   and the caption outgrows the card — and because the card is a scroll
+   container (overflow:hidden), the grid row does not reliably grow to catch
+   it. Two lines also matches the design: a caption of a predictable height is
+   what makes a row of cards line up.
+*/
 .tp__desc {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
   margin-bottom: 14px;
   font-size: 12.5px;
   line-height: 1.45;
   color: color-mix(in srgb, var(--tp-c-ink) 76%, transparent);
+}
+
+/* Two lines here as well, so a long name cannot push the caption up into
+   the badge. */
+.tp__name {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 /* ---- Apply / Active ----------------------------------------------------- */
@@ -488,13 +536,6 @@
   gap: 8px;
 }
 
-.tp__hint .tp__dot {
-  width: 3px;
-  height: 3px;
-  border-radius: 50%;
-  background: var(--tp-ink-faint);
-}
-
 .tp__hint kbd {
   display: grid;
   place-items: center;
@@ -537,7 +578,39 @@
 
 /* ---- narrow screens ------------------------------------------------------ */
 
+/* ---- responsive ---------------------------------------------------------
+
+   The card is the piece that has to give. At a fixed 4:3 its height is a
+   function of the column width, so once a column drops below ~200px the
+   caption is taller than the card and gets clipped by overflow:hidden. Below
+   the tablet breakpoint the ratio is dropped for a min-height instead, and
+   the art — being absolutely positioned — simply fills whatever height the
+   caption ends up needing.
+   ----------------------------------------------------------------------- */
+
+/* Tablet landscape and small laptops. */
+@media (max-width: 1100px) {
+  .tp__grid { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 18px; }
+  .tp__card { min-height: 235px; }
+  .tp__title { font-size: 26px; }
+  .tp__close { width: 48px; height: 48px; }
+}
+
+/* Tablet portrait. The title, search and close no longer fit on one line. */
 @media (max-width: 900px) {
+  .tp__head {
+    flex-wrap: wrap;
+    gap: 14px;
+    padding: 20px clamp(16px, 2.6vw, 24px) 16px;
+  }
+
+  .tp__headings { flex: 1 1 auto; }
+
+  .tp__search {
+    order: 3;
+    flex: 1 0 100%;
+  }
+
   .tp__title { font-size: 24px; }
   .tp__close { width: 46px; height: 46px; }
 }
@@ -556,30 +629,21 @@
 
   .tp__panel::before { display: none; }
 
-  /* The search needs the full width here, so it drops below the title
-     instead of sharing the row with it. */
-  .tp__head {
-    flex-wrap: wrap;
-    gap: 14px;
-    padding: 18px 16px 14px;
-  }
-
-  .tp__headings { flex: 1 1 auto; }
-
-  .tp__search {
-    order: 3;
-    flex: 1 0 100%;
-  }
+  .tp__head { padding: 18px 16px 14px; }
 
   .tp__filters { padding: 0 16px 16px; }
 
   .tp__grid {
-    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
     gap: 14px;
     padding: 4px 16px 20px;
   }
 
-  .tp__card { padding: 14px; }
+  /* Content-driven instead of 4:3 — see the note above. */
+  .tp__card {
+    min-height: 200px;
+    padding: 54px 14px 14px;
+  }
   .tp__badge { width: 34px; height: 34px; font-size: 13px; top: 12px; left: 12px; }
   .tp__dots { top: 20px; right: 14px; }
   .tp__name { font-size: 14.5px; }
@@ -588,4 +652,85 @@
 
   /* Not actionable on a touch device. */
   .tp__hint { display: none; }
+}
+
+/* Very narrow phones: two 150px columns no longer fit inside the padding. */
+@media (max-width: 400px) {
+  .tp__grid { grid-template-columns: 1fr; }
+  .tp__card { min-height: 180px; }
+  .tp__title { font-size: 21px; }
+}
+
+/*
+   Short viewports — a phone held sideways is ~375px tall, and the header,
+   filters and footer would leave the grid almost nothing. Everything above
+   and below the grid gets tighter, and the footer goes entirely: its count is
+   repeated by the filter chips and its key hints are for a keyboard.
+*/
+@media (max-height: 560px) {
+  .tp__head { padding-top: 12px; padding-bottom: 10px; }
+  .tp__eyebrow { display: none; }
+  .tp__title { font-size: 20px; }
+  .tp__search-input { padding-top: 10px; padding-bottom: 10px; }
+  .tp__close { width: 40px; height: 40px; font-size: 22px; }
+  .tp__filters { padding-bottom: 12px; }
+  .tp__filter { padding: 7px 14px; }
+  .tp__foot { display: none; }
+
+  .tp__card {
+    min-height: 150px;
+    padding: 46px 12px 12px;
+  }
+
+  .tp__badge { top: 10px; left: 10px; width: 32px; height: 32px; font-size: 13px; }
+  .tp__dots { top: 18px; right: 12px; }
+  .tp__name { margin-bottom: 6px; font-size: 15px; }
+
+  /* One line, not hidden: the description is the only place a theme says
+     what it is, and there is room for a line of it. */
+  .tp__desc {
+    -webkit-line-clamp: 1;
+    margin-bottom: 9px;
+  }
+
+  .tp__name { -webkit-line-clamp: 1; }
+
+  .tp__state { padding: 7px 14px; }
+}
+
+/*
+   Large displays and TVs. The panel was capped at 1180px, which on a 4K set
+   is a stamp in the middle of the screen. It grows, and so does the type —
+   a television is read from across a room, not at arm's length.
+*/
+@media (min-width: 1600px) {
+  .tp__panel { width: min(1440px, 100%); }
+  .tp__grid { grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 26px; }
+}
+
+@media (min-width: 2200px) {
+  .tp {
+    --tp-radius: 28px;
+    --tp-radius-sm: 18px;
+  }
+
+  .tp__panel { width: min(1900px, 100%); max-height: min(1180px, 100%); }
+  .tp__title { font-size: 40px; }
+  .tp__eyebrow { font-size: 13px; }
+  .tp__search-input { padding: 20px 52px; font-size: 19px; }
+  .tp__search-icon { left: 24px; font-size: 17px; }
+  .tp__close { width: 66px; height: 66px; font-size: 32px; }
+  .tp__filter { padding: 13px 26px; font-size: 15px; }
+  .tp__filter-count { font-size: 14px; }
+  .tp__grid { grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 32px; }
+  /* The badge grows here, so the strip reserved for it has to grow too —
+     otherwise the name rides up under it. */
+  .tp__badge { top: 20px; left: 20px; width: 54px; height: 54px; font-size: 21px; }
+  .tp__dots { top: 32px; right: 24px; }
+  .tp__card { min-height: 300px; padding: 92px 24px 24px; }
+  .tp__name { font-size: 22px; }
+  .tp__desc { font-size: 16px; }
+  .tp__state { padding: 12px 24px; font-size: 14px; }
+  .tp__foot { font-size: 14px; }
+  .tp__hint kbd { min-width: 32px; height: 32px; font-size: 14px; }
 }

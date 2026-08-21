@@ -80,23 +80,6 @@
     --text-muted: #718096;
 }
 
-/* Original and Light Theme */
-[data-theme="original-light"] {
-    --bg-primary: #f0f4f8;
-    --bg-secondary: #e2e8f0;
-    --bg-tertiary: #cbd5e0;
-    --text-primary: #1a202c;
-    --text-secondary: #4a5568;
-    --text-muted: #718096;
-    --accent-primary: #00d4ff;
-    --accent-secondary: #ff6b35;
-    --accent-tertiary: #7c3aed;
-    --gradient-primary: linear-gradient(135deg, #00d4ff 0%, #7c3aed 100%);
-    --gradient-secondary: linear-gradient(135deg, #ff6b35 0%, #f59e0b 100%);
-    --gradient-cosmic: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    --gradient-neon: linear-gradient(135deg, #00d4ff 0%, #ff6b35 50%, #7c3aed 100%);
-}
-
 /* Winter Wonderland Theme */
 [data-theme="winter-wonderland"] {
     --bg-primary: #e6f7ff;
@@ -133,21 +116,6 @@
 
 /* Galaxy Nebula Theme */
 /* Cosmic Storm Theme */
-/* Golden Harvest Theme */
-[data-theme="golden-harvest"] {
-    --bg-primary: #2b2b0e;
-    --bg-secondary: #3b3b1e;
-    --bg-tertiary: #4b4b2e;
-    --text-primary: #fff8dc;
-    --text-secondary: #ffefd5;
-    --text-muted: #fdf5e6;
-    --accent-primary: #ffd700;
-    --accent-secondary: #ffa500;
-    --accent-tertiary: #daa520;
-    --gradient-primary: linear-gradient(135deg, #ffd700 0%, #ffa500 100%);
-    --gradient-secondary: linear-gradient(135deg, #ffa500 0%, #ffd700 100%);
-}
-
 /* Midnight Galaxy Theme */
 /* Rainy Thunderbolt Theme */
 [data-theme="rainy-thunderbolt"] {

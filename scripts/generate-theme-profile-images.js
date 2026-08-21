@@ -72,15 +72,7 @@ const themeOverrides = {
     effect: 'stars',
     effectOpacity: 0.14
   },
-  'original-light': {
-    brightness: 1.12,
-    saturation: 0.94,
-    gradientOpacity: 0.12,
-    effect: 'soft-glow',
-    effectOpacity: 0.12,
-    gradientBlend: 'screen'
-  },
-  'winter-wonderland': {
+'winter-wonderland': {
     brightness: 1.08,
     saturation: 0.9,
     effect: 'snow',
@@ -105,13 +97,7 @@ const themeOverrides = {
     effect: 'storm',
     effectOpacity: 0.28
   },
-  'golden-harvest': {
-    brightness: 1.06,
-    saturation: 1.08,
-    effect: 'bokeh',
-    effectOpacity: 0.22
-  },
-  'midnight-galaxy': {
+'midnight-galaxy': {
     brightness: 0.9,
     saturation: 1.12,
     effect: 'stars',
