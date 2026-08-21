@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, Route, Routes, useLocation } from 'react-router-dom';
 import { profile, social, themeSwatches } from './data';
 import Home from './pages/Home';
@@ -122,7 +122,16 @@ const PageFlip = ({ children }) => {
   const frame = useRef(0);
   const timer = useRef(0);
 
-  useEffect(() => {
+  /*
+     useLayoutEffect, not useEffect.
+  
+     useEffect runs after the browser has painted, so the new page was drawn
+     fully visible, then blinked to opacity 0, then faded back in — a flicker
+     rather than a transition. A layout effect applies the flipped class in
+     the same frame the new content is committed, so the first paint of the
+     page is already flipped and the settle is the only thing you see.
+  */
+  useLayoutEffect(() => {
     if (firstRender.current) {
       firstRender.current = false;
       return undefined;

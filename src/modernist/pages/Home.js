@@ -130,7 +130,7 @@ const Terminal = () => (
       {terminal.map((line, i) =>
         line.prompt ? (
           <div key={i}>
-            <span style={{ color: 'var(--color-accent)' }}>{line.prompt}</span> {line.text}
+            <span style={{ color: 'var(--m-term-accent)' }}>{line.prompt}</span> {line.text}
           </div>
         ) : (
           <div key={i} style={{ opacity: 0.72 }}>
@@ -139,7 +139,7 @@ const Terminal = () => (
         )
       )}
       <div>
-        <span style={{ color: 'var(--color-accent)' }}>$</span> <span className="m-caret">_</span>
+        <span style={{ color: 'var(--m-term-accent)' }}>$</span> <span className="m-caret">_</span>
       </div>
     </div>
   </div>
@@ -151,7 +151,7 @@ const Bars = () => (
       <div key={b.label} className="m-reveal">
         <div className="m-bar__head">
           <span>{b.label}</span>
-          <span style={{ color: 'var(--color-neutral-600)' }}>{b.value}%</span>
+          <span style={{ color: 'var(--color-neutral-700)' }}>{b.value}%</span>
         </div>
         <div className="m-bar__track">
           <div className="m-bar__fill" style={{ width: `${b.value}%` }} />

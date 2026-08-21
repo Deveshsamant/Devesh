@@ -242,6 +242,13 @@
   letter-spacing: 0.1em;
 }
 
+/* The same .m-caret appears twice: once on the hero's light ground, once in
+   the terminal's inverted one. The hero keeps --color-accent-700; here it
+   takes the terminal's accent, or it is 2.3:1 against the dark. */
+.m-term .m-caret {
+  color: var(--m-term-accent);
+}
+
 .m-term__body {
   padding: 20px;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -394,7 +401,7 @@
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.16em;
-  color: var(--color-accent);
+  color: var(--color-accent-700);
   margin-bottom: 12px;
 }
 
@@ -480,8 +487,8 @@
 
 .m-filter:hover,
 .m-filter.is-active {
-  background: var(--color-accent);
-  color: var(--color-bg);
+  background: var(--color-accent-fill);
+  color: var(--color-on-accent-fill);
 }
 
 /* --- cards ------------------------------------------------------------ */
@@ -554,8 +561,8 @@
 }
 
 .m-card__more:hover {
-  color: var(--color-accent);
-  border-bottom-color: var(--color-accent);
+  color: var(--color-accent-700);
+  border-bottom-color: var(--color-accent-700);
 }
 
 /* A link that does not exist for this project. Stays in the row so the cards
@@ -630,7 +637,7 @@
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--color-accent);
+  color: var(--color-accent-700);
   margin-bottom: 10px;
 }
 
@@ -799,7 +806,7 @@
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--color-accent);
+  color: var(--color-accent-700);
 }
 
 .m-channels { border-top: 2px solid var(--color-text); }

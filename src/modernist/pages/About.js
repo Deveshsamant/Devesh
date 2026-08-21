@@ -65,7 +65,7 @@ const About = () => {
                 <div key={s.name} className="m-skill">
                   <div className="m-skill__head">
                     <span>{s.name}</span>
-                    <span style={{ color: 'var(--color-neutral-600)' }}>{s.pct}%</span>
+                    <span style={{ color: 'var(--color-neutral-700)' }}>{s.pct}%</span>
                   </div>
                   <div
                     className="m-skill__track"

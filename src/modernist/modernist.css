@@ -41,6 +41,34 @@
   --color-accent-800: #7c1405;
   --color-accent-900: #4d170e;
 
+  /*
+     The accent used as a solid fill behind small light text — the nav's
+     current/hover block, and the primary button.
+
+     Not --color-accent: light type on #ec3013 measures 3.76:1, under the 4.5
+     minimum for text this size, and nothing clears it against that red —
+     white reaches only 4.21. The fill has to be darker rather than the label
+     lighter. #ec3013 stays the accent everywhere it is used as a line, a
+     rule, or large display type.
+  */
+  --color-accent-fill: #c2270e;
+
+  /*
+     Label colour on that fill. Not --color-bg: that is the page ground,
+     which is bone here but near-black on Ink — and dark type on a red fill
+     measures 2.84:1. The fill is a strong red whatever the ground is, so its
+     label is always near-white.
+  */
+  --color-on-accent-fill: #fbfafa;
+
+  /*
+     The terminal inverts the theme — its ground is --color-text — so the
+     accent inside it has to contrast with the opposite side of the palette.
+     On Bone and Blueprint that ground is near-black, so this is a light
+     coral; Ink overrides it below, where the terminal comes out light.
+  */
+  --m-term-accent: #ff9783;
+
   --font-heading: 'Archivo', system-ui, sans-serif;
   --font-body: 'Archivo', system-ui, sans-serif;
   --font-heading-weight: 800;
@@ -71,6 +99,9 @@
   --color-accent-400: #ff7a5e;
   --color-accent-700: #ff7a5e;
   --color-accent-800: #ff7a5e;
+  --color-accent-fill: #c2270e;
+  /* Ink's terminal is light, so its accent goes dark. */
+  --m-term-accent: #c2270e;
 }
 
 [data-theme='modernist-blueprint'] {
@@ -82,6 +113,8 @@
   --color-accent-400: #d13a1f;
   --color-accent-700: #8a1200;
   --color-accent-800: #8a1200;
+  /* Blueprint's accent is already dark enough. */
+  --color-accent-fill: #ae1800;
 }
 
 /* --- ground ----------------------------------------------------------- */
@@ -119,8 +152,20 @@
 .m-root p { margin: 0 0 12px; }
 .m-root img { display: block; max-width: 100%; }
 .m-root ul, .m-root ol { margin: 0; padding: 0; list-style: none; }
-.m-root a { color: var(--color-accent-700); text-decoration: none; }
-.m-root a:hover { color: var(--color-accent); }
+/*
+   Wrapped in :where() so both rules carry zero specificity.
+
+   As plain selectors these were (0,1,1) and (0,2,1) — higher than
+   .m-nav__link (0,1,0) and .m-nav__link:hover (0,2,0), so the generic link
+   colour beat the nav's own. On hover that painted the label
+   var(--color-accent) on a var(--color-accent) block: red text on a red
+   background, measured at 1:1. Invisible, not merely low contrast.
+
+   At zero specificity this stays the default for body copy links while any
+   component that states its own colour wins outright.
+*/
+:where(.m-root a) { color: var(--color-accent-700); text-decoration: none; }
+:where(.m-root a:hover) { color: var(--color-accent-700); }
 .m-root button { font: inherit; color: inherit; background: none; border: 0; }
 .m-root :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
 .m-root ::selection { background: rgba(236, 48, 19, 0.3); }
@@ -132,7 +177,7 @@
 @keyframes mBlinkCaret { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
 @keyframes mMarqueeRun { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
-.m-caret { color: var(--color-accent); animation: mBlinkCaret 1s steps(1) infinite; }
+.m-caret { color: var(--color-accent-700); animation: mBlinkCaret 1s steps(1) infinite; }
 
 /* --- nav -------------------------------------------------------------- */
 
@@ -180,6 +225,19 @@
   scrollbar-width: none;
 }
 
+/*
+   Above the scrolling breakpoint the links share the spare width instead of
+   bunching to the left. The row used to end after Contact and leave a bare
+   ruled cell between it and the swatches, which read as a gap rather than as
+   part of the grid.
+*/
+@media (min-width: 1024px) {
+  .m-nav__link {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+}
+
 .m-nav__links::-webkit-scrollbar { display: none; }
 
 .m-nav__link {
@@ -196,8 +254,11 @@
   transition: background 0.18s ease, color 0.18s ease;
 }
 
-.m-nav__link:hover { background: var(--color-accent); color: var(--color-bg); }
-.m-nav__link.is-active { background: var(--color-accent); color: var(--color-bg); }
+.m-nav__link:hover,
+.m-nav__link.is-active {
+  background: var(--color-accent-fill);
+  color: var(--color-on-accent-fill);
+}
 
 .m-nav__swatches {
   display: flex;
@@ -340,8 +401,16 @@
   transition: background 0.18s ease, color 0.18s ease;
 }
 
-.m-btn--primary { background: var(--color-accent); color: var(--color-bg); }
-.m-btn--primary:hover { background: var(--color-accent-600); color: var(--color-bg); }
+/* 13px bold on --color-accent was 3.76:1; on the fill it is 5.6:1. */
+.m-btn--primary {
+  background: var(--color-accent-fill);
+  color: var(--color-on-accent-fill);
+}
+
+.m-btn--primary:hover {
+  background: var(--color-accent-700);
+  color: var(--color-on-accent-fill);
+}
 .m-btn--secondary { border-color: var(--color-text); color: var(--color-text); background: transparent; }
 .m-btn--secondary:hover { background: var(--color-text); color: var(--color-bg); }
 .m-btn--sm { padding: 9px 14px; font-size: 12px; }
@@ -444,7 +513,9 @@
 .m-page.is-settled {
   opacity: 1;
   transform: none;
-  transition: opacity 0.32s ease, transform 0.32s cubic-bezier(0.2, 0.8, 0.2, 1);
+  /* Slightly longer than the 0.28s flip out, so the arrival is the part you
+     notice rather than the departure. */
+  transition: opacity 0.42s ease, transform 0.42s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 /* --- responsive ------------------------------------------------------- */
