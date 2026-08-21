@@ -1,4 +1,4 @@
-import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link, Route, Routes, useLocation } from 'react-router-dom';
 import { profile, social, themeSwatches } from './data';
 import Home from './pages/Home';
@@ -112,45 +112,47 @@ const Footer = () => (
  * route has already changed by the time we render, so the effect runs on
  * pathname change: mount flipped, then settle on the next frame.
  */
+/**
+ * Page transition.
+ *
+ * The animated element is keyed on the pathname, so each navigation mounts a
+ * new node instead of reusing one.
+ *
+ * That is the whole trick. A reused node transitions from whatever opacity it
+ * currently has, and the flipped state only survives a frame or two before
+ * settling — so the page dipped to roughly 0.9 and came straight back. The
+ * transition was running; there was just nothing to see. A freshly mounted
+ * node genuinely starts at opacity 0, so the settle has the full distance to
+ * travel.
+ */
 const PageFlip = ({ children }) => {
   const { pathname } = useLocation();
-  // Settled from the start: the first paint of the site should not be a flip,
-  // and starting flipped means a page that never receives an animation frame —
-  // a background tab, a prerender — stays at opacity 0 with nothing on screen.
-  const [settled, setSettled] = useState(true);
-  const firstRender = useRef(true);
+  return <FlipIn key={pathname}>{children}</FlipIn>;
+};
+
+const FlipIn = ({ children }) => {
+  // Mounts flipped, settles on the next frame.
+  const [settled, setSettled] = useState(false);
   const frame = useRef(0);
   const timer = useRef(0);
 
-  /*
-     useLayoutEffect, not useEffect.
-  
-     useEffect runs after the browser has painted, so the new page was drawn
-     fully visible, then blinked to opacity 0, then faded back in — a flicker
-     rather than a transition. A layout effect applies the flipped class in
-     the same frame the new content is committed, so the first paint of the
-     page is already flipped and the settle is the only thing you see.
-  */
-  useLayoutEffect(() => {
-    if (firstRender.current) {
-      firstRender.current = false;
-      return undefined;
-    }
-
-    setSettled(false);
-    // Two frames: one to paint the flipped state, one to transition out of it.
-    frame.current = requestAnimationFrame(() => {
-      frame.current = requestAnimationFrame(() => setSettled(true));
-    });
-    // requestAnimationFrame does not fire while the tab is hidden. Without this
-    // the new page would stay flipped and invisible until the tab is focused.
-    timer.current = setTimeout(() => setSettled(true), 120);
+  useEffect(() => {
+    // One frame so the flipped state is actually painted; the transition then
+    // has a real starting point rather than an instant class swap.
+    frame.current = requestAnimationFrame(() => setSettled(true));
+    /*
+       requestAnimationFrame does not fire while the tab is hidden, and a page
+       that never settles sits at opacity 0 with nothing on screen. This is the
+       guard against that — the same failure this component had on first load
+       before it was keyed.
+    */
+    timer.current = window.setTimeout(() => setSettled(true), 150);
 
     return () => {
       cancelAnimationFrame(frame.current);
       clearTimeout(timer.current);
     };
-  }, [pathname]);
+  }, []);
 
   return (
     <div className={`m-page ${settled ? 'is-settled' : 'is-flipping'}`}>{children}</div>
@@ -162,8 +164,8 @@ const PageFlip = ({ children }) => {
  *
  * The design pulls this from Google Fonts; the site's index.html only carries
  * Orbitron and Exo 2 for the other themes. Injecting it here rather than adding
- * it to index.html keeps a font request off all 30 non-Modernist themes, and
- * the link is left in place once added so re-entering the theme is instant.
+ * it to index.html keeps a font request off every non-Modernist theme, and the
+ * link is left in place once added so re-entering the theme is instant.
  */
 const useArchivo = () => {
   useEffect(() => {
