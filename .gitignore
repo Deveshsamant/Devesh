@@ -17,6 +17,10 @@
 
 # misc
 .DS_Store
+# Create React App's default list covers only the .local variants, which
+# leaves a plain `.env` — the file most guides tell you to make — tracked.
+# That is where the Gmail app password would go.
+.env
 .env.local
 .env.development.local
 .env.test.local
