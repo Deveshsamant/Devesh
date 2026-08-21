@@ -201,7 +201,7 @@ export const projects = [
     tech: ['Tauri', 'Rust', 'TypeScript', 'React'],
     stats: ['Local AI subtitles', 'Native performance'],
     github: 'https://github.com/Deveshsamant/FrameX---Media-Player',
-    demo: '/installers/FrameX.zip',
+    demo: 'https://github.com/Deveshsamant/Devesh/releases/download/installers-v1/FrameX.zip',
   },
   {
     id: 'medical-chatbot',
@@ -296,6 +296,14 @@ export const projects = [
   },
 ];
 
+/*
+ * Installers are GitHub Release assets, not files in this repo.
+ *
+ * They are 220 MB between them; carrying that in git makes every clone pay
+ * for it, and Vercel does not fetch Git LFS objects, so an LFS copy would
+ * deploy as pointer files and every download button would serve 133 bytes.
+ * Release assets have neither problem.
+ */
 export const apps = [
   {
     id: 'leetsync',
@@ -323,8 +331,9 @@ export const apps = [
     description:
       'Portable build of the Tauri media player — unzip and run. Bundles libmpv. AI subtitles additionally need Python, FFmpeg and openai-whisper on your PATH.',
     features: ['Portable', 'libmpv playback', 'Local AI subtitles', 'TMDB posters'],
-    href: '/installers/FrameX.zip',
+    href: 'https://github.com/Deveshsamant/Devesh/releases/download/installers-v1/FrameX.zip',
     cta: 'Download ZIP',
+    external: true,
   },
   {
     id: 'projecttodo',
@@ -337,8 +346,9 @@ export const apps = [
     description:
       'Electron desktop app for organising tasks within projects, with drag-and-drop and dark/light themes.',
     features: ['Task management', 'Drag & drop', 'Project organisation', 'Theming'],
-    href: '/installers/windows%20installer/Project%20To-Do%20Manager%20Setup%201.0.0.exe',
+    href: 'https://github.com/Deveshsamant/Devesh/releases/download/installers-v1/Project.To-Do.Manager.Setup.1.0.0.exe',
     cta: 'Download EXE',
+    external: true,
   },
   {
     id: 'fileorganizer',
@@ -351,8 +361,9 @@ export const apps = [
     description:
       'Python desktop tool for organising and managing files on Windows, with browsing and advanced sorting.',
     features: ['File management', 'Advanced sorting', 'File browsing', 'Windows integration'],
-    href: '/installers/windows%20installer/FileOrganizer.exe',
+    href: 'https://github.com/Deveshsamant/Devesh/releases/download/installers-v1/FileOrganizer.exe',
     cta: 'Download EXE',
+    external: true,
   },
   {
     id: 'dockeep',
@@ -365,8 +376,9 @@ export const apps = [
     description:
       'Android app for storing and organising personal documents locally, with Material Design and theming.',
     features: ['Document storage', 'Material Design', 'Dark/light themes', 'Local storage'],
-    href: '/installers/app%20installer/DocKeep.apk',
+    href: 'https://github.com/Deveshsamant/Devesh/releases/download/installers-v1/DocKeep.apk',
     cta: 'Download APK',
+    external: true,
   },
 ];
 

@@ -49,7 +49,7 @@ const Projects = () => {
         { icon: 'fas fa-gauge-high', text: 'Native Performance' }
       ],
       github: 'https://github.com/Deveshsamant/FrameX---Media-Player',
-      demo: '/installers/FrameX.zip'
+      demo: 'https://github.com/Deveshsamant/Devesh/releases/download/installers-v1/FrameX.zip'
     },
     {
       id: 'medical-chatbot',
