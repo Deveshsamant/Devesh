@@ -2,6 +2,9 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import './index.css';
 import './styles.css';
+// Storm Watch's weather system. Every rule is scoped to .storm, which only
+// exists while that theme is active.
+import './themes/storm.css';
 import 'devicon/devicon.min.css';
 import App from './App';
 import reportWebVitals from './reportWebVitals';

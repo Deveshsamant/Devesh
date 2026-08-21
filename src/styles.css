@@ -119,13 +119,18 @@
 /* Midnight Galaxy Theme */
 /* Rainy Thunderbolt Theme */
 [data-theme="rainy-thunderbolt"] {
-    --bg-primary: #0a0a1a;
-    --bg-secondary: #1a1a2e;
-    --bg-tertiary: #16213e;
-    --text-primary: #e0e0ff;
-    --text-secondary: #a0a0d0;
-    --text-muted: #7a8b99;
-    --accent-primary: #4a9fff;
+    /* Deeper and colder than before: the storm layers sit on top of this, and
+       a lighter ground made the rain look like it was falling through fog. */
+    --bg-primary: #070912;
+    --bg-secondary: #121629;
+    --bg-tertiary: #172038;
+    --text-primary: #e8ecff;
+    /* Both raised: the sky lightens under a flash, and text that was only
+       just clearing the minimum in the dark stopped clearing it in the
+       light. --text-muted was the worst of them at 5.4:1. */
+    --text-secondary: #b6bee0;
+    --text-muted: #9aa6c4;
+    --accent-primary: #6ab4ff;
     --accent-secondary: #7a7aff;
     --accent-tertiary: #a0a0ff;
     --gradient-primary: linear-gradient(135deg, #1a1a2e, #16213e);
@@ -979,63 +984,6 @@ body {
     100% { 
         transform: translate(-50%, -50%) rotate(360deg) translateX(180px) rotate(-360deg); 
     }
-}
-
-/* ===== RAINY THEME EFFECTS ===== */
-/* Rain container */
-.rain-container {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: 1000;
-    overflow: hidden;
-}
-
-/* Individual raindrop */
-.rain-drop {
-    position: absolute;
-    top: -20px;
-    width: 1px;
-    height: 15px;
-    background: var(--accent-primary);
-    opacity: 0.7;
-    animation: fall linear infinite;
-    box-shadow: 0 0 2px var(--lightning-primary);
-}
-
-/* Rain falling animation */
-@keyframes fall {
-    to {
-        transform: translateY(105vh);
-    }
-}
-
-/* Lightning flash effect */
-.lightning-flash {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: var(--lightning-primary);
-    opacity: 0;
-    pointer-events: none;
-    z-index: 999;
-}
-
-/* Lightning strike animation */
-@keyframes lightning {
-    0% { opacity: 0; }
-    1% { opacity: 0.7; }
-    2% { opacity: 0.3; }
-    3% { opacity: 0.6; }
-    4% { opacity: 0; }
-    5% { opacity: 0.8; }
-    6% { opacity: 0; }
-    100% { opacity: 0; }
 }
 
 /* ===== WINTER THEME EFFECTS ===== */
@@ -1922,7 +1870,10 @@ body {
 
 .tech-badge.css {
     border-color: rgba(21, 114, 182, 0.5);
-    color: #1572b6;
+    /* The CSS brand blue is #1572b6, which lands at 3.8:1 on every dark
+       theme in the set — under the minimum for 14px text. Lightened just
+       enough to clear it while still reading as the same blue. */
+    color: #4ca6e8;
 }
 
 .tech-badge i {

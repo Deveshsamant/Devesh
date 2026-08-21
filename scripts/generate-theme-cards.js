@@ -265,34 +265,104 @@ const scenes = {
 
   /* --- Weather ----------------------------------------------------------- */
 
-  'rainy-thunderbolt': () =>
-    wrap(
+  'rainy-thunderbolt': () => {
+    // One generator for the whole downpour. Seeding per drop correlates
+    // consecutive values and the rain comes out in visible vertical bands.
+    const r = rng(6421);
+
+    const drops = (count, minLen, maxLen, width, minOp, maxOp) =>
+      Array.from({ length: count }, () => {
+        const x = (r() * 1040 - 120).toFixed(1);
+        const y = (r() * 660 - 80).toFixed(1);
+        const len = (minLen + r() * (maxLen - minLen)).toFixed(1);
+        const o = (minOp + r() * (maxOp - minOp)).toFixed(2);
+        return `<rect x="${x}" y="${y}" width="${width}" height="${len}" rx="${width / 2}" fill="url(#streak)" opacity="${o}"/>`;
+      }).join('');
+
+    // A real channel is widest where it leaves the cloud and thins to the
+    // ground, so it is stroked as segments of decreasing width rather than
+    // one even line.
+    // Small, irregular deviations. The wide symmetric zigzag of a warning
+    // sign is the thing that makes a drawn bolt look drawn.
+    const CHANNEL = [
+      [470, 26], [456, 74], [468, 108], [446, 156], [458, 190],
+      [432, 246], [444, 282], [420, 340], [430, 372], [406, 430], [398, 468],
+    ];
+    const taper = CHANNEL.slice(0, -1)
+      .map((p1, i) => {
+        const p2 = CHANNEL[i + 1];
+        const w = (4.6 - i * 0.38).toFixed(2);
+        return `<path d="M${p1[0]} ${p1[1]} L${p2[0]} ${p2[1]}" stroke-width="${w}"/>`;
+      })
+      .join('');
+    const channelPath = 'M' + CHANNEL.map((p) => p.join(' ')).join(' L');
+
+    return wrap(
       `<linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
-         <stop offset="0%" stop-color="#0a0a1a"/><stop offset="55%" stop-color="#1d1d44"/>
-         <stop offset="100%" stop-color="#0d0d22"/>
+         <stop offset="0%" stop-color="#070a18"/><stop offset="38%" stop-color="#161d3f"/>
+         <stop offset="74%" stop-color="#28305e"/><stop offset="100%" stop-color="#0b0e20"/>
        </linearGradient>
-       <radialGradient id="flash" cx="50%" cy="30%" r="60%">
-         <stop offset="0%" stop-color="#b9c6ff" stop-opacity="0.55"/>
-         <stop offset="100%" stop-color="#b9c6ff" stop-opacity="0"/>
-       </radialGradient>${scrim('#05050f', 0, 0.6)}`,
+       <radialGradient id="flash" cx="57%" cy="2%" r="98%">
+         <stop offset="0%" stop-color="#dbe6ff" stop-opacity="0.5"/>
+         <stop offset="26%" stop-color="#8aa6e4" stop-opacity="0.22"/>
+         <stop offset="100%" stop-color="#8aa6e4" stop-opacity="0"/>
+       </radialGradient>
+       <radialGradient id="cloudLit" cx="50%" cy="72%" r="60%">
+         <stop offset="0%" stop-color="#7d8dc4" stop-opacity="0.85"/>
+         <stop offset="100%" stop-color="#2a3157" stop-opacity="0"/>
+       </radialGradient>
+       <radialGradient id="cloudDark" cx="50%" cy="45%" r="55%">
+         <stop offset="0%" stop-color="#0d1128"/><stop offset="100%" stop-color="#0d1128" stop-opacity="0"/>
+       </radialGradient>
+       <linearGradient id="streak" x1="0" y1="0" x2="0" y2="1">
+         <stop offset="0%" stop-color="#b6cbf0" stop-opacity="0"/>
+         <stop offset="70%" stop-color="#cfdefc" stop-opacity="0.6"/>
+         <stop offset="100%" stop-color="#eaf2ff" stop-opacity="0.95"/>
+       </linearGradient>
+       <filter id="soft" x="-60%" y="-60%" width="220%" height="220%">
+         <feGaussianBlur stdDeviation="9"/>
+       </filter>
+       <filter id="cloudBlur" x="-40%" y="-80%" width="180%" height="300%">
+         <feGaussianBlur stdDeviation="26"/>
+       </filter>${scrim('#050710', 0, 0.58)}`,
       `<rect width="100%" height="100%" fill="url(#g)"/>
-       <ellipse cx="560" cy="170" rx="330" ry="230" fill="url(#flash)"/>
-       <g fill="#e8ecff">
-         <polygon points="556,60 486,250 540,250 500,420 620,214 556,214 604,60"/>
+
+       <!-- the cloud base: dark on top, lit from beneath where the strike
+            leaves it. Blurred as a group — a bare ellipse has a hard rim and
+            reads as a dome hanging in the sky rather than as cloud. -->
+       <g filter="url(#cloudBlur)">
+         <ellipse cx="452" cy="-6" rx="250" ry="86" fill="url(#cloudLit)"/>
+         <ellipse cx="300" cy="-30" rx="230" ry="96" fill="url(#cloudDark)"/>
+         <ellipse cx="560" cy="-40" rx="250" ry="100" fill="url(#cloudDark)"/>
+         <ellipse cx="150" cy="-46" rx="220" ry="88" fill="url(#cloudDark)"/>
+         <ellipse cx="700" cy="-34" rx="210" ry="86" fill="url(#cloudDark)"/>
        </g>
-       <g stroke="#8fa2ff" stroke-width="3" opacity="0.8" fill="none">
-         <polyline points="330,110 300,196 336,196 306,280"/>
-         <polyline points="700,140 676,208 706,208 682,272"/>
+
+       <rect width="100%" height="100%" fill="url(#flash)"/>
+
+       <!-- glow pass, then the tapered channel and its forks -->
+       <g stroke="#cfe0ff" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.5" filter="url(#soft)">
+         <path d="${channelPath}" stroke-width="9"/>
        </g>
-       <g stroke="#93a4d8" stroke-width="1.6" opacity="0.45">
-         ${Array.from({ length: 56 }, (_, i) => {
-           const x = (i * 71) % W;
-           const y = (i * 137) % H;
-           return `<line x1="${x}" y1="${y}" x2="${x - 7}" y2="${y + 26}"/>`;
-         }).join('')}
+       <g stroke="#f2f7ff" fill="none" stroke-linecap="round" stroke-linejoin="round">
+         ${taper}
+         <path d="M468 108 L502 148 L490 158 L510 196" stroke-width="1.7" opacity="0.8"/>
+         <path d="M446 156 L414 190 L424 200 L404 232" stroke-width="1.3" opacity="0.6"/>
+         <path d="M432 246 L470 296 L458 302 L474 330" stroke-width="1.2" opacity="0.5"/>
+         <path d="M420 340 L392 378" stroke-width="1" opacity="0.4"/>
        </g>
+
+       <!-- two depths of rain, leaning with the wind -->
+       <g transform="rotate(13 400 250)">
+         ${drops(150, 9, 24, 1, 0.08, 0.2)}
+         ${drops(46, 46, 96, 1.8, 0.26, 0.5)}
+       </g>
+
+       <!-- spray off the ground -->
+       <rect x="0" y="424" width="800" height="76" fill="#93aade" opacity="0.13"/>
        ${scrimRect}`
-    ),
+    );
+  },
 
   /* --- Space -------------------------------------------------------------- */
 
